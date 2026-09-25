@@ -1,0 +1,168 @@
+/* =========================================
+   SHARED — used by both the home page and the case studies
+========================================= */
+
+/* ---------- paper cut-out behind title words (components/PaperCut.jsx) ---------- */
+
+.paper-white { --paper-color: #fff; }
+.paper-pink  { --paper-color: #fbc4cc; }
+.paper-cream { --paper-color: #fdf3df; }
+
+/* one stacking context per title, so every word's paper sits under every word's ink */
+.paper-title {
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-cut {
+  margin: 0 0.16em;
+}
+
+.paper-word {
+  position: relative;
+
+  display: inline-block;
+}
+
+.paper-shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+
+  overflow: visible;
+
+  fill: var(--paper-color);
+
+  pointer-events: none;
+}
+
+.paper-baseline {
+  display: inline-block;
+
+  width: 0;
+  height: 0;
+
+  vertical-align: baseline;
+}
+
+.section-tail {
+  position: absolute;
+  left: 0;
+  width: 100%;
+
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  pointer-events: none;
+}
+
+/* placeholder shown until a project image file exists */
+.image-fallback {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 22, 131, 0.08) 0 10px,
+      transparent 10px 20px
+    ),
+    #f3dfe6;
+}
+
+.image-fallback span {
+  color: var(--pink);
+
+  font-family: var(--font-serif);
+  font-size: 56px;
+  font-style: italic;
+  font-weight: 800;
+  opacity: 0.55;
+}
+
+
+
+/* ---------- horizontal scroll rows (components/ScrollRow.jsx) ----------
+   round chevrons centred on the row: left while content is hidden to the
+   left, right while there's more to the right; each fades out otherwise */
+
+.scroll-row {
+  position: relative;
+}
+
+.scroll-chevron {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+
+  color: var(--ink);
+  cursor: pointer;
+
+  transform: translateY(-50%);
+  transition: opacity 0.25s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.scroll-prev { left: 4px; }
+.scroll-next { right: 4px; }
+
+.scroll-chevron svg {
+  width: 20px;
+  height: 20px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scroll-chevron:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+
+  color: #fff;
+}
+
+.scroll-chevron:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+.scroll-chevron[aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+
+  .scroll-chevron {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .scroll-chevron {
+    transition: none;
+  }
+}
+
