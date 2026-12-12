@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1000" />
+<title>03 Ideate — STUDEAF Solution Mapping and Information Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* STUDEAF palette, from the app: primary blue, deep blue, orange accent, soft blue surfaces */
+  --ink:#16233B;--ink2:#4A5872;--muted:#8592A8;--line:#DCE6F3;
+  --blue:#3B82E0;--blue-deep:#2559B8;--blue-soft:#EAF2FD;--blue-mid:#CFE1FA;
+  --orange:#F29A2E;--orange-deep:#C9721A;--orange-soft:#FEF1DF;
+  --bg:#F4F7FB;--card:#FFFFFF;
+}
+html,body{overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{width:1000px}
+.stage{width:1000px;padding:22px 26px 18px;background:linear-gradient(160deg,#FFFFFF 0%,#F6F9FE 100%);border:1.5px solid var(--line);border-radius:20px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tag{font-size:12px;font-weight:600;color:var(--blue-deep);background:var(--blue-soft);border:1px solid var(--blue-mid);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.steps{display:flex;gap:6px}
+.steps span{font-size:11.5px;font-weight:500;color:var(--muted);border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.steps span::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}
+.foot{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted)}
+.foot em{color:var(--blue-deep);font-style:italic}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-delay:0s!important}}
+.proto{font-size:11.5px;font-weight:600;color:var(--orange-deep);background:var(--orange-soft);border:1px solid #F8D9AE;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.proto::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);animation:live 1.6s ease-in-out infinite}
+@keyframes live{50%{opacity:.25}}
+/* tabs: a segmented control; the tabs you haven't opened breathe until you tap one */
+.tabs{display:flex;gap:4px;padding:4px;background:var(--blue-soft);border:1px solid var(--blue-mid);border-radius:12px}
+.tabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--blue-deep);padding:7px 14px;border-radius:9px;position:relative;transition:background .25s,color .25s,box-shadow .25s}
+.tabs button i{font-style:normal;font-size:11px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--blue-deep);border:1px solid var(--blue-mid)}
+.tabs button[aria-selected="true"]{background:var(--blue-deep);color:#fff;box-shadow:0 4px 12px rgba(37,89,184,.28)}
+.tabs button[aria-selected="true"] i{background:rgba(255,255,255,.18);border-color:transparent;color:#fff}
+.tabs button:hover:not([aria-selected="true"]){background:#fff}
+.tabs button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.tabs:not(.used) button:not([aria-selected="true"]){animation:tap-hint 2.4s ease-in-out infinite}
+.tabs:not(.used) button:not([aria-selected="true"]):nth-child(3){animation-delay:.4s}
+@keyframes tap-hint{0%,60%,100%{box-shadow:0 0 0 0 rgba(59,130,224,0);background:transparent}30%{box-shadow:0 0 0 3px rgba(59,130,224,.28);background:#fff}}
+.right{display:flex;align-items:center;gap:12px;flex-direction:row-reverse}
+.slot{display:grid}
+.phase{grid-area:1/1;display:flex;flex-direction:column;gap:14px;visibility:hidden}
+.phase.on{visibility:visible}
+.phase .in{opacity:0;transform:translateY(6px)}
+.phase.on .in{animation:rise .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--k,0) * 55ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.ph-h{display:flex;align-items:baseline;gap:12px}
+.ph-h h3{font-size:19px;font-weight:700;letter-spacing:-.015em}
+.ph-h p{font-size:13px;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.phase .in{opacity:1;transform:none}.phase.on .in{animation:none}.tabs button{animation:none!important}}
+.ph-h h3{font-family:'Newsreader',serif;font-weight:600}
+</style>
+</head>
+<body>
+<style>
+/* part 1: each question, then the features that answer it */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;align-items:stretch}
+.qn{font-size:12.5px;line-height:1.45;font-weight:500;color:var(--ink2);background:#fff;border:1px dashed #C9D6EA;border-radius:10px;padding:10px 12px}
+.qn i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.arrow{align-self:center;width:2px;height:22px;background:var(--blue-mid);position:relative;margin:4px 0 8px}
+.arrow::after{content:"";position:absolute;left:-4px;bottom:-2px;border:5px solid transparent;border-top:6px solid var(--blue-mid)}
+.feat{display:flex;flex-direction:column;gap:8px}
+.f{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:10px 12px}
+.f.o{border-left-color:var(--orange)}
+.f b{flex:none;font-size:11px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:3px 6px}
+.f.o b{background:var(--orange)}
+.f h4{font-size:13.5px;font-weight:700;line-height:1.3}
+.f p{font-size:12px;line-height:1.4;color:var(--ink2);margin-top:2px}
+/* part 2: information architecture tree */
+.entry{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.pre{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.node{font-size:12px;font-weight:600;padding:7px 13px;border-radius:8px;background:#fff;border:1px solid var(--blue-mid);color:var(--blue-deep);white-space:nowrap}
+.node.home{background:var(--blue-deep);color:#fff;border-color:var(--blue-deep);padding:8px 18px}
+.ar{color:var(--blue-mid);font-size:13px}
+/* Home sits in the exact middle, so its trunk drops straight onto the bus that feeds every branch */
+.trunk{align-self:center;width:2px;height:18px;background:var(--blue-mid);margin:-14px 0 -14px}
+.tree{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding-top:16px}
+.bus{position:absolute;top:0;left:calc(100%/14);right:calc(100%/14);height:2px;background:var(--blue-mid)}
+.br{position:relative;display:flex;flex-direction:column;gap:6px}
+.br::before{content:"";position:absolute;left:50%;top:-16px;width:2px;height:16px;background:var(--blue-mid)}
+.br h4{font-size:12px;font-weight:700;line-height:1.3;text-align:center;color:#fff;background:var(--blue);border-radius:8px;padding:8px 6px}
+.br ul{list-style:none;display:flex;flex-direction:column;gap:5px;margin-left:10px;padding-left:10px;border-left:2px solid #F8D9AE}
+.br li{position:relative;font-size:11.5px;line-height:1.3;font-weight:500;color:#6B4110;background:var(--orange-soft);border:1px solid #F8D9AE;border-radius:6px;padding:5px 7px}
+.br li::before{content:"";position:absolute;left:-12px;top:50%;width:10px;height:2px;background:#F8D9AE}
+</style>
+<div class="stage">
+  <div class="top">
+    <span class="tag">03 · Ideate</span>
+    <div class="right"><div class="tabs" role="tablist"><button type="button" role="tab"><i>1</i>Solution mapping</button><button type="button" role="tab"><i>2</i>Information architecture</button></div></div>
+  </div>
+  <div class="slot">
+    <section class="phase p1">
+      <div class="ph-h"><h3>Solution mapping</h3><p>each question gets the features that answer it</p></div>
+      <div class="map">
+        <div class="col">
+          <p class="qn in"><i>Following the lecture</i>Make explanations clear and easy to follow in real time.</p>
+          <span class="arrow in"></span>
+          <div class="feat">
+            <div class="f in"><b>01</b><div><h4>Avatar &amp; auto-caption</h4><p>Live captions and BISINDO or SIBI signs from the lecturer’s voice.</p></div></div>
+            <div class="f in"><b>05</b><div><h4>System feedback</h4><p>Users rate translation accuracy so it keeps improving.</p></div></div>
+          </div>
+        </div>
+        <div class="col">
+          <p class="qn in"><i>Depending on interpreters</i>Help students understand lessons on their own.</p>
+          <span class="arrow in"></span>
+          <div class="feat">
+            <div class="f o in"><b>02</b><div><h4>AI summaries</h4><p>Notes are ready after class, so nobody writes while watching signs.</p></div></div>
+            <div class="f o in"><b>04</b><div><h4>Interpreter booking</h4><p>Find, book, and rate verified JBI when a person is still needed.</p></div></div>
+          </div>
+        </div>
+        <div class="col">
+          <p class="qn in"><i>Learning together</i>Let Deaf and hearing students communicate as equals.</p>
+          <span class="arrow in"></span>
+          <div class="feat">
+            <div class="f in"><b>03</b><div><h4>Inclusive forum</h4><p>Shared topics and posts, with each author shown as Teman Tuli or Teman Dengar.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="phase p2">
+      <div class="ph-h"><h3>Information architecture</h3><p>every feature branches straight from Home</p></div>
+      <div class="entry">
+        <div class="pre"><span class="node in">Splash</span><span class="ar in">→</span><span class="node in">Onboarding</span><span class="ar in">→</span><span class="node in">Sign up / Sign in</span><span class="ar in">→</span></div>
+        <span class="node home in">Home</span>
+        <span></span>
+      </div>
+      <span class="trunk in"></span>
+      <div class="tree">
+        <span class="bus in"></span>
+        <div class="br in"><h4>Translate</h4><ul><li>BISINDO or SIBI</li><li>Auto summary</li><li>System review</li></ul></div>
+        <div class="br in"><h4>Summaries</h4><ul><li>Summary list</li><li>Edit summary</li><li>Upload summary</li></ul></div>
+        <div class="br in"><h4>Forum</h4><ul><li>Write a post</li><li>Post detail</li><li>Topic detail</li><li>Comment</li><li>Bookmark</li></ul></div>
+        <div class="br in"><h4>Interpreter</h4><ul><li>Book JBI</li><li>Contact JBI</li><li>Rate JBI</li></ul></div>
+        <div class="br in"><h4>Profile</h4><ul><li>Edit profile</li><li>Settings</li></ul></div>
+        <div class="br in"><h4>Subscription</h4></div>
+        <div class="br in"><h4>Notifications</h4></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+// tabs: click (or arrow keys) to switch; each panel's items rise in with a small stagger
+(function () {
+  const tabs = document.querySelector(".tabs"), btns = [...tabs.querySelectorAll("button")]
+  const panels = [...document.querySelectorAll(".phase")]
+  panels.forEach(p => [...p.querySelectorAll(".in")].forEach((el, k) => el.style.setProperty("--k", k)))
+  function show(i, user) {
+    btns.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1 })
+    panels.forEach((p, j) => p.classList.toggle("on", j === i))
+    if (user) tabs.classList.add("used")
+  }
+  btns.forEach((b, i) => {
+    b.addEventListener("click", () => show(i, true))
+    b.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0
+      if (d) { const n = (i + d + btns.length) % btns.length; show(n, true); btns[n].focus() }
+    })
+  })
+  show(0)
+})()
+</script>
+</body>
+</html>

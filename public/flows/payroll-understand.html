@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 Understand — System &amp; Artifacts Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-outer: #F3F5F8;
+      --grid-line: #E6EBF0;
+      --stage-bg-start: #FFFFFF;
+      --stage-bg-end: #F6F8FB;
+      --stage-outer-border: #D9E2EC;
+      --card-bg: #FFFFFF;
+      --card-border: #D9E2EC;
+      --ink-primary: #16263F;
+      --ink-secondary: #4B5A70;
+      --ink-muted: #7A8699;
+      --brand-accent: #0B5FA8;
+      --brand-soft: #E4F0FA;
+      --brand-mid: #D3E6F6;
+      --brand-ring: rgba(11, 95, 168, 0.16);
+      --periwinkle-bg: #FBF0C9;
+      --periwinkle-ink: #8A6500;
+      --sky-soft: #FDF6DE;
+      --sky-border: #D9A800;
+      --sage-soft: #E6F2EA;
+      --sage-ink: #29623E;
+      --gantt-yellow: #F7DA6B;
+      --gantt-green: #BCE3C5;
+      --gantt-green-ink: #1F5C2E;
+      --gantt-bar: #4B5A70;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-outer);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 2.4vh, 24px);
+    }
+
+    /* Main Presentation Stage */
+    .stage {
+      width: 100%;
+      max-width: 940px;
+      min-height: min(580px, calc(100vh - 36px));
+      background: linear-gradient(160deg, var(--stage-bg-start) 0%, var(--stage-bg-end) 100%);
+      border-radius: 24px;
+      border: 1.5px solid var(--stage-outer-border);
+      padding: clamp(16px, 2.2vh, 24px) clamp(18px, 2.6vw, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(11, 95, 168, 0.06),
+        0 16px 38px rgba(22, 38, 63, 0.07);
+    }
+
+    /* Top Minimal Header Bar */
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 4;
+    }
+
+    .step-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--brand-accent);
+      background: var(--brand-soft);
+      border: 1px solid rgba(11, 95, 168, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Sequential Step Indicators */
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .p-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(11, 95, 168, 0.12);
+      transition: all 0.4s ease;
+    }
+
+    .p-dot .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.45;
+    }
+
+    /* Workspace Grid: Left (Blueprint + Gantt) | Right (Database Schema) */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      flex: 1;
+      margin: 14px 0 12px;
+      position: relative;
+      min-height: 0;
+    }
+
+    .left-stack {
+      display: grid;
+      grid-template-rows: 1.05fr 0.98fr;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    /* Shared Artifact Window Card */
+    .artifact-win {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 14px rgba(22, 38, 63, 0.04);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transform-origin: center;
+      will-change: transform, opacity, box-shadow, border-color;
+    }
+
+    /* Subtle "Understood" Pill inside each card */
+    .review-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--brand-accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3.5px 9.5px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(11, 95, 168, 0.22);
+      opacity: 0;
+      transform: translateY(-4px) scale(0.95);
+    }
+
+    .review-badge svg {
+      width: 10px;
+      height: 10px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Soft Reading Sweep */
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 95, 168, 0) 0%,
+        rgba(228, 240, 250, 0.72) 50%,
+        rgba(11, 95, 168, 0) 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+    }
+
+    /* =========================================================
+       1. BLUEPRINT WINDOW (Structured Spec from image_8d2dcc)
+       ========================================================= */
+    .doc-toolbar {
+      background: #F6F8FB;
+      border-bottom: 1px solid var(--card-border);
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      color: var(--ink-secondary);
+    }
+
+    .doc-pill-label {
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      color: var(--brand-accent);
+      background: var(--brand-soft);
+      border: 1px solid rgba(11, 95, 168, 0.16);
+      padding: 2px 7.5px;
+      border-radius: 6px;
+      margin-right: auto;
+      font-size: 9.5px;
+    }
+
+    .tb-btn {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 8.5px;
+      color: var(--ink-secondary);
+    }
+
+    .doc-ruler {
+      height: 9px;
+      background: #EEF4FA;
+      border-bottom: 1px solid #E3ECF5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 7px;
+      color: var(--ink-muted);
+    }
+
+    .doc-page {
+      padding: 10px 18px;
+      background: #FFFFFF;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5px;
+      overflow: hidden;
+    }
+
+    .doc-h1 {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .doc-sec {
+      padding-left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    .doc-h2 {
+      font-size: 8.8px;
+      font-weight: 600;
+      color: var(--brand-accent);
+    }
+
+    .doc-p {
+      font-size: 7.5px;
+      line-height: 1.38;
+      color: var(--ink-secondary);
+    }
+
+    .doc-list {
+      padding-left: 10px;
+      font-size: 7.2px;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+    }
+
+    /* =========================================================
+       2. GANTT CHART WINDOW (Schedule & Milestones)
+       ========================================================= */
+    .gantt-header {
+      background: #F6F8FB;
+      border-bottom: 1px solid var(--card-border);
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gantt-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.44fr 0.34fr 0.48fr 0.95fr;
+      font-size: 7.3px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .g-col-head {
+      background: #EEF4FA;
+      border-bottom: 1px solid var(--card-border);
+      border-right: 1px solid #E3ECF5;
+      padding: 3px 5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .g-dates-head {
+      background: var(--periwinkle-bg);
+      border-bottom: 1px solid rgba(138, 101, 0, 0.2);
+      padding: 3px 4px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-weight: 600;
+      font-size: 6.5px;
+      color: var(--periwinkle-ink);
+    }
+
+    .g-cell {
+      border-bottom: 1px solid #E8EFF6;
+      border-right: 1px solid #E8EFF6;
+      padding: 3px 5px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink-primary);
+    }
+
+    .g-cell.hl-yellow {
+      background: var(--gantt-yellow);
+      color: #2E2710;
+      font-weight: 500;
+    }
+
+    .g-cell.hl-bold {
+      font-weight: 600;
+      background: #F6F8FB;
+    }
+
+    .g-cell.status-done {
+      background: var(--gantt-green);
+      color: var(--gantt-green-ink);
+      font-weight: 600;
+      justify-content: center;
+    }
+
+    .g-cell.num {
+      justify-content: center;
+      color: var(--ink-secondary);
+    }
+
+    .g-timeline-row {
+      border-bottom: 1px solid #E8EFF6;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      position: relative;
+      background-image: linear-gradient(to right, #E8EFF6 1px, transparent 1px);
+      background-size: calc(100% / 7) 100%;
+    }
+
+    .g-bar {
+      background: var(--gantt-bar);
+      height: 100%;
+      opacity: 0.85;
+    }
+
+    /* =========================================================
+       3. DATABASE SCHEMA WINDOW (Tables & Fields)
+       ========================================================= */
+    .schema-topbar {
+      background: #F6F8FB;
+      border-bottom: 1px solid var(--card-border);
+      padding: 6px 11px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 9.5px;
+    }
+
+    .schema-repo {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .schema-ver {
+      font-size: 8.5px;
+      font-weight: 500;
+      color: var(--periwinkle-ink);
+      background: var(--periwinkle-bg);
+      padding: 1.5px 6.5px;
+      border-radius: 5px;
+    }
+
+    .schema-body {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .schema-sidebar {
+      border-right: 1px solid var(--card-border);
+      background: #FDF9FA;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .schema-search {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: 5px;
+      padding: 3px 6px;
+      font-size: 7.5px;
+      color: var(--ink-muted);
+    }
+
+    .schema-group {
+      font-size: 7.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .tbl-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.2px;
+      color: var(--ink-secondary);
+    }
+
+    .tbl-list li {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 4px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tbl-list li.active-tbl {
+      background: var(--sky-soft);
+      color: var(--periwinkle-ink);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px rgba(217, 168, 0, 0.28);
+    }
+
+    .tbl-icon {
+      width: 6px;
+      height: 6px;
+      border: 1px solid var(--ink-muted);
+      border-radius: 1.5px;
+      flex-shrink: 0;
+    }
+
+    .schema-detail {
+      padding: 9px 11px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .breadcrumb {
+      font-size: 7.2px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-box {
+      border: 1px solid var(--card-border);
+      background: #F6F8FB;
+      border-radius: 7px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ver-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5px;
+      color: var(--ink-secondary);
+    }
+
+    .ver-link {
+      color: var(--periwinkle-ink);
+      font-weight: 500;
+    }
+
+    .fields-head {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-top: 2px;
+    }
+
+    .field-table {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-top: 1px solid #E3ECF5;
+      padding-top: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.8px;
+    }
+
+    .field-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-primary);
+      padding: 2px 0;
+      border-bottom: 1px solid #EEF2F7;
+    }
+
+    .field-type {
+      color: var(--ink-muted);
+    }
+
+    /* Subtle Connection Lines & Unified Pill (Beat 4) */
+    .system-bridge {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      display: grid;
+      place-items: center;
+    }
+
+    .bridge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(22, 38, 63, 0.22);
+      opacity: 0;
+      transform: scale(0.92) translateY(6px);
+    }
+
+    .bridge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--periwinkle-bg);
+      box-shadow: 0 0 0 2px rgba(251, 240, 201, 0.35);
+    }
+
+    /* Bottom Editorial Caption */
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      z-index: 4;
+    }
+
+    .caption-text {
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-style: italic;
+      color: var(--brand-accent);
+      opacity: 0.9;
+    }
+
+    /* =========================================================
+       9.5s SELF-LOOPING SEQUENTIAL COMPREHENSION LOOP
+       Beat 1 (0%–24%):   Blueprint understood
+       Beat 2 (24%–48%):  Gantt Chart understood
+       Beat 3 (48%–72%):  Database Schema understood
+       Beat 4 (72%–95%):  All 3 aligned into unified system view
+       Reset  (95%–100%): Calm loop reset
+       ========================================================= */
+
+    .win-blueprint { animation: focusBlueprint 9.5s infinite ease-in-out; }
+    .win-gantt     { animation: focusGantt     9.5s infinite ease-in-out; }
+    .win-schema    { animation: focusSchema    9.5s infinite ease-in-out; }
+
+    .badge-blueprint { animation: badgeBlueprint 9.5s infinite ease-in-out; }
+    .badge-gantt     { animation: badgeGantt     9.5s infinite ease-in-out; }
+    .badge-schema    { animation: badgeSchema    9.5s infinite ease-in-out; }
+
+    .scan-blueprint { animation: scanMove1 9.5s infinite ease-in-out; }
+    .scan-gantt     { animation: scanMove2 9.5s infinite ease-in-out; }
+    .scan-schema    { animation: scanMove3 9.5s infinite ease-in-out; }
+
+    .step-1 { animation: stepIndicator1 9.5s infinite ease-in-out; }
+    .step-2 { animation: stepIndicator2 9.5s infinite ease-in-out; }
+    .step-3 { animation: stepIndicator3 9.5s infinite ease-in-out; }
+
+    .bridge-pill { animation: bridgeReveal 9.5s infinite ease-in-out; }
+
+    @keyframes focusBlueprint {
+      0%, 2%   { opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+      5%, 22%  { opacity: 1;    transform: scale(1.01); border-color: var(--brand-accent); box-shadow: 0 0 0 3px var(--brand-ring), 0 10px 22px rgba(22, 38, 63, 0.07); }
+      26%, 70% { opacity: 0.66; transform: scale(0.995); border-color: var(--card-border); box-shadow: none; }
+      74%, 93% { opacity: 1;    transform: scale(1); border-color: rgba(11, 95, 168, 0.45); box-shadow: 0 6px 16px rgba(22, 38, 63, 0.05); }
+      97%, 100%{ opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+    }
+
+    @keyframes focusGantt {
+      0%, 23%  { opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+      27%, 46% { opacity: 1;    transform: scale(1.01); border-color: var(--brand-accent); box-shadow: 0 0 0 3px var(--brand-ring), 0 10px 22px rgba(22, 38, 63, 0.07); }
+      50%, 70% { opacity: 0.66; transform: scale(0.995); border-color: var(--card-border); box-shadow: none; }
+      74%, 93% { opacity: 1;    transform: scale(1); border-color: rgba(11, 95, 168, 0.45); box-shadow: 0 6px 16px rgba(22, 38, 63, 0.05); }
+      97%, 100%{ opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+    }
+
+    @keyframes focusSchema {
+      0%, 47%  { opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+      51%, 70% { opacity: 1;    transform: scale(1.01); border-color: var(--sky-border); box-shadow: 0 0 0 3px rgba(217, 168, 0, 0.16), 0 10px 22px rgba(22, 38, 63, 0.07); }
+      74%, 93% { opacity: 1;    transform: scale(1); border-color: rgba(11, 95, 168, 0.45); box-shadow: 0 6px 16px rgba(22, 38, 63, 0.05); }
+      97%, 100%{ opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+    }
+
+    @keyframes badgeBlueprint {
+      0%, 6%   { opacity: 0; transform: translateY(-4px) scale(0.95); }
+      10%, 92% { opacity: 1; transform: translateY(0) scale(1); }
+      96%, 100%{ opacity: 0; transform: translateY(-4px) scale(0.95); }
+    }
+
+    @keyframes badgeGantt {
+      0%, 28%  { opacity: 0; transform: translateY(-4px) scale(0.95); }
+      32%, 92% { opacity: 1; transform: translateY(0) scale(1); }
+      96%, 100%{ opacity: 0; transform: translateY(-4px) scale(0.95); }
+    }
+
+    @keyframes badgeSchema {
+      0%, 52%  { opacity: 0; transform: translateY(-4px) scale(0.95); }
+      56%, 92% { opacity: 1; transform: translateY(0) scale(1); }
+      96%, 100%{ opacity: 0; transform: translateY(-4px) scale(0.95); }
+    }
+
+    @keyframes scanMove1 {
+      0%, 5%   { opacity: 0; top: 15%; }
+      10%      { opacity: 1; top: 22%; }
+      20%      { opacity: 1; top: 75%; }
+      23%, 100%{ opacity: 0; top: 82%; }
+    }
+
+    @keyframes scanMove2 {
+      0%, 27%  { opacity: 0; top: 15%; }
+      32%      { opacity: 1; top: 22%; }
+      43%      { opacity: 1; top: 75%; }
+      46%, 100%{ opacity: 0; top: 82%; }
+    }
+
+    @keyframes scanMove3 {
+      0%, 51%  { opacity: 0; top: 12%; }
+      56%      { opacity: 1; top: 20%; }
+      67%      { opacity: 1; top: 80%; }
+      70%, 100%{ opacity: 0; top: 85%; }
+    }
+
+    @keyframes stepIndicator1 {
+      0%, 2%   { color: var(--ink-muted); background: rgba(255,255,255,0.65); }
+      5%, 23%  { color: var(--brand-accent); background: var(--brand-soft); border-color: rgba(11, 95, 168, 0.35); font-weight: 600; }
+      25%, 93% { color: var(--periwinkle-ink); background: var(--sky-soft); border-color: rgba(217, 168, 0, 0.28); font-weight: 500; }
+      97%, 100%{ color: var(--ink-muted); background: rgba(255,255,255,0.65); }
+    }
+
+    @keyframes stepIndicator2 {
+      0%, 24%  { color: var(--ink-muted); background: rgba(255,255,255,0.65); }
+      27%, 47% { color: var(--brand-accent); background: var(--brand-soft); border-color: rgba(11, 95, 168, 0.35); font-weight: 600; }
+      49%, 93% { color: var(--periwinkle-ink); background: var(--sky-soft); border-color: rgba(217, 168, 0, 0.28); font-weight: 500; }
+      97%, 100%{ color: var(--ink-muted); background: rgba(255,255,255,0.65); }
+    }
+
+    @keyframes stepIndicator3 {
+      0%, 48%  { color: var(--ink-muted); background: rgba(255,255,255,0.65); }
+      51%, 71% { color: var(--periwinkle-ink); background: var(--periwinkle-bg); border-color: rgba(217, 168, 0, 0.4); font-weight: 600; }
+      73%, 93% { color: var(--periwinkle-ink); background: var(--sky-soft); border-color: rgba(217, 168, 0, 0.28); font-weight: 500; }
+      97%, 100%{ color: var(--ink-muted); background: rgba(255,255,255,0.65); }
+    }
+
+    @keyframes bridgeReveal {
+      0%, 72%  { opacity: 0; transform: scale(0.92) translateY(6px); }
+      76%, 92% { opacity: 1; transform: scale(1) translateY(0); }
+      96%, 100%{ opacity: 0; transform: scale(0.94) translateY(4px); }
+    }
+
+    @media (max-width: 720px) {
+      .stage {
+        min-height: auto;
+        padding: 16px;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .left-stack {
+        grid-template-rows: auto auto;
+      }
+      .progress-steps {
+        display: none;
+      }
+    }
+  </style>
+  <style>
+    /* embedded in the case study: the page fills the frame, the case page shows around it */
+    html, body { background: transparent !important; padding: 0 !important; overflow: hidden !important; }
+    .stage { max-width: none !important; width: 100vw !important; height: 100vh !important; min-height: 0 !important; box-shadow: none !important; }
+  </style>
+</head>
+<body>
+  <div class="stage" role="img" aria-label="Animated visualization of reviewing Blueprint, Gantt Chart, and Database Schema before designing the payroll system.">
+    <!-- Top Header -->
+    <div class="stage-top">
+      <span class="step-tag">01 · Understand</span>
+      <div class="progress-steps" aria-hidden="true">
+        <span class="p-dot step-1"><span class="dot"></span>Blueprint</span>
+        <span class="p-dot step-2"><span class="dot"></span>Gantt Chart</span>
+        <span class="p-dot step-3"><span class="dot"></span>Schema</span>
+      </div>
+    </div>
+
+    <!-- Three Real Artifacts Grid -->
+    <div class="workspace">
+      <!-- Left Column: Blueprint + Gantt Chart -->
+      <div class="left-stack">
+        <!-- 1. Blueprint -->
+        <div class="artifact-win win-blueprint">
+          <div class="scan-beam scan-blueprint"></div>
+          <div class="review-badge badge-blueprint">
+            <svg viewBox="0 0 12 12"><polyline points="2 6.5 4.8 9.2 10 3.2" /></svg>
+            Understood
+          </div>
+          <div class="doc-toolbar">
+            <span class="doc-pill-label">Blueprint</span>
+            <span class="tb-btn"><b>B</b></span>
+            <span class="tb-btn"><i>I</i></span>
+            <span class="tb-btn"><u>U</u></span>
+          </div>
+          <div class="doc-ruler">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+          </div>
+          <div class="doc-page">
+            <div class="doc-h1">1. Informasi Umum</div>
+            <div class="doc-sec">
+              <div class="doc-h2">1.1. Latar Belakang</div>
+              <div class="doc-p">Proyek ini bertujuan mengembangkan sistem penggajian pada perusahaan PI Group untuk meningkatkan efisiensi proses dan mengurangi kesalahan manual.</div>
+            </div>
+            <div class="doc-sec">
+              <div class="doc-h2">1.2. Target Pembaca</div>
+              <div class="doc-list">
+                <div>a. Tim IT Internal PI Group</div>
+                <div>b. Manajer SDM dan Keuangan</div>
+                <div>c. Pengembang dan Konsultan Teknologi</div>
+              </div>
+            </div>
+            <div class="doc-sec">
+              <div class="doc-h2">1.3. Sumber Data</div>
+              <div class="doc-p">Data Karyawan, komponen gaji, pajak, dan integrasi SAP.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Gantt Chart -->
+        <div class="artifact-win win-gantt">
+          <div class="scan-beam scan-gantt"></div>
+          <div class="review-badge badge-gantt">
+            <svg viewBox="0 0 12 12"><polyline points="2 6.5 4.8 9.2 10 3.2" /></svg>
+            Understood
+          </div>
+          <div class="gantt-header">
+            <span class="doc-pill-label">Gantt Chart</span>
+            <span style="font-size: 8px; color: var(--ink-muted);">pupuk-indonesia-payroll · 225 Tasks</span>
+          </div>
+          <div class="gantt-grid">
+            <div class="g-col-head">TASK DETAILS</div>
+            <div class="g-col-head" style="text-align:center;">STATUS</div>
+            <div class="g-col-head" style="text-align:center;">%</div>
+            <div class="g-col-head">START</div>
+            <div class="g-dates-head">
+              <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+            </div>
+
+            <div class="g-cell hl-yellow">Income Tax Categories</div>
+            <div class="g-cell status-done">Done</div>
+            <div class="g-cell num">100</div>
+            <div class="g-cell num">2/17/25</div>
+            <div class="g-timeline-row">
+              <span></span><span class="g-bar"></span><span class="g-bar"></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="g-cell hl-yellow">- CRUD Data Tax Categories</div>
+            <div class="g-cell status-done">Done</div>
+            <div class="g-cell num">100</div>
+            <div class="g-cell num">2/17/25</div>
+            <div class="g-timeline-row">
+              <span></span><span class="g-bar"></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="g-cell hl-bold">Data Riwayat Karyawan</div>
+            <div class="g-cell status-done">Done</div>
+            <div class="g-cell num">100</div>
+            <div class="g-cell num">2/18/25</div>
+            <div class="g-timeline-row">
+              <span></span><span></span><span class="g-bar"></span><span class="g-bar"></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="g-cell hl-yellow">- Sync Data Riwayat Jabatan</div>
+            <div class="g-cell status-done">Done</div>
+            <div class="g-cell num">100</div>
+            <div class="g-cell num">2/18/25</div>
+            <div class="g-timeline-row">
+              <span></span><span></span><span></span><span class="g-bar"></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="g-cell hl-bold">Data Employee Bank Account</div>
+            <div class="g-cell status-done">Done</div>
+            <div class="g-cell num">100</div>
+            <div class="g-cell num">2/19/25</div>
+            <div class="g-timeline-row">
+              <span></span><span></span><span></span><span></span><span class="g-bar"></span><span class="g-bar"></span><span></span>
+            </div>
+
+            <div class="g-cell">Grouping payroll area &amp; gl</div>
+            <div class="g-cell status-done">Done</div>
+            <div class="g-cell num">100</div>
+            <div class="g-cell num">2/20/25</div>
+            <div class="g-timeline-row">
+              <span></span><span></span><span></span><span></span><span></span><span class="g-bar"></span><span class="g-bar"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Database Schema Explorer -->
+      <div class="artifact-win win-schema">
+        <div class="scan-beam scan-schema"></div>
+        <div class="review-badge badge-schema">
+          <svg viewBox="0 0 12 12"><polyline points="2 6.5 4.8 9.2 10 3.2" /></svg>
+          Understood
+        </div>
+        <div class="schema-topbar">
+          <span class="doc-pill-label" style="margin-right:0;">Database Schema</span>
+          <span class="schema-repo">pupuk-indonesia-payroll</span>
+          <span class="schema-ver">Version 112 (Latest)</span>
+        </div>
+        <div class="schema-body">
+          <div class="schema-sidebar">
+            <div class="schema-search">Search tables, fields...</div>
+            <div class="schema-group">public</div>
+            <ul class="tbl-list">
+              <li><span class="tbl-icon"></span>employees</li>
+              <li><span class="tbl-icon"></span>taxes</li>
+              <li><span class="tbl-icon"></span>tax_categories</li>
+              <li class="active-tbl"><span class="tbl-icon"></span>public.components</li>
+              <li><span class="tbl-icon"></span>employee_bank_accounts</li>
+              <li><span class="tbl-icon"></span>job_grades</li>
+              <li><span class="tbl-icon"></span>payroll_areas</li>
+              <li><span class="tbl-icon"></span>gl_accounts</li>
+              <li><span class="tbl-icon"></span>sap_integration_logs</li>
+              <li><span class="tbl-icon"></span>job_locations</li>
+            </ul>
+          </div>
+
+          <div class="schema-detail">
+            <div class="breadcrumb">devops.dot / pupuk-indonesia-payroll / public</div>
+            <div class="detail-title">
+              <span class="tbl-icon" style="width:8px;height:8px;border-color:var(--sky-border);"></span>
+              public.components
+            </div>
+            <div class="detail-box">
+              <div class="ver-row"><span class="ver-link">Version 100 #100</span><span>4 mo ago</span></div>
+              <div class="ver-row"><span class="ver-link">Version 68 #68</span><span>4 mo ago</span></div>
+              <div class="ver-row"><span class="ver-link">Version 48 #48</span><span>4 mo ago</span></div>
+            </div>
+            <div class="fields-head">Fields (8)</div>
+            <div class="field-table">
+              <div class="field-row"><span>id</span><span class="field-type">uuid</span></div>
+              <div class="field-row"><span>name</span><span class="field-type">varchar(255)</span></div>
+              <div class="field-row"><span>code</span><span class="field-type">varchar(50)</span></div>
+              <div class="field-row"><span>payroll_area_id</span><span class="field-type">uuid</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified System Alignment Floating Pill -->
+      <div class="system-bridge">
+        <div class="bridge-pill">
+          <span class="bridge-dot"></span>
+          System context aligned before screen design
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Caption -->
+    <div class="stage-footer">
+      <span class="caption-text">understand the system before the screen.</span>
+      <span style="font-size: 10.5px; color: var(--ink-muted); font-weight: 500;">Blueprint · Gantt · Schema</span>
+    </div>
+  </div>
+</body>
+</html>

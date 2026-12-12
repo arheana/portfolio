@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 Structure — Database Design to Actual Screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-outer: #F3F5F8;
+      --grid-line: #E6EBF0;
+      --stage-bg-start: #FFFFFF;
+      --stage-bg-end: #F6F8FB;
+      --stage-border: #0B5FA8;
+      --stage-outer-border: #D9E2EC;
+      --db-panel-bg: #EEF4FA;
+      --db-panel-border: rgba(11, 95, 168, 0.16);
+      --card-bg: #FFFFFF;
+      --card-border: #D9E2EC;
+      --ink-primary: #16263F;
+      --ink-secondary: #4B5A70;
+      --ink-muted: #7A8699;
+      --brand-accent: #0B5FA8;
+      --brand-secondary: #8A6500;
+      --brand-soft: #E4F0FA;
+      --brand-mid: #D3E6F6;
+      --brand-border: #0B5FA8;
+      --chartreuse-bg: #E7F0D5;
+      --chartreuse-ink: #465726;
+      --periwinkle-bg: #FBF0C9;
+      --periwinkle-ink: #8A6500;
+      --sky-soft: #FDF6DE;
+      --sky-border: #D9A800;
+      --lavender-bg: #FBF0C9;
+      --lavender-ink: #8A6500;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-outer);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 2.5vh, 24px);
+    }
+
+    /* Main Editorial Binder-Page Presentation Stage */
+    .stage {
+      width: 100%;
+      max-width: 1020px;
+      height: min(620px, calc(100vh - 36px));
+      background: linear-gradient(160deg, var(--stage-bg-start) 0%, var(--stage-bg-end) 100%);
+      border-radius: 24px;
+      border: 1.5px solid var(--stage-outer-border);
+      padding: clamp(16px, 2.4vh, 24px) clamp(18px, 2.6vw, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(11, 95, 168, 0.08),
+        0 16px 38px rgba(22, 38, 63, 0.07);
+    }
+
+    /* Top Minimal Header */
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 3;
+    }
+
+    .phase-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .phase-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--brand-accent);
+      background: var(--brand-soft);
+      border: 1px solid rgba(70, 87, 38, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(22, 38, 63, 0.03);
+    }
+
+    .phase-caption {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .phase-caption code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--brand-accent);
+    }
+
+    /* Minimal Non-Interactive Progress Dots */
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(11, 95, 168, 0.22);
+      transition: all 0.4s ease;
+    }
+
+    .step-dot.active {
+      width: 20px;
+      background: var(--brand-accent);
+    }
+
+    /* Clean Two-Panel Split Workspace with Subtle Divider (No Center Badges) */
+    .workspace {
+      display: grid;
+      grid-template-columns: 0.94fr 1px 1.32fr;
+      gap: 18px;
+      flex: 1;
+      margin: 14px 0 10px;
+      align-items: stretch;
+      min-height: 0;
+      position: relative;
+    }
+
+    .split-divider {
+      width: 1px;
+      height: 82%;
+      align-self: center;
+      background: linear-gradient(180deg, rgba(11, 95, 168, 0) 0%, rgba(11, 95, 168, 0.22) 50%, rgba(11, 95, 168, 0) 100%);
+      transition: background 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .split-divider.sweep-active {
+      background: linear-gradient(180deg, rgba(11, 95, 168, 0) 0%, rgba(11, 95, 168, 0.65) 50%, rgba(11, 95, 168, 0) 100%);
+      box-shadow: 0 0 12px rgba(11, 95, 168, 0.25);
+    }
+
+    /* Subtle Horizontal Light-Sweep Wave Gliding Left -> Right */
+    .light-sweep {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -28%;
+      width: 26%;
+      background: linear-gradient(
+        90deg,
+        rgba(11, 95, 168, 0) 0%,
+        rgba(11, 95, 168, 0.14) 45%,
+        rgba(217, 168, 0, 0.1) 58%,
+        rgba(11, 95, 168, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      transform: translateX(0);
+    }
+
+    .light-sweep.gliding {
+      animation: sweepWave 1.25s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes sweepWave {
+      0% {
+        opacity: 0;
+        transform: translateX(0);
+      }
+      20% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(520%);
+      }
+    }
+
+    /* =========================================================
+       LEFT PANEL: DATABASE DESIGN
+       ========================================================= */
+    .db-panel {
+      background: var(--db-panel-bg);
+      border: 1px solid var(--db-panel-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: box-shadow 0.45s ease, border-color 0.45s ease, transform 0.45s ease;
+    }
+
+    .db-panel.panel-focus {
+      border-color: rgba(11, 95, 168, 0.48);
+      box-shadow: 0 0 0 3px rgba(11, 95, 168, 0.11);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .panel-tag {
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink-primary);
+      background: var(--card-bg);
+      border: 1px solid var(--brand-border);
+      padding: 3.5px 10px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(11, 95, 168, 0.05);
+    }
+
+    .panel-meta {
+      font-size: 10px;
+      color: var(--lavender-ink);
+      background: var(--lavender-bg);
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .tables-stage {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 32px;
+      align-items: start;
+      position: relative;
+      flex: 1;
+      padding-top: 4px;
+    }
+
+    /* Dynamic Foreign Key SVG Layer inside Left Panel */
+    .fk-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+
+    .fk-path {
+      fill: none;
+      stroke: var(--brand-accent);
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, stroke 0.35s ease;
+    }
+
+    .fk-head {
+      fill: var(--brand-accent);
+      transition: opacity 0.3s ease, fill 0.35s ease;
+    }
+
+    .fk-dot {
+      fill: var(--brand-accent);
+      transition: opacity 0.3s ease, fill 0.35s ease;
+    }
+
+    .db-table {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(22, 38, 63, 0.04);
+      position: relative;
+      z-index: 2;
+    }
+
+    .db-table-head {
+      padding: 6px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      border-bottom: 1px solid rgba(22, 38, 63, 0.08);
+    }
+
+    .head-company {
+      background: var(--periwinkle-bg);
+      color: var(--periwinkle-ink);
+    }
+
+    .head-overtime {
+      background: var(--brand-accent);
+      color: #FFFFFF;
+    }
+
+    .db-row {
+      padding: 4.5px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid #E8EFF6;
+      text-align: center;
+      background: var(--card-bg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease, font-weight 0.2s ease, transform 0.3s ease;
+    }
+
+    .db-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Phase 1 Foreign Key Highlight */
+    .db-row.fk-active {
+      background: var(--brand-mid);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1.25px var(--brand-border);
+    }
+
+    /* Phase 1 Key Fields Soft Pulse */
+    .db-row.schema-pulse {
+      background: var(--sky-soft);
+      color: var(--periwinkle-ink);
+      box-shadow: inset 0 0 0 1px rgba(217, 168, 0, 0.32);
+    }
+
+    /* Synchronized Pair Highlight on Left Panel (Plum-Rose & Sky-Blue Alternation) */
+    .db-row.pair-active {
+      background: var(--brand-soft);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1.25px var(--brand-border);
+    }
+
+    .db-row.pair-active.pair-alt {
+      background: var(--sky-soft);
+      color: var(--periwinkle-ink);
+      box-shadow: inset 0 0 0 1.25px var(--sky-border);
+    }
+
+    .db-row {
+      padding: 4.5px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid #E8EFF6;
+      text-align: center;
+      background: var(--card-bg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease, font-weight 0.2s ease, transform 0.3s ease;
+    }
+
+    .db-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Phase 1 Foreign Key Highlight */
+    .db-row.fk-active {
+      background: var(--brand-mid);
+      color: var(--brand-accent);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--brand-border);
+    }
+
+    /* Phase 1 Key Fields Soft Pulse */
+    .db-row.schema-pulse {
+      background: var(--chartreuse-bg);
+      color: var(--chartreuse-ink);
+      box-shadow: inset 0 0 0 1px rgba(70, 87, 38, 0.24);
+    }
+
+    /* Synchronized Pair Highlight on Left Panel */
+    .db-row.pair-active {
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1.25px var(--brand-border);
+    }
+
+    /* =========================================================
+       RIGHT PANEL: ACTUAL SCREEN (Konfigurasi Lembur)
+       ========================================================= */
+    .screen-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 15px 18px 14px;
+      box-shadow: 0 8px 24px rgba(22, 38, 63, 0.045);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: box-shadow 0.45s ease, border-color 0.45s ease, opacity 0.45s ease;
+    }
+
+    .screen-panel.dimmed {
+      opacity: 0.66;
+    }
+
+    .screen-panel.panel-focus {
+      border-color: rgba(11, 95, 168, 0.48);
+      box-shadow: 0 0 0 3px rgba(11, 95, 168, 0.12), 0 12px 28px rgba(22, 38, 63, 0.06);
+    }
+
+    .db-table-head {
+      padding: 6px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      border-bottom: 1px solid rgba(22, 38, 63, 0.08);
+    }
+
+    .head-company {
+      background: var(--periwinkle-bg);
+      color: var(--periwinkle-ink);
+    }
+
+    .head-overtime {
+      background: var(--chartreuse-bg);
+      color: var(--chartreuse-ink);
+    }
+
+    .db-row {
+      padding: 4.5px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid #E8EFF6;
+      text-align: center;
+      background: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease, font-weight 0.2s ease, transform 0.3s ease;
+    }
+
+    .db-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Phase 1 Foreign Key Highlight */
+    .db-row.fk-active {
+      background: var(--brand-mid);
+      color: var(--brand-accent);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--brand-border);
+    }
+
+    /* Phase 1 Key Fields Soft Pulse */
+    .db-row.schema-pulse {
+      background: #F4F7DF;
+      color: var(--chartreuse-ink);
+      box-shadow: inset 0 0 0 1px rgba(79, 93, 24, 0.24);
+    }
+
+    /* Synchronized Pair Highlight on Left Panel */
+    .db-row.pair-active {
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1.25px var(--brand-border);
+    }
+
+    /* =========================================================
+       RIGHT PANEL: ACTUAL SCREEN (Konfigurasi Lembur)
+       ========================================================= */
+    .screen-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 15px 18px 14px;
+      box-shadow: 0 8px 24px rgba(22, 38, 63, 0.045);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: box-shadow 0.45s ease, border-color 0.45s ease, opacity 0.45s ease;
+    }
+
+    .screen-panel.dimmed {
+      opacity: 0.64;
+    }
+
+    .screen-panel.panel-focus {
+      border-color: rgba(11, 95, 168, 0.48);
+      box-shadow: 0 0 0 3px rgba(11, 95, 168, 0.13), 0 12px 28px rgba(22, 38, 63, 0.06);
+    }
+
+    .screen-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .breadcrumb {
+      font-size: 9px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .breadcrumb strong {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .screen-badge {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--periwinkle-ink);
+      background: var(--periwinkle-bg);
+      border: 1px solid rgba(138, 101, 0, 0.14);
+      padding: 2.5px 9px;
+      border-radius: 999px;
+    }
+
+    .screen-title {
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1.05fr 1.1fr 1fr 1.15fr;
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+
+    .filter-input {
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 8.3px;
+      color: var(--ink-muted);
+      background: #F6F8FB;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* Data Table */
+    .ui-table {
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .ui-grid-cols {
+      display: grid;
+      grid-template-columns: 0.48fr 1.6fr 1.12fr 0.84fr 0.62fr 0.76fr;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .ui-thead {
+      background: #EEF4FA;
+      border-bottom: 1px solid var(--card-border);
+      padding: 6px 8px;
+      font-size: 8.3px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .ui-th {
+      padding: 3px 5px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .sort-icon {
+      font-size: 7px;
+      color: #A9B4C2;
+      margin-left: 2px;
+    }
+
+    .ui-tbody {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-evenly;
+    }
+
+    .ui-tr {
+      padding: 8px 8px;
+      border-bottom: 1px solid #E8EFF6;
+      font-size: 8.6px;
+      color: var(--ink-primary);
+    }
+    /* Synchronized Pair Highlight on Right Panel (Plum-Rose & Sky-Blue Alternation) */
+    .ui-th.pair-active,
+    .ui-td.pair-active {
+      background: var(--brand-soft);
+      color: var(--ink-primary);
+      box-shadow: inset 0 0 0 1.25px var(--brand-border);
+    }
+
+    .ui-th.pair-active .sort-icon {
+      color: var(--brand-accent);
+    }
+
+    .ui-th.pair-active.pair-alt,
+    .ui-td.pair-active.pair-alt {
+      background: var(--sky-soft);
+      color: var(--periwinkle-ink);
+      box-shadow: inset 0 0 0 1.25px var(--sky-border);
+    }
+
+    .ui-th.pair-active.pair-alt .sort-icon {
+      color: var(--sky-border);
+    }
+
+    .ui-td {
+      padding: 3.5px 5px;
+      border-radius: 5px;
+      transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, opacity 0.45s ease, transform 0.45s ease;
+      line-height: 1.28;
+    }
+
+    /* Progressive Column Skeleton State during Phase 1 */
+    .ui-table.skeleton-state .ui-th,
+    .ui-table.skeleton-state .ui-td {
+      opacity: 0.28;
+      transform: translateY(3px);
+    }
+
+    .company-main {
+      display: block;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .company-sub {
+      display: block;
+      font-size: 7.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    /* Synchronized Pair Highlight on Right Panel */
+    .ui-th.pair-active,
+    .ui-td.pair-active {
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      box-shadow: inset 0 0 0 1.25px var(--brand-border);
+    }
+
+    .ui-th.pair-active .sort-icon {
+      color: var(--brand-accent);
+    }
+
+    /* Pagination Footer */
+    .ui-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 9px;
+      font-size: 8.3px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .page-btn {
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 4px;
+      font-size: 8px;
+      color: var(--ink-secondary);
+    }
+
+    .page-btn.active {
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      font-weight: 600;
+    }
+
+    /* Bottom Editorial Caption */
+    .stage-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+      z-index: 3;
+    }
+
+    .editorial-note {
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-style: italic;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--brand-accent);
+      opacity: 0.92;
+    }
+
+    .flow-summary {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 780px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .split-divider {
+        display: none;
+      }
+      .phase-caption {
+        display: none;
+      }
+    }
+  </style>
+  <style>
+    /* embedded in the case study: the page fills the frame, the case page shows around it */
+    html, body { background: transparent !important; padding: 0 !important; overflow: hidden !important; }
+    .stage { max-width: none !important; width: 100vw !important; height: 100vh !important; min-height: 0 !important; box-shadow: none !important; }
+  </style>
+</head>
+<body>
+  <main class="stage" role="img" aria-label="Animated case study showing database foreign key relations sweeping into synchronized UI table columns on the Konfigurasi Lembur screen.">
+    <!-- Top Status Header -->
+    <header class="stage-top">
+      <div class="phase-status">
+        <span class="phase-pill" id="phasePill">01 · Database Relations</span>
+        <span class="phase-caption" id="phaseCaption">Foreign key <code>company_name</code> in <code>config_overtime</code> references <code>name</code> in <code>company</code>.</span>
+      </div>
+      <div class="step-dots" aria-hidden="true">
+        <span class="step-dot active" data-dot="0"></span>
+        <span class="step-dot" data-dot="1"></span>
+        <span class="step-dot" data-dot="2"></span>
+      </div>
+    </header>
+
+    <!-- Clean Side-by-Side Split Workspace (No Center Badge) -->
+    <section class="workspace">
+      <!-- Subtle Horizontal Light-Sweep Wave -->
+      <div class="light-sweep" id="lightSweep" aria-hidden="true"></div>
+
+      <!-- LEFT PANEL: Database Design -->
+      <div class="db-panel panel-focus" id="dbPanel">
+        <div class="panel-header">
+          <span class="panel-tag">Database Design</span>
+          <span class="panel-meta">Relational Schema</span>
+        </div>
+
+        <div class="tables-stage" id="tablesStage">
+          <!-- Dynamic Foreign Key Arrow: config_overtime.company_name (LEFT edge) -> company.name (RIGHT edge) -->
+          <svg class="fk-overlay" id="fkSvg" aria-hidden="true">
+            <circle class="fk-dot" id="fkStartDot" cx="0" cy="0" r="3" opacity="0" />
+            <path class="fk-path" id="fkPath" d="" />
+            <polygon class="fk-head" id="fkArrowHead" points="" opacity="0" />
+          </svg>
+
+          <!-- Table 1: company -->
+          <div class="db-table" style="margin-top: 16px;">
+            <div class="db-table-head head-company">company</div>
+            <div class="db-row" data-db="company.code">code</div>
+            <div class="db-row" id="rowCompanyName" data-db="company.name">name</div>
+            <div class="db-row" data-db="company.abbreviation">abbreviation</div>
+            <div class="db-row" data-db="company.business_sect">business_sect...</div>
+            <div class="db-row" data-db="company.address">address</div>
+          </div>
+
+          <!-- Table 2: config_overtime -->
+          <div class="db-table">
+            <div class="db-table-head head-overtime">config_overtime</div>
+            <div class="db-row" data-db="overtime.code">code</div>
+            <div class="db-row" data-db="overtime.phase">phase</div>
+            <div class="db-row" id="rowOvertimeCompanyName" data-db="overtime.company_name">company_name</div>
+            <div class="db-row" data-db="overtime.type">overtime Type</div>
+            <div class="db-row" data-db="overtime.calculation">calculation</div>
+            <div class="db-row" data-db="overtime.multiplier">multiplier</div>
+            <div class="db-row" data-db="overtime.daytime">daytime</div>
+            <div class="db-row" data-db="overtime.max_hour">max_hour</div>
+            <div class="db-row" data-db="overtime.action">action</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Vertical Divider -->
+      <div class="split-divider" id="splitDivider" aria-hidden="true"></div>
+
+      <!-- RIGHT PANEL: Actual Screen -->
+      <div class="screen-panel dimmed" id="screenPanel">
+        <div>
+          <div class="screen-meta-row">
+            <div class="breadcrumb">
+              <span>Pengaturan</span> / <span>Konfigurasi</span> / <strong>Konfigurasi Lembur</strong>
+            </div>
+            <span class="screen-badge">Actual Screen</span>
+          </div>
+
+          <h2 class="screen-title">Konfigurasi Lembur</h2>
+
+          <!-- Filter Bar -->
+          <div class="filter-bar">
+            <div class="filter-input"><span>Pilih Perusahaan</span><span>⌄</span></div>
+            <div class="filter-input"><span>Pilih Jenis Lembur</span><span>⌄</span></div>
+            <div class="filter-input"><span>Pilih Tipe Hari</span><span>⌄</span></div>
+            <div class="filter-input"><span>Search</span></div>
+          </div>
+
+          <!-- Data Table -->
+          <div class="ui-table skeleton-state" id="uiTable">
+            <div class="ui-thead ui-grid-cols">
+              <div class="ui-th" data-ui="fase"><span>Fase</span><span class="sort-icon">⇅</span></div>
+              <div class="ui-th" data-ui="perusahaan"><span>Perusahaan</span><span class="sort-icon">⇅</span></div>
+              <div class="ui-th" data-ui="jenis"><span>Jenis Lembur</span><span class="sort-icon">⇅</span></div>
+              <div class="ui-th" data-ui="perhitungan"><span>Perhitungan</span><span class="sort-icon">⇅</span></div>
+              <div class="ui-th" data-ui="pengali"><span>Pengali</span><span class="sort-icon">⇅</span></div>
+              <div class="ui-th" data-ui="tipe"><span>Tipe Hari</span><span class="sort-icon">⇅</span></div>
+            </div>
+
+            <div class="ui-tbody">
+              <!-- Row 1 -->
+              <div class="ui-tr ui-grid-cols">
+                <div class="ui-td" data-ui="fase" style="text-align:center;">1</div>
+                <div class="ui-td" data-ui="perusahaan">
+                  <span class="company-main">PT Petrokimia Gresik</span>
+                  <span class="company-sub">A0000</span>
+                </div>
+                <div class="ui-td" data-ui="jenis">Malam</div>
+                <div class="ui-td" data-ui="perhitungan">Progresif</div>
+                <div class="ui-td" data-ui="pengali">1.5</div>
+                <div class="ui-td" data-ui="tipe">Workday</div>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="ui-tr ui-grid-cols">
+                <div class="ui-td" data-ui="fase" style="text-align:center;">2</div>
+                <div class="ui-td" data-ui="perusahaan">
+                  <span class="company-main">PT Pupuk Kalimantan Timur</span>
+                  <span class="company-sub">A0000</span>
+                </div>
+                <div class="ui-td" data-ui="jenis">Hari Libur Nasional</div>
+                <div class="ui-td" data-ui="perhitungan">Flat</div>
+                <div class="ui-td" data-ui="pengali">3.00</div>
+                <div class="ui-td" data-ui="tipe">Offday</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="ui-footer">
+          <span>1-10 of 85 items</span>
+          <div class="pagination">
+            <span class="page-btn">&lt;</span>
+            <span class="page-btn active">1</span>
+            <span class="page-btn">2</span>
+            <span class="page-btn">3</span>
+            <span class="page-btn">4</span>
+            <span class="page-btn">5</span>
+            <span class="page-btn">&gt;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Editorial Caption -->
+    <footer class="stage-bottom">
+      <span class="editorial-note">translating relational schema structure into clear operational tables.</span>
+      <span class="flow-summary">02 · Structure</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const tablesStage = document.getElementById('tablesStage');
+      const rowCompanyName = document.getElementById('rowCompanyName');
+      const rowOvertimeCompanyName = document.getElementById('rowOvertimeCompanyName');
+      const fkPath = document.getElementById('fkPath');
+      const fkArrowHead = document.getElementById('fkArrowHead');
+      const fkStartDot = document.getElementById('fkStartDot');
+
+      const phasePill = document.getElementById('phasePill');
+      const phaseCaption = document.getElementById('phaseCaption');
+      const stepDots = document.querySelectorAll('.step-dot');
+      const dbPanel = document.getElementById('dbPanel');
+      const screenPanel = document.getElementById('screenPanel');
+      const uiTable = document.getElementById('uiTable');
+      const splitDivider = document.getElementById('splitDivider');
+      const lightSweep = document.getElementById('lightSweep');
+
+      let totalPathLength = 120;
+
+      /**
+       * Dynamically aligns the orthogonal curved arrow so it starts at the LEFT edge
+       * of `company_name` in `config_overtime` and points directly into the RIGHT edge
+       * of `name` in `company`.
+       */
+      function updateForeignKeyArrow() {
+        if (!tablesStage || !rowCompanyName || !rowOvertimeCompanyName) return;
+
+        const stageRect = tablesStage.getBoundingClientRect();
+        const targetRect = rowCompanyName.getBoundingClientRect();
+        const sourceRect = rowOvertimeCompanyName.getBoundingClientRect();
+
+        const startX = sourceRect.left - stageRect.left;
+        const startY = sourceRect.top - stageRect.top + sourceRect.height / 2;
+
+        const endX = targetRect.right - stageRect.left + 2;
+        const endY = targetRect.top - stageRect.top + targetRect.height / 2;
+
+        const midX = (startX + endX) / 2;
+        const radius = Math.min(7, Math.abs(startY - endY) / 2, Math.abs(startX - endX) / 3);
+        const dirY = endY < startY ? -1 : 1;
+
+        const d = [
+          `M ${startX.toFixed(1)} ${startY.toFixed(1)}`,
+          `L ${(midX + radius).toFixed(1)} ${startY.toFixed(1)}`,
+          `Q ${midX.toFixed(1)} ${startY.toFixed(1)}, ${midX.toFixed(1)} ${(startY + dirY * radius).toFixed(1)}`,
+          `L ${midX.toFixed(1)} ${(endY - dirY * radius).toFixed(1)}`,
+          `Q ${midX.toFixed(1)} ${endY.toFixed(1)}, ${(midX - radius).toFixed(1)} ${endY.toFixed(1)}`,
+          `L ${(endX + 5).toFixed(1)} ${endY.toFixed(1)}`
+        ].join(' ');
+
+        fkPath.setAttribute('d', d);
+        totalPathLength = fkPath.getTotalLength() || 120;
+        fkPath.style.strokeDasharray = `${totalPathLength}`;
+
+        fkStartDot.setAttribute('cx', startX.toFixed(1));
+        fkStartDot.setAttribute('cy', startY.toFixed(1));
+
+        const tipX = endX;
+        const tipY = endY;
+        fkArrowHead.setAttribute(
+          'points',
+          `${tipX.toFixed(1)},${tipY.toFixed(1)} ${(tipX + 6.5).toFixed(1)},${(tipY - 3.8).toFixed(1)} ${(tipX + 6.5).toFixed(1)},${(tipY + 3.8).toFixed(1)}`
+        );
+      }
+
+      function setPhaseHeader(dotIndex, pillText, captionHtml) {
+        phasePill.textContent = pillText;
+        phaseCaption.innerHTML = captionHtml;
+        stepDots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === dotIndex);
+        });
+      }
+
+      function clearAllHighlights() {
+        document.querySelectorAll('.db-row').forEach((el) => {
+          el.classList.remove('fk-active', 'schema-pulse', 'pair-active', 'pair-alt');
+        });
+        document.querySelectorAll('.ui-th, .ui-td').forEach((el) => {
+          el.classList.remove('pair-active', 'pair-alt');
+        });
+      }
+
+      function pulseKeySchemaFields() {
+        const keyKeys = [
+          'overtime.phase',
+          'overtime.company_name',
+          'overtime.type',
+          'overtime.calculation',
+          'overtime.multiplier',
+          'overtime.daytime'
+        ];
+        keyKeys.forEach((key) => {
+          document.querySelectorAll(`[data-db="${key}"]`).forEach((el) => el.classList.add('schema-pulse'));
+        });
+      }
+
+      function highlightPair(dbKeys, uiKeys, captionHtml, isAlt) {
+        clearAllHighlights();
+        dbKeys.forEach((key) => {
+          document.querySelectorAll(`[data-db="${key}"]`).forEach((el) => {
+            el.classList.add('pair-active');
+            if (isAlt) el.classList.add('pair-alt');
+          });
+        });
+        uiKeys.forEach((key) => {
+          document.querySelectorAll(`[data-ui="${key}"]`).forEach((el) => {
+            el.classList.add('pair-active');
+            if (isAlt) el.classList.add('pair-alt');
+          });
+        });
+        if (captionHtml) {
+          phaseCaption.innerHTML = captionHtml;
+        }
+      }
+
+      function showForeignKey(showArrow, highlightRows) {
+        if (showArrow) {
+          fkStartDot.setAttribute('opacity', '1');
+          fkPath.style.opacity = '1';
+          fkPath.style.strokeDashoffset = '0';
+          setTimeout(() => {
+            if (fkPath.style.opacity === '1') {
+              fkArrowHead.setAttribute('opacity', '1');
+            }
+          }, 420);
+        } else {
+          fkStartDot.setAttribute('opacity', '0');
+          fkPath.style.opacity = '0';
+          fkPath.style.strokeDashoffset = `${totalPathLength}`;
+          fkArrowHead.setAttribute('opacity', '0');
+        }
+
+        rowCompanyName.classList.toggle('fk-active', !!highlightRows);
+        rowOvertimeCompanyName.classList.toggle('fk-active', !!highlightRows);
+      }
+
+      function triggerLightSweep() {
+        lightSweep.classList.remove('gliding');
+        void lightSweep.offsetWidth;
+        lightSweep.classList.add('gliding');
+        splitDivider.classList.add('sweep-active');
+        setTimeout(() => {
+          splitDivider.classList.remove('sweep-active');
+        }, 1200);
+      }
+
+      // 6 exact matching field pairs between Database Design and Actual Screen
+      const mappingPairs = [
+        {
+          db: ['overtime.phase'],
+          ui: ['fase'],
+          caption: '<code>phase</code> maps directly to the <code>Fase</code> column.'
+        },
+        {
+          db: ['overtime.company_name', 'company.name'],
+          ui: ['perusahaan'],
+          caption: '<code>company_name</code> resolves via <code>company.name</code> into <code>Perusahaan</code>.'
+        },
+        {
+          db: ['overtime.type'],
+          ui: ['jenis'],
+          caption: '<code>overtime Type</code> translates into <code>Jenis Lembur</code>.'
+        },
+        {
+          db: ['overtime.calculation'],
+          ui: ['perhitungan'],
+          caption: '<code>calculation</code> defines the formula in <code>Perhitungan</code>.'
+        },
+        {
+          db: ['overtime.multiplier'],
+          ui: ['pengali'],
+          caption: '<code>multiplier</code> populates the rate in <code>Pengali</code>.'
+        },
+        {
+          db: ['overtime.daytime'],
+          ui: ['tipe'],
+          caption: '<code>daytime</code> structures day categories in <code>Tipe Hari</code>.'
+        }
+      ];
+
+      let timers = [];
+
+      function schedule(fn, delay) {
+        const id = setTimeout(fn, delay);
+        timers.push(id);
+      }
+
+      function clearTimers() {
+        timers.forEach((id) => clearTimeout(id));
+        timers = [];
+      }
+
+      function runLoop() {
+        clearTimers();
+        updateForeignKeyArrow();
+
+        // PHASE 1 (0ms - 3400ms): Database Design Schema & Foreign Key Focus
+        clearAllHighlights();
+        showForeignKey(false, false);
+        dbPanel.classList.add('panel-focus');
+        screenPanel.classList.add('dimmed');
+        screenPanel.classList.remove('panel-focus');
+        uiTable.classList.add('skeleton-state');
+
+        setPhaseHeader(
+          0,
+          '01 · Database Relations',
+          'Foreign key <code>company_name</code> in <code>config_overtime</code> references <code>name</code> in <code>company</code>.'
+        );
+
+        schedule(() => {
+          updateForeignKeyArrow();
+          showForeignKey(true, true);
+        }, 400);
+
+        schedule(() => {
+          pulseKeySchemaFields();
+          // Keep FK highlight intact alongside pulse
+          rowCompanyName.classList.add('fk-active');
+          rowOvertimeCompanyName.classList.add('fk-active');
+        }, 1750);
+
+        // PHASE 2 (3400ms - 13200ms): Left-to-Right Light Sweep & Synchronized Column Mapping
+        schedule(() => {
+          dbPanel.classList.remove('panel-focus');
+          screenPanel.classList.remove('dimmed');
+          uiTable.classList.remove('skeleton-state');
+          triggerLightSweep();
+
+          setPhaseHeader(
+            1,
+            '02 · Synchronized Structure',
+            'Each database field illuminates together with its matching UI column.'
+          );
+        }, 3400);
+
+        mappingPairs.forEach((pair, index) => {
+          schedule(() => {
+            highlightPair(pair.db, pair.ui, pair.caption, index % 2 === 1);
+          }, 3850 + index * 1550);
+        });
+
+        // PHASE 3 (13200ms - 16200ms): Complete Actual Screen Showcase
+        schedule(() => {
+          clearAllHighlights();
+          dbPanel.classList.remove('panel-focus');
+          screenPanel.classList.remove('dimmed');
+          screenPanel.classList.add('panel-focus');
+
+          setPhaseHeader(
+            2,
+            '03 · Actual Screen',
+            '<code>Konfigurasi Lembur</code> renders the relational schema as a scannable table.'
+          );
+        }, 13200);
+
+        // Seamless Loop Restart
+        schedule(() => {
+          runLoop();
+        }, 16400);
+      }
+
+      window.addEventListener('resize', updateForeignKeyArrow);
+      window.addEventListener('load', () => {
+        updateForeignKeyArrow();
+        runLoop();
+      });
+
+      requestAnimationFrame(() => {
+        updateForeignKeyArrow();
+        runLoop();
+      });
+    })();
+  </script>
+</body>
+</html>

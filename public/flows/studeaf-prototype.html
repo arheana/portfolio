@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1000" />
+<title>04 Prototype and Test — STUDEAF Lo-fi to Hi-fi and Usability Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* STUDEAF palette, from the app: primary blue, deep blue, orange accent, soft blue surfaces */
+  --ink:#16233B;--ink2:#4A5872;--muted:#8592A8;--line:#DCE6F3;
+  --blue:#3B82E0;--blue-deep:#2559B8;--blue-soft:#EAF2FD;--blue-mid:#CFE1FA;
+  --orange:#F29A2E;--orange-deep:#C9721A;--orange-soft:#FEF1DF;
+  --bg:#F4F7FB;--card:#FFFFFF;
+}
+html,body{overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{width:1000px}
+.stage{width:1000px;padding:22px 26px 18px;background:linear-gradient(160deg,#FFFFFF 0%,#F6F9FE 100%);border:1.5px solid var(--line);border-radius:20px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tag{font-size:12px;font-weight:600;color:var(--blue-deep);background:var(--blue-soft);border:1px solid var(--blue-mid);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.steps{display:flex;gap:6px}
+.steps span{font-size:11.5px;font-weight:500;color:var(--muted);border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.steps span::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}
+.foot{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted)}
+.foot em{color:var(--blue-deep);font-style:italic}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-delay:0s!important}}
+.proto{font-size:11.5px;font-weight:600;color:var(--orange-deep);background:var(--orange-soft);border:1px solid #F8D9AE;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.proto::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);animation:live 1.6s ease-in-out infinite}
+@keyframes live{50%{opacity:.25}}
+/* tabs: a segmented control; the tabs you haven't opened breathe until you tap one */
+.tabs{display:flex;gap:4px;padding:4px;background:var(--blue-soft);border:1px solid var(--blue-mid);border-radius:12px}
+.tabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--blue-deep);padding:7px 14px;border-radius:9px;position:relative;transition:background .25s,color .25s,box-shadow .25s}
+.tabs button i{font-style:normal;font-size:11px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--blue-deep);border:1px solid var(--blue-mid)}
+.tabs button[aria-selected="true"]{background:var(--blue-deep);color:#fff;box-shadow:0 4px 12px rgba(37,89,184,.28)}
+.tabs button[aria-selected="true"] i{background:rgba(255,255,255,.18);border-color:transparent;color:#fff}
+.tabs button:hover:not([aria-selected="true"]){background:#fff}
+.tabs button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.tabs:not(.used) button:not([aria-selected="true"]){animation:tap-hint 2.4s ease-in-out infinite}
+.tabs:not(.used) button:not([aria-selected="true"]):nth-child(3){animation-delay:.4s}
+@keyframes tap-hint{0%,60%,100%{box-shadow:0 0 0 0 rgba(59,130,224,0);background:transparent}30%{box-shadow:0 0 0 3px rgba(59,130,224,.28);background:#fff}}
+.right{display:flex;align-items:center;gap:12px;flex-direction:row-reverse}
+.slot{display:grid}
+.phase{grid-area:1/1;display:flex;flex-direction:column;gap:14px;visibility:hidden}
+.phase.on{visibility:visible}
+.phase .in{opacity:0;transform:translateY(6px)}
+.phase.on .in{animation:rise .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--k,0) * 55ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.ph-h{display:flex;align-items:baseline;gap:12px}
+.ph-h h3{font-size:19px;font-weight:700;letter-spacing:-.015em}
+.ph-h p{font-size:13px;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.phase .in{opacity:1;transform:none}.phase.on .in{animation:none}.tabs button{animation:none!important}}
+.ph-h h3{font-family:'Newsreader',serif;font-weight:600}
+</style>
+</head>
+<body>
+<style>
+/* tab 1: each screen starts as its wireframe, then a scan line sweeps across and reveals the final design */
+.ph-sub{font-size:13px;color:var(--ink2)}
+.phones{display:grid;grid-template-columns:repeat(4,186px);justify-content:space-between;align-items:start}
+.phone{display:flex;flex-direction:column;gap:10px}
+.ph-top{display:flex;justify-content:space-between;align-items:center}
+.ph-top h4{font-size:13px;font-weight:700}
+.state{font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:#EEF1F5;color:var(--muted);transition:background .3s,color .3s}
+.frame{position:relative;aspect-ratio:390/844;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 12px 28px -16px rgba(22,35,59,.35)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.frame .hi{clip-path:inset(0 100% 0 0)}
+.frame .scan{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--blue);box-shadow:0 0 14px 3px rgba(59,130,224,.45);opacity:0}
+.phone.go .hi{animation:reveal 1.3s cubic-bezier(.6,0,.3,1) forwards}
+.phone.go .scan{animation:scan 1.3s cubic-bezier(.6,0,.3,1) forwards}
+.phone.done .hi{clip-path:none;animation:none}
+.phone.done .state,.phone.go .state{background:var(--blue-soft);color:var(--blue-deep)}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes scan{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+/* tab 2: what the test showed */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.m{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.m b{font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--blue-deep)}
+.m.o b{color:var(--orange-deep)}
+.m span{font-size:12px;color:var(--ink2)}
+.bar{height:6px;border-radius:99px;background:#EEF1F5;overflow:hidden;margin:6px 0 4px}
+.bar u{display:block;height:100%;width:var(--v);border-radius:99px;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+.m.o .bar u{background:var(--orange)}
+.phase.on .bar u{animation:fill 1s cubic-bezier(.2,.8,.2,1) .35s forwards}
+@keyframes fill{to{transform:none}}
+.m small{font-size:11px;font-weight:600;color:var(--muted)}
+.read{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.card{border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.card h4{font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.card p{font-size:15px;line-height:1.5;font-weight:500}
+.card.heard{background:var(--blue-soft);border:1px solid var(--blue-mid)}.card.heard h4{color:var(--blue-deep)}
+.card.next{background:var(--orange-soft);border:1px solid #F8D9AE}.card.next h4{color:var(--orange-deep)}
+.to{align-self:center;color:var(--muted);font-size:18px}
+.who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+.who i{display:inline-flex}
+.who i span{width:22px;height:22px;border-radius:50%;background:var(--blue-mid);border:2px solid #fff;margin-left:-6px;display:grid;place-items:center;font-size:10px;font-weight:700;font-style:normal;color:var(--blue-deep)}
+.who i span:first-child{margin-left:0}
+/* tab 3: the guide we added after testing, played on the phone with the taps shown */
+.iter{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:56px;align-items:center}
+.iter-l{display:flex;flex-direction:column;gap:14px}
+.stops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stop{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;transition:border-color .3s,background .3s,box-shadow .3s}
+.stop i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#EEF1F5;color:var(--muted);transition:background .3s,color .3s}
+.stop b{display:block;font-size:13.5px;font-weight:700;margin-bottom:2px}
+.stop span{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.stop.cur{border-color:var(--blue-mid);background:var(--blue-soft);box-shadow:0 6px 16px -10px rgba(37,89,184,.4)}
+.stop.cur i{background:var(--blue-deep);color:#fff}
+.gphone{position:relative;width:196px;aspect-ratio:390/844;border-radius:26px;padding:6px;background:#16233B;box-shadow:0 18px 30px -20px rgba(22,35,59,.55)}
+.gscreen{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#fff}
+.gscreen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .3s cubic-bezier(0,0,.58,1)}
+.gscreen img.on{opacity:1}
+.ghand{position:absolute;z-index:99;left:60%;top:85%;width:22px;height:25px;margin:-2px 0 0 -7px;pointer-events:none;opacity:0;filter:drop-shadow(0 2px 4px rgba(22,35,59,.35));transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),opacity .3s ease,transform .15s ease;transform-origin:30% 10%}
+.ghand.show{opacity:1}.ghand.press{transform:scale(.86)}
+</style>
+<div class="stage">
+  <div class="top">
+    <span class="tag">04 · Prototype &amp; Test</span>
+    <div class="right"><div class="tabs" role="tablist"><button type="button" role="tab"><i>1</i>Lo-fi to hi-fi</button><button type="button" role="tab"><i>2</i>Usability test</button><button type="button" role="tab"><i>3</i>Iteration</button></div></div>
+  </div>
+  <div class="slot">
+    <section class="phase p1">
+      <div class="ph-h"><h3>From wireframe to final screen</h3><p>the same layouts, refined in Figma</p></div>
+      <div class="phones">
+        <div class="phone in"><div class="ph-top"><h4>Home</h4><span class="state">Lo-fi</span></div><div class="frame"><img src="studeaf-proto/home-lofi.jpg" alt="Home wireframe"><img class="hi" src="studeaf-proto/home-hifi.jpg" alt="Home final design"><span class="scan"></span></div></div>
+        <div class="phone in"><div class="ph-top"><h4>AI summary</h4><span class="state">Lo-fi</span></div><div class="frame"><img src="studeaf-proto/summary-lofi.jpg" alt="Summary wireframe"><img class="hi" src="studeaf-proto/summary-hifi.jpg" alt="Summary final design"><span class="scan"></span></div></div>
+        <div class="phone in"><div class="ph-top"><h4>Forum</h4><span class="state">Lo-fi</span></div><div class="frame"><img src="studeaf-proto/forum-lofi.jpg" alt="Forum wireframe"><img class="hi" src="studeaf-proto/forum-hifi.jpg" alt="Forum final design"><span class="scan"></span></div></div>
+        <div class="phone in"><div class="ph-top"><h4>Interpreter</h4><span class="state">Lo-fi</span></div><div class="frame"><img src="studeaf-proto/jbi-lofi.jpg" alt="Interpreter list wireframe"><img class="hi" src="studeaf-proto/jbi-hifi.jpg" alt="Interpreter list final design"><span class="scan"></span></div></div>
+      </div>
+    </section>
+    <section class="phase p2">
+      <div class="ph-h"><h3>Usability test</h3><p>remote, through Maze</p></div>
+      <div class="who in"><i><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></i>Five Deaf users, followed by short interviews</div>
+      <div class="metrics">
+        <div class="m in"><small>Task success</small><b>100%</b><div class="bar" style="--v:100%"><u></u></div><span>Everyone finished every task.</span></div>
+        <div class="m o in"><small>Usability score</small><b>76</b><div class="bar" style="--v:76%"><u></u></div><span>Medium, with room to improve.</span></div>
+        <div class="m o in"><small>Misclick rate</small><b>33.26%</b><div class="bar" style="--v:33.26%"><u></u></div><span>Users tapped around before finding the way.</span></div>
+        <div class="m in"><small>Average duration</small><b>63.68s</b><span>Per task, across all users.</span></div>
+      </div>
+      <div class="read">
+        <div class="card heard in"><h4>What we heard</h4><p>Users liked the design but needed time to get used to it.</p></div>
+        <span class="to in">→</span>
+        <div class="card next in"><h4>What we’d change</h4><p>Add a short guide that shows how the app works before the first session.</p></div>
+      </div>
+    </section>
+    <section class="phase p3">
+      <div class="ph-h"><h3>Adding a short guide</h3><p>shown once, right after the first login</p></div>
+      <div class="iter">
+        <div class="iter-l">
+          <div class="read">
+            <div class="card heard in"><h4>What testing showed</h4><p>Users needed time to find their way, and a third of their taps missed.</p></div>
+            <span class="to in">→</span>
+            <div class="card next in"><h4>What we added</h4><p>Four short stops that point to each feature on the home screen.</p></div>
+          </div>
+          <div class="stops">
+            <div class="stop in" data-s="1"><i>1</i><div><b>Translation</b><span>Captions and the 3D sign avatar</span></div></div>
+            <div class="stop in" data-s="2"><i>2</i><div><b>Summary</b><span>Recordings and notes to review later</span></div></div>
+            <div class="stop in" data-s="3"><i>3</i><div><b>Discussion forum</b><span>Learning with Teman Tuli and Teman Dengar</span></div></div>
+            <div class="stop in" data-s="4"><i>4</i><div><b>JBI service</b><span>Booking a trusted interpreter nearby</span></div></div>
+          </div>
+        </div>
+        <div class="gphone in"><div class="gscreen" id="gscreen">
+          <svg class="ghand" id="ghand" viewBox="0 0 30 34" aria-hidden="true"><path d="M9.5 2.5a2.5 2.5 0 0 1 5 0v10.2l.9-.2a2.4 2.4 0 0 1 2.9 1.6l.1.3.9-.2a2.4 2.4 0 0 1 2.9 1.7l.1.3.6-.1a2.4 2.4 0 0 1 2.9 2.2v6.2c0 4.6-3.3 8.5-8.4 8.5h-1.7c-2.6 0-4.6-1-6.3-3.1l-5.4-6.9a2.3 2.3 0 0 1 .4-3.2 2.4 2.4 0 0 1 3.1.2l2.1 2V2.5z" fill="#fff" stroke="#16233B" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 13v6m4.3-4.8v5m4-3.9v4.4" stroke="#16233B" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+// tab 1 loop: wireframes for a beat, then each screen is revealed in turn, held, and reset
+(function () {
+  const phones = [...document.querySelectorAll(".phone")]
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { phones.forEach(p => { p.classList.add("done"); p.querySelector(".state").textContent = "Hi-fi" }); return }
+  function run() {
+    phones.forEach(p => { p.classList.remove("go", "done"); p.querySelector(".state").textContent = "Lo-fi" })
+    phones.forEach((p, i) => {
+      setTimeout(() => { p.classList.add("go"); p.querySelector(".state").textContent = "Hi-fi" }, 1800 + i * 900)
+    })
+    setTimeout(run, 1800 + phones.length * 900 + 3800)
+  }
+  run()
+})()
+</script>
+<script>
+// tab 3 loop: the home screen, then each guide stop dissolves in (Smart Animate, as in Figma)
+// and the hand taps "Lanjutkan" to move on; the matching stop on the left lights up
+(function () {
+  const G = [{ img: "guide-0", s: 0, hold: 1600 }, { img: "guide-1", s: 1, hold: 2600, tap: [68.8, 74.6] }, { img: "guide-2", s: 2, hold: 2600, tap: [72.2, 36.6] }, { img: "guide-3", s: 3, hold: 2600, tap: [61.2, 74.6] }, { img: "guide-4", s: 4, hold: 2600, tap: [73.2, 76.3] }]
+  const scr = document.getElementById("gscreen"), hand = document.getElementById("ghand"), stops = [...document.querySelectorAll(".stop")]
+  const imgs = G.map(f => { const im = new Image(); im.src = "studeaf-proto/" + f.img + ".jpg"; im.alt = ""; scr.insertBefore(im, hand); return im })
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { imgs[1].classList.add("on"); return }
+  let i = -1, z = 1
+  function play(k) {
+    const prev = imgs[i], im = imgs[k]; im.style.zIndex = ++z; im.classList.add("on")
+    if (prev && prev !== im) setTimeout(() => prev.classList.remove("on"), 320)
+    i = k
+    const f = G[k]; stops.forEach(st => st.classList.toggle("cur", +st.dataset.s === f.s))
+    const next = (k + 1) % G.length
+    if (f.tap) {
+      setTimeout(() => { hand.classList.add("show"); hand.style.left = f.tap[0] + "%"; hand.style.top = f.tap[1] + "%" }, 500)
+      setTimeout(() => hand.classList.add("press"), f.hold - 380)
+      setTimeout(() => hand.classList.remove("press"), f.hold - 160)
+      if (next === 0) setTimeout(() => hand.classList.remove("show"), f.hold + 200)
+      setTimeout(() => play(next), next === 0 ? f.hold + 1400 : f.hold)
+    } else setTimeout(() => play(next), f.hold)
+  }
+  play(0)
+})()
+</script>
+
+<script>
+// tabs: click (or arrow keys) to switch; each panel's items rise in with a small stagger
+(function () {
+  const tabs = document.querySelector(".tabs"), btns = [...tabs.querySelectorAll("button")]
+  const panels = [...document.querySelectorAll(".phase")]
+  panels.forEach(p => [...p.querySelectorAll(".in")].forEach((el, k) => el.style.setProperty("--k", k)))
+  function show(i, user) {
+    btns.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1 })
+    panels.forEach((p, j) => p.classList.toggle("on", j === i))
+    if (user) tabs.classList.add("used")
+  }
+  btns.forEach((b, i) => {
+    b.addEventListener("click", () => show(i, true))
+    b.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0
+      if (d) { const n = (i + d + btns.length) % btns.length; show(n, true); btns[n].focus() }
+    })
+  })
+  show(0)
+})()
+</script>
+</body>
+</html>

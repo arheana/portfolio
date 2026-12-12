@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1000" /><title>CARA — From design to SwiftUI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,-apple-system,system-ui,sans-serif;color:#1C2A4A;-webkit-font-smoothing:antialiased}
+body{width:1000px}
+.stage{width:1000px;padding:22px 26px;border:1px solid #E5E7EB;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(17,24,39,.05);display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:center}
+.phone{position:relative;width:260px;aspect-ratio:804/1748;border-radius:33px;padding:7px;background:#1C2A4A;box-shadow:0 22px 34px -24px rgba(28,42,74,.6)}
+.screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#fff}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s ease}
+.screen img.on{opacity:1}
+.box{position:absolute;z-index:6;border-radius:11px;border:2px solid var(--c);box-shadow:0 0 0 9999px rgba(28,42,74,.38);transition:left .55s cubic-bezier(.45,0,.2,1),top .55s cubic-bezier(.45,0,.2,1),width .55s cubic-bezier(.45,0,.2,1),height .55s cubic-bezier(.45,0,.2,1),border-color .3s}
+.n{--c:#5C86E6}.c{--c:#B7CC2E}
+.side{display:flex;flex-direction:column;gap:12px}
+.head{display:flex;align-items:center;justify-content:space-between}
+.head b{font-size:15px;font-weight:700;letter-spacing:-.01em;transition:opacity .25s}
+.head em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,#fff);color:#2B3F6E}
+.head em.c{color:#4A5512}
+.editor{border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;background:#FFFFFF}
+.tabbar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#F2F2F7;border-bottom:1px solid #E5E7EB;font-size:12px;font-weight:600;color:#4B5563}
+.tabbar i{width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,#F05138,#F8A33B);flex:none}
+.tabbar span{transition:opacity .25s}
+pre{margin:0;padding:12px 0;height:334px;overflow:hidden;font:12.5px/22px "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:#262626;counter-reset:ln}
+.l{display:block;padding:0 16px 0 0;white-space:pre;position:relative;transition:background .3s,opacity .3s;opacity:.45}
+.l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:38px;padding-right:14px;text-align:right;color:#A0A7B4}
+.l.hl{opacity:1;background:#EEF3FD;box-shadow:inset 3px 0 0 var(--c)}
+.kw{color:#9B2393;font-weight:600}.st{color:#C41A16}.nu{color:#1C00CF}.ty{color:#0B4F79}.at{color:#815F03}.me{color:#326D74}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots span{width:6px;height:6px;border-radius:50%;background:#D7DDEA;transition:background .3s,width .3s}
+.dots span.on{width:18px;border-radius:99px;background:#7FA3E8}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="stage">
+  <div class="phone"><div class="screen" id="screen"><span class="box n" id="box"></span></div></div>
+  <div class="side">
+    <div class="head"><b id="title"></b><em id="kind"></em></div>
+    <div class="editor"><div class="tabbar"><i></i><span id="file"></span></div><pre id="code"></pre></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+<script>
+const STEPS = [{"img": "home", "b": [4, 7.4, 21, 5], "file": "HomeView.swift", "t": "Large title", "k": "n", "code": [".toolbar {", "    ToolbarItem(placement: .topBarTrailing) {", "        Button { showAddRoutineSheet = true } label: {", "            Image(systemName: \"plus\")", "        }", "        .buttonStyle(.borderedProminent)", "    }", "}", ".navigationTitle(\"Cara\")", ".toolbarTitleDisplayMode(.inlineLarge)"], "hl": [8, 9]}, {"img": "home", "b": [82, 6.8, 13.5, 6], "file": "HomeView.swift", "t": "Add button in the toolbar", "k": "n", "code": [".toolbar {", "    ToolbarItem(placement: .topBarTrailing) {", "        Button { showAddRoutineSheet = true } label: {", "            Image(systemName: \"plus\")", "        }", "        .buttonStyle(.borderedProminent)", "    }", "}", ".navigationTitle(\"Cara\")", ".toolbarTitleDisplayMode(.inlineLarge)"], "hl": [1, 2, 3, 4, 5, 6]}, {"img": "home", "b": [4.5, 14, 91, 5], "file": "HomeView.swift", "t": "Date picker in a popover", "k": "n", "code": ["Button { showDatePicker.toggle() } label: {", "    HStack {", "        Text(formattedDateString)", "        Spacer()", "        Image(systemName: \"chevron.down\")", "    }", "}", ".popover(isPresented: $showDatePicker, arrowEdge: .top) {", "    DatePicker(\"Select Date\",", "               selection: \u2026,", "               displayedComponents: .date)", "        .datePickerStyle(.graphical)", "}"], "hl": [7, 8, 9, 10, 11, 12]}, {"img": "home", "b": [8.5, 27, 18.5, 9], "file": "RoutineCard.swift", "t": "Progress ring that scales with text size", "k": "c", "code": ["@ScaledMetric(relativeTo: .body) private var ringSize = 55", "@ScaledMetric(relativeTo: .body) private var lineWidth = 12", "", "ZStack {", "    Circle()", "        .stroke(Color.gray.opacity(0.25), lineWidth: lineWidth)", "    Circle()", "        .trim(from: 0, to: progress)", "        .stroke(Color.appPrimary,", "                style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))", "        .rotationEffect(.degrees(-90))", "    Text(\"\\(done)/\\(total)\")", "}", ".frame(width: ringSize, height: ringSize)"], "hl": [0, 1, 6, 7, 8, 9, 10, 13]}, {"img": "home", "b": [25, 90.3, 50, 7.6], "file": "ContentView.swift", "t": "Tab bar", "k": "n", "code": ["TabView(selection: $selectedTab) {", "    NavigationStack { HomeView() }", "        .tag(Tab.routine)", "        .tabItem { Image(systemName: \"accessibility\") }", "", "    NavigationStack { LearnView() }", "        .tag(Tab.learn)", "        .tabItem { Image(systemName: \"book.pages\") }", "}", ".tint(.appSecondary)"], "hl": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}, {"img": "task", "b": [33, 8.3, 34, 5.2], "file": "RoutineDetailView.swift", "t": "Title with the date below it", "k": "n", "code": [".toolbar {", "    ToolbarItem(placement: .principal) {", "        VStack(spacing: 2) {", "            Text(routine.routineName)", "                .font(.title3)", "                .bold()", "            Text(selectedDay.formatted(date: .long, time: .omitted))", "                .font(.caption)", "        }", "    }", "}"], "hl": [1, 2, 3, 4, 5, 6, 7, 8, 9]}, {"img": "task", "b": [4.8, 14.9, 90.5, 4.6], "file": "RoutineDetailView.swift", "t": "Segmented control", "k": "n", "code": ["Picker(\"Routine Detail Element\", selection: $currentElement) {", "    Text(\"Task\")", "        .tag(RoutineDetailElement.task)", "    Text(\"Note\")", "        .tag(RoutineDetailElement.note)", "}", ".pickerStyle(.segmented)"], "hl": [0, 1, 2, 3, 4, 5, 6]}]
+;(function () {
+  const screen = document.getElementById("screen"), box = document.getElementById("box"), code = document.getElementById("code")
+  const title = document.getElementById("title"), kind = document.getElementById("kind"), file = document.getElementById("file"), dots = document.getElementById("dots")
+  const imgs = {}
+  STEPS.forEach(s => { if (!imgs[s.img]) { const im = new Image(); im.src = "cara-proto/" + s.img + ".jpg"; im.alt = ""; screen.insertBefore(im, box); imgs[s.img] = im } })
+  const dotEls = STEPS.map(() => dots.appendChild(document.createElement("span")))
+  // a small Swift highlighter in Xcode's light theme
+  const KW = /^(let|var|private|some|if|else|in|true|false|struct|func|return)$/
+  const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  function paint(line) {
+    return line.replace(/("(?:[^"\\]|\\.)*")|(@\w+)|(\.\w+)|(\b\d+(?:\.\d+)?\b)|(\b[A-Z]\w*)|(\b[a-z]\w*\b)|([^"@.\w]+)/g, (m, s, a, mem, n, ty, w, rest) =>
+      s ? `<span class="st">${esc(s)}</span>` : a ? `<span class="at">${a}</span>` : mem ? `<span class="me">${mem}</span>` :
+      n ? `<span class="nu">${n}</span>` : ty ? `<span class="ty">${ty}</span>` : w ? (KW.test(w) ? `<span class="kw">${w}</span>` : w) : esc(rest))
+  }
+  let shownCode = null, i = -1
+  function go(k) {
+    const s = STEPS[k]; i = k
+    Object.entries(imgs).forEach(([n, im]) => im.classList.toggle("on", n === s.img))
+    const [l, t, w, h] = s.b; Object.assign(box.style, { left: l + "%", top: t + "%", width: w + "%", height: h + "%" })
+    box.className = "box " + s.k; code.style.setProperty("--c", s.k === "n" ? "#5C86E6" : "#B7CC2E")
+    title.textContent = s.t; kind.textContent = s.k === "n" ? "NATIVE" : "CUSTOM"; kind.className = s.k; kind.style.setProperty("--c", s.k === "n" ? "#5C86E6" : "#B7CC2E")
+    file.textContent = s.file
+    const key = s.file + s.code.join("\n")
+    if (shownCode !== key) { code.innerHTML = s.code.map(c => `<span class="l">${paint(c) || " "}</span>`).join(""); shownCode = key }
+    ;[...code.children].forEach((el, j) => el.classList.toggle("hl", s.hl.includes(j)))
+    dotEls.forEach((d, j) => d.classList.toggle("on", j === k))
+  }
+  go(0)
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  setInterval(() => go((i + 1) % STEPS.length), 3200)
+})()
+</script></body></html>

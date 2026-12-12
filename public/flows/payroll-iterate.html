@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 Design &amp; Iterate — Team Feedback &amp; Iterated UI Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and core box sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Design tokens aligned with Flows 01 & 02 */
+    :root {
+      --bg-outer: #F3F5F8;
+      --grid-line: #E6EBF0;
+      --stage-bg-start: #FFFFFF;
+      --stage-bg-end: #F6F8FB;
+      --stage-outer-border: #D9E2EC;
+      --card-bg: #FFFFFF;
+      --card-border: #D9E2EC;
+      --ink-primary: #16263F;
+      --ink-secondary: #4B5A70;
+      --ink-muted: #7A8699;
+      --brand-accent: #0B5FA8;
+      --brand-soft: #E4F0FA;
+      --brand-mid: #D3E6F6;
+      --brand-ring: rgba(11, 95, 168, 0.16);
+      --periwinkle-bg: #FBF0C9;
+      --periwinkle-ink: #8A6500;
+      --sky-soft: #FDF6DE;
+      --sky-border: #D9A800;
+      --sage-soft: #E6F2EA;
+      --sage-ink: #29623E;
+      --slack-plum-top: #3F0E40;
+      --slack-plum-bottom: #2C092D;
+      --slack-plum-bar: #4A154B;
+      --slack-leave-red: #D93856;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-outer);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 2.4vh, 24px);
+    }
+
+    /* Main presentation stage matching Flows 01 & 02 */
+    .stage {
+      width: 100%;
+      max-width: 1040px;
+      min-height: min(610px, calc(100vh - 36px));
+      background: linear-gradient(160deg, var(--stage-bg-start) 0%, var(--stage-bg-end) 100%);
+      border-radius: 24px;
+      border: 1.5px solid var(--stage-outer-border);
+      padding: clamp(16px, 2.2vh, 24px) clamp(18px, 2.6vw, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(11, 95, 168, 0.06),
+        0 16px 38px rgba(22, 38, 63, 0.07);
+    }
+
+    /* Top header bar */
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 6;
+    }
+
+    .step-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--brand-accent);
+      background: var(--brand-soft);
+      border: 1px solid rgba(11, 95, 168, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Sequential step indicators */
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .p-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(11, 95, 168, 0.12);
+      transition: all 0.4s ease;
+      white-space: nowrap;
+    }
+
+    .p-dot .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.45;
+    }
+
+    /* Two-column workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 16px;
+      flex: 1;
+      margin: 14px 0 12px;
+      position: relative;
+      min-height: 0;
+    }
+
+    /* Shared artifact window card */
+    .artifact-win {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 14px rgba(22, 38, 63, 0.04);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transform-origin: center;
+      will-change: transform, opacity, box-shadow, border-color;
+    }
+
+    /* Status badge inside each card */
+    .review-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--brand-accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3.5px 9.5px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(11, 95, 168, 0.22);
+      opacity: 0;
+      transform: translateY(-4px) scale(0.95);
+    }
+
+    .review-badge.badge-iterated {
+      background: var(--periwinkle-ink);
+      box-shadow: 0 4px 10px rgba(138, 101, 0, 0.24);
+    }
+
+    .review-badge svg {
+      width: 10px;
+      height: 10px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Soft reading scan sweep */
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 95, 168, 0) 0%,
+        rgba(228, 240, 250, 0.72) 50%,
+        rgba(11, 95, 168, 0) 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      z-index: 9;
+    }
+
+    /* Card top toolbar */
+    .doc-toolbar {
+      background: #F6F8FB;
+      border-bottom: 1px solid var(--card-border);
+      padding: 5.5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .doc-pill-label {
+      font-weight: 600;
+      color: var(--brand-accent);
+      background: var(--brand-soft);
+      border: 1px solid rgba(11, 95, 168, 0.16);
+      padding: 2px 7.5px;
+      border-radius: 6px;
+      font-size: 9.5px;
+    }
+
+    /* =========================================================
+       LEFT CARD: SLACK PURPLE HUDDLE FRAME + CENTERED SCREEN
+       ========================================================= */
+    .slack-huddle-frame {
+      flex: 1;
+      background: linear-gradient(180deg, var(--slack-plum-top) 0%, var(--slack-plum-bottom) 100%);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* Compact top huddle status bar */
+    .huddle-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #FFFFFF;
+      font-size: 7.6px;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .huddle-status-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 6.9px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+
+    .huddle-title {
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .huddle-avatars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .h-av {
+      width: 15px;
+      height: 15px;
+      border-radius: 5px;
+      font-size: 6.4px;
+      font-weight: 600;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--brand-accent);
+    }
+
+    .h-av.av-sky { background: var(--sky-border); }
+    .h-av.av-sage { background: var(--sage-ink); }
+    .h-av.av-plum { background: #7A3E7E; }
+
+    /* Centered reviewed payroll screen filling top-to-bottom inside purple frame */
+    .centered-review-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: stretch;
+      padding: 0 14px;
+      position: relative;
+      min-height: 0;
+    }
+
+    .shared-payroll-screen {
+      width: 100%;
+      flex: 1;
+      min-height: 100%;
+      background: #FFFFFF;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 24px rgba(18, 3, 19, 0.35);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid #E8EFF6;
+      padding-bottom: 5px;
+      flex-shrink: 0;
+    }
+
+    .screen-header-title {
+      font-size: 9.2px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .action-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .action-btn-ghost {
+      font-size: 6.8px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: #F6F8FB;
+      border: 1px solid var(--card-border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .action-btn-primary {
+      font-size: 6.8px;
+      font-weight: 600;
+      color: var(--brand-accent);
+      background: var(--brand-soft);
+      border: 1px solid rgba(11, 95, 168, 0.25);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .review-table-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .review-table {
+      width: 100%;
+      flex: 1;
+      border-collapse: collapse;
+      font-size: 7.2px;
+    }
+
+    .review-table thead {
+      background: #EEF4FA;
+    }
+
+    .review-table th {
+      background: #EEF4FA;
+      color: var(--ink-secondary);
+      font-weight: 600;
+      text-align: left;
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+
+    .review-table tbody tr {
+      height: 100%;
+    }
+
+    .review-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid #E8EFF6;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      vertical-align: top;
+    }
+
+    .review-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .review-table td.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 6.9px;
+    }
+
+    .status-open {
+      display: inline-block;
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      border: 1px solid rgba(11, 95, 168, 0.22);
+      font-size: 6.5px;
+      font-weight: 600;
+      padding: 1.5px 5.5px;
+      border-radius: 999px;
+    }
+
+    .screen-foot-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 6.8px;
+      color: var(--ink-muted);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .pagination-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .page-num-active {
+      border: 1px solid var(--brand-accent);
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      font-weight: 600;
+      padding: 0.5px 4.5px;
+      border-radius: 3px;
+    }
+
+    /* Floating feedback chat bubbles over the review session */
+    .floating-chat-stack {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .feedback-bubble {
+      background: rgba(36, 9, 37, 0.94);
+      color: #FFFFFF;
+      border: 1px solid rgba(245, 220, 231, 0.34);
+      border-radius: 9px;
+      padding: 5px 8px;
+      box-shadow: 0 8px 18px rgba(22, 4, 23, 0.32);
+      display: flex;
+      align-items: flex-start;
+      gap: 6.5px;
+      font-size: 7.5px;
+      line-height: 1.3;
+      opacity: 0;
+      transform: translateY(8px) scale(0.95);
+    }
+
+    .fb-1 { animation: bubbleShow1 9.5s infinite ease-in-out; }
+    .fb-2 { animation: bubbleShow2 9.5s infinite ease-in-out; }
+    .fb-3 { animation: bubbleShow3 9.5s infinite ease-in-out; }
+
+    .fb-badge {
+      background: var(--brand-accent);
+      color: #FFFFFF;
+      font-size: 6.6px;
+      font-weight: 600;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .fb-badge.qa { background: var(--sky-border); }
+    .fb-badge.fe { background: var(--sage-ink); }
+
+    .fb-text strong {
+      color: #D3E6F6;
+      font-weight: 600;
+      margin-right: 3px;
+    }
+
+    /* Bottom Slack huddle control bar with flat icons */
+    .huddle-bottombar {
+      background: var(--slack-plum-bar);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      z-index: 4;
+    }
+
+    .huddle-controls-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .h-ctrl-btn {
+      height: 19px;
+      padding: 0 6.5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 6.9px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .h-ctrl-btn svg {
+      width: 10px;
+      height: 10px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .h-leave-btn {
+      background: var(--slack-leave-red);
+      color: #FFFFFF;
+      font-size: 7px;
+      font-weight: 600;
+      padding: 3.5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       RIGHT CARD: ITERATED PRODUCTION UI (PERHITUNGAN GAJI)
+       ========================================================= */
+    .iterated-body {
+      padding: 9px 12px;
+      background: #FFFFFF;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .breadcrumb {
+      font-size: 7.2px;
+      color: var(--ink-muted);
+    }
+
+    .breadcrumb b {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .page-heading {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Cycle tabs */
+    .cycle-tabs {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 4px;
+    }
+
+    .cycle-tab {
+      font-size: 7.8px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .cycle-tab.active {
+      color: var(--periwinkle-ink);
+      font-weight: 600;
+    }
+
+    .cycle-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4.5px;
+      height: 2px;
+      background: var(--periwinkle-ink);
+      border-radius: 2px;
+    }
+
+    /* Filter row */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--card-border);
+      background: #F6F8FB;
+      color: var(--ink-secondary);
+      border-radius: 5px;
+      padding: 2.5px 7px;
+      font-size: 7.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Period accordion table */
+    .accordion-box {
+      border: 1px solid var(--card-border);
+      border-radius: 7px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      position: relative;
+      background: #FFFFFF;
+    }
+
+    /* Interactive April 2025 header row */
+    .acc-head-row {
+      width: 100%;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      background: #F6F8FB;
+      padding: 4.5px 7px;
+      font-size: 7.8px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+      transform-origin: center;
+      animation: aprilHeaderClick 9.5s infinite ease-in-out;
+    }
+
+    .acc-head-row:hover {
+      background: var(--sky-soft);
+    }
+
+    /* Toggle symbol (+/-) swap */
+    .acc-toggle-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 10px;
+      height: 10px;
+      position: relative;
+      font-weight: 700;
+      color: var(--periwinkle-ink);
+    }
+
+    .icon-plus,
+    .icon-minus {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .icon-plus {
+      animation: showPlus 9.5s infinite ease-in-out;
+    }
+
+    .icon-minus {
+      opacity: 0;
+      animation: showMinus 9.5s infinite ease-in-out;
+    }
+
+    /* Click ripple on April 2025 row */
+    .click-ripple {
+      position: absolute;
+      left: 38px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      margin-top: -9px;
+      border-radius: 50%;
+      background: rgba(138, 101, 0, 0.25);
+      border: 1.5px solid var(--periwinkle-ink);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.3);
+      animation: aprilRipple 9.5s infinite ease-in-out;
+    }
+
+    /* Animated cursor clicking April 2025 */
+    .sim-cursor {
+      position: absolute;
+      left: 44px;
+      top: 105px;
+      width: 15px;
+      height: 15px;
+      z-index: 15;
+      pointer-events: none;
+      opacity: 0;
+      filter: drop-shadow(0 2px 4px rgba(22, 38, 63, 0.28));
+      animation: cursorMoveClick 9.5s infinite ease-in-out;
+    }
+
+    /* Smooth accordion collapse/expand container */
+    .acc-collapse-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      overflow: hidden;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      animation: aprilUnfoldPanel 9.5s infinite cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .acc-collapse-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Manual click override support when user clicks April 2025 directly */
+    .accordion-box.user-toggled .acc-head-row,
+    .accordion-box.user-toggled .acc-collapse-panel,
+    .accordion-box.user-toggled .icon-plus,
+    .accordion-box.user-toggled .icon-minus,
+    .accordion-box.user-toggled .click-ripple,
+    .accordion-box.user-toggled .sim-cursor {
+      animation: none;
+    }
+
+    .accordion-box.user-toggled .sim-cursor,
+    .accordion-box.user-toggled .click-ripple {
+      opacity: 0;
+    }
+
+    .accordion-box.user-toggled.is-open .acc-collapse-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-box.user-toggled.is-open .icon-plus {
+      opacity: 0;
+      transform: rotate(90deg);
+    }
+
+    .accordion-box.user-toggled.is-open .icon-minus {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+
+    .accordion-box.user-toggled:not(.is-open) .acc-collapse-panel {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+
+    .accordion-box.user-toggled:not(.is-open) .icon-plus {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+
+    .accordion-box.user-toggled:not(.is-open) .icon-minus {
+      opacity: 0;
+      transform: rotate(-90deg);
+    }
+
+    .acc-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.2px;
+    }
+
+    .acc-data-table th {
+      text-align: left;
+      padding: 3.2px 6px;
+      font-size: 7px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: #F6F8FB;
+      border-bottom: 1px solid #E8EFF6;
+    }
+
+    .acc-data-table td {
+      padding: 3.6px 6px;
+      color: var(--ink-primary);
+      border-bottom: 1px solid #EEF4FA;
+      white-space: nowrap;
+    }
+
+    .acc-data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .acc-data-table td.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7px;
+      font-weight: 500;
+    }
+
+    .acc-collapsed-row {
+      background: #F6F8FB;
+      padding: 4px 7px;
+      font-size: 7.5px;
+      color: var(--ink-secondary);
+      border-top: 1px solid #E8EFF6;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Floating alignment pill in final beat */
+    .system-bridge {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      display: grid;
+      place-items: center;
+    }
+
+    .bridge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(22, 38, 63, 0.22);
+      opacity: 0;
+      transform: scale(0.92) translateY(6px);
+    }
+
+    .bridge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--periwinkle-bg);
+      box-shadow: 0 0 0 2px rgba(251, 240, 201, 0.35);
+    }
+
+    /* Bottom footer bar */
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      z-index: 6;
+    }
+
+    .caption-text {
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-style: italic;
+      color: var(--brand-accent);
+      opacity: 0.9;
+    }
+
+    /* =========================================================
+       9.5s SELF-LOOPING SEQUENTIAL COMPREHENSION LOOP
+       Beat 1 (0%–36%):   Team Feedback Sync focus & bubbles
+       Beat 2 (36%–70%):  Iterated Production UI focus
+                          - 36%–46%: April 2025 is folded (+ April 2025)
+                          - 46%–48%: Cursor moves in & clicks April 2025
+                          - 48%–92%: April 2025 unfolds (− April 2025)
+       Beat 3 (70%–93%):  Both aligned + center floating pill
+       Reset  (93%–100%): Calm loop reset (folds back to +)
+       ========================================================= */
+
+    .win-sync     { animation: focusSync     9.5s infinite ease-in-out; }
+    .win-iterated { animation: focusIterated 9.5s infinite ease-in-out; }
+
+    .badge-sync     { animation: badgeSync     9.5s infinite ease-in-out; }
+    .badge-iterated { animation: badgeIterated 9.5s infinite ease-in-out; }
+
+    .scan-sync     { animation: scanMove1 9.5s infinite ease-in-out; }
+    .scan-iterated { animation: scanMove2 9.5s infinite ease-in-out; }
+
+    .step-1 { animation: stepIndicator1 9.5s infinite ease-in-out; }
+    .step-2 { animation: stepIndicator2 9.5s infinite ease-in-out; }
+    .step-3 { animation: stepIndicator3 9.5s infinite ease-in-out; }
+
+    .bridge-pill { animation: bridgeReveal 9.5s infinite ease-in-out; }
+
+    /* Month fold -> click -> unfold keyframes */
+    @keyframes aprilUnfoldPanel {
+      0%, 47.5%  { grid-template-rows: 0fr; opacity: 0; }
+      53%, 91%   { grid-template-rows: 1fr; opacity: 1; }
+      95.5%, 100%{ grid-template-rows: 0fr; opacity: 0; }
+    }
+
+    @keyframes aprilHeaderClick {
+      0%, 44%    { background: #F6F8FB; transform: scale(1); }
+      46%        { background: var(--sky-soft); transform: scale(1); }
+      47.5%      { background: var(--periwinkle-bg); transform: scale(0.985); }
+      50%, 91%   { background: #F4F7FC; transform: scale(1); }
+      95%, 100%  { background: #F6F8FB; transform: scale(1); }
+    }
+
+    @keyframes showPlus {
+      0%, 47%    { opacity: 1; transform: rotate(0deg); }
+      49%, 91%   { opacity: 0; transform: rotate(90deg); }
+      95%, 100%  { opacity: 1; transform: rotate(0deg); }
+    }
+
+    @keyframes showMinus {
+      0%, 47%    { opacity: 0; transform: rotate(-90deg); }
+      49%, 91%   { opacity: 1; transform: rotate(0deg); }
+      95%, 100%  { opacity: 0; transform: rotate(-90deg); }
+    }
+
+    @keyframes aprilRipple {
+      0%, 46.5%  { opacity: 0; transform: scale(0.3); }
+      48%        { opacity: 0.95; transform: scale(0.85); }
+      53%, 100%  { opacity: 0; transform: scale(1.9); }
+    }
+
+    @keyframes cursorMoveClick {
+      0%, 40%    { opacity: 0; transform: translate(26px, 34px) scale(1); }
+      42%        { opacity: 1; transform: translate(22px, 28px) scale(1); }
+      46%        { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      47.5%      { opacity: 1; transform: translate(0px, 1px) scale(0.84); }
+      49.5%      { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      54%        { opacity: 1; transform: translate(14px, 12px) scale(1); }
+      58%, 100%  { opacity: 0; transform: translate(20px, 18px) scale(0.95); }
+    }
+
+    @keyframes focusSync {
+      0%, 2%   { opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+      5%, 34%  { opacity: 1;    transform: scale(1.01); border-color: var(--brand-accent); box-shadow: 0 0 0 3px var(--brand-ring), 0 10px 22px rgba(22, 38, 63, 0.07); }
+      38%, 68% { opacity: 0.66; transform: scale(0.995); border-color: var(--card-border); box-shadow: none; }
+      72%, 92% { opacity: 1;    transform: scale(1); border-color: rgba(11, 95, 168, 0.45); box-shadow: 0 6px 16px rgba(22, 38, 63, 0.05); }
+      97%, 100%{ opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+    }
+
+    @keyframes focusIterated {
+      0%, 36%  { opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+      40%, 68% { opacity: 1;    transform: scale(1.01); border-color: var(--sky-border); box-shadow: 0 0 0 3px rgba(217, 168, 0, 0.16), 0 10px 22px rgba(22, 38, 63, 0.07); }
+      72%, 92% { opacity: 1;    transform: scale(1); border-color: rgba(11, 95, 168, 0.45); box-shadow: 0 6px 16px rgba(22, 38, 63, 0.05); }
+      97%, 100%{ opacity: 0.62; transform: scale(0.99); border-color: var(--card-border); box-shadow: none; }
+    }
+
+    @keyframes badgeSync {
+      0%, 6%   { opacity: 0; transform: translateY(-4px) scale(0.95); }
+      10%, 91% { opacity: 1; transform: translateY(0) scale(1); }
+      96%, 100%{ opacity: 0; transform: translateY(-4px) scale(0.95); }
+    }
+
+    @keyframes badgeIterated {
+      0%, 41%  { opacity: 0; transform: translateY(-4px) scale(0.95); }
+      45%, 91% { opacity: 1; transform: translateY(0) scale(1); }
+      96%, 100%{ opacity: 0; transform: translateY(-4px) scale(0.95); }
+    }
+
+    @keyframes scanMove1 {
+      0%, 5%   { opacity: 0; top: 15%; }
+      10%      { opacity: 1; top: 22%; }
+      31%      { opacity: 1; top: 75%; }
+      35%, 100%{ opacity: 0; top: 82%; }
+    }
+
+    @keyframes scanMove2 {
+      0%, 51%  { opacity: 0; top: 34%; }
+      54%      { opacity: 1; top: 38%; }
+      66%      { opacity: 1; top: 78%; }
+      69%, 100%{ opacity: 0; top: 84%; }
+    }
+
+    @keyframes bubbleShow1 {
+      0%, 6%   { opacity: 0; transform: translateY(8px) scale(0.95); }
+      10%, 34% { opacity: 1; transform: translateY(0) scale(1); }
+      37%, 100%{ opacity: 0; transform: translateY(-4px) scale(0.96); }
+    }
+
+    @keyframes bubbleShow2 {
+      0%, 14%  { opacity: 0; transform: translateY(8px) scale(0.95); }
+      18%, 34% { opacity: 1; transform: translateY(0) scale(1); }
+      37%, 100%{ opacity: 0; transform: translateY(-4px) scale(0.96); }
+    }
+
+    @keyframes bubbleShow3 {
+      0%, 22%  { opacity: 0; transform: translateY(8px) scale(0.95); }
+      26%, 34% { opacity: 1; transform: translateY(0) scale(1); }
+      37%, 100%{ opacity: 0; transform: translateY(-4px) scale(0.96); }
+    }
+
+    @keyframes stepIndicator1 {
+      0%, 2%   { color: var(--ink-muted); background: rgba(255,255,255,0.75); }
+      5%, 34%  { color: var(--brand-accent); background: var(--brand-soft); border-color: rgba(11, 95, 168, 0.35); font-weight: 600; }
+      37%, 92% { color: var(--periwinkle-ink); background: var(--sky-soft); border-color: rgba(217, 168, 0, 0.28); font-weight: 500; }
+      97%, 100%{ color: var(--ink-muted); background: rgba(255,255,255,0.75); }
+    }
+
+    @keyframes stepIndicator2 {
+      0%, 36%  { color: var(--ink-muted); background: rgba(255,255,255,0.75); }
+      39%, 69% { color: var(--periwinkle-ink); background: var(--periwinkle-bg); border-color: rgba(217, 168, 0, 0.4); font-weight: 600; }
+      71%, 92% { color: var(--periwinkle-ink); background: var(--sky-soft); border-color: rgba(217, 168, 0, 0.28); font-weight: 500; }
+      97%, 100%{ color: var(--ink-muted); background: rgba(255,255,255,0.75); }
+    }
+
+    @keyframes stepIndicator3 {
+      0%, 70%  { color: var(--ink-muted); background: rgba(255,255,255,0.75); }
+      73%, 92% { color: var(--sage-ink); background: var(--sage-soft); border-color: rgba(41,98,62,0.35); font-weight: 600; }
+      97%, 100%{ color: var(--ink-muted); background: rgba(255,255,255,0.75); }
+    }
+
+    @keyframes bridgeReveal {
+      0%, 71%  { opacity: 0; transform: scale(0.92) translateY(6px); }
+      75%, 91% { opacity: 1; transform: scale(1) translateY(0); }
+      96%, 100%{ opacity: 0; transform: scale(0.94) translateY(4px); }
+    }
+
+    /* Responsive adjustments for smaller viewports */
+    @media (max-width: 780px) {
+      .stage {
+        min-height: auto;
+        padding: 16px;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .progress-steps {
+        display: none;
+      }
+    }
+  </style>
+  <style>
+    /* embedded in the case study: the page fills the frame, the case page shows around it */
+    html, body { background: transparent !important; padding: 0 !important; overflow: hidden !important; }
+    .stage { max-width: none !important; width: 100vw !important; height: 100vh !important; min-height: 0 !important; box-shadow: none !important; }
+  </style>
+</head>
+<body>
+  <div class="stage" role="img" aria-label="Animated visualization of a Slack huddle review session with floating feedback leading into the iterated Perhitungan Gaji production UI.">
+    <!-- Top header bar -->
+    <div class="stage-top">
+      <span class="step-tag">03 · Design &amp; Iterate</span>
+      <div class="progress-steps" aria-hidden="true">
+        <span class="p-dot step-1"><span class="dot"></span>01 · Feedback Sync</span>
+        <span class="p-dot step-2"><span class="dot"></span>02 · Iterated UI</span>
+        <span class="p-dot step-3"><span class="dot"></span>03 · Aligned</span>
+      </div>
+    </div>
+
+    <!-- Main two-card workspace -->
+    <div class="workspace">
+      <!-- Left card: Slack huddle purple frame with centered payroll review screen -->
+      <div class="artifact-win win-sync">
+        <div class="scan-beam scan-sync"></div>
+        <div class="review-badge badge-sync">
+          <svg viewBox="0 0 12 12"><polyline points="2 6.5 4.8 9.2 10 3.2" /></svg>
+          Reviewed
+        </div>
+
+        <div class="doc-toolbar">
+          <span class="doc-pill-label">Team Feedback Sync</span>
+          <span style="font-size: 8px; color: var(--ink-muted);">Slack Huddle · Screen Walkthrough</span>
+        </div>
+
+        <div class="slack-huddle-frame">
+          <!-- Top huddle status bar -->
+          <div class="huddle-topbar">
+            <div class="huddle-status-left">
+              <span class="live-pill"><span class="live-dot"></span>Huddle</span>
+              <span class="huddle-title">Payroll Review Huddle · 4 talking</span>
+            </div>
+            <div class="huddle-avatars" aria-hidden="true">
+              <span class="h-av">PM</span>
+              <span class="h-av av-sky">QA</span>
+              <span class="h-av av-sage">FE</span>
+              <span class="h-av av-plum">UX</span>
+            </div>
+          </div>
+
+          <!-- Centered reviewed payroll screen inside the purple frame -->
+          <div class="centered-review-stage">
+            <div class="shared-payroll-screen">
+              <div class="screen-header-bar">
+                <span class="screen-header-title">Perhitungan Gaji — Review</span>
+                <div class="action-btn-group" aria-hidden="true">
+                  <span class="action-btn-ghost">Proses Payroll</span>
+                  <span class="action-btn-primary">Kalkulasi Payroll</span>
+                </div>
+              </div>
+
+              <div class="review-table-wrap">
+                <table class="review-table">
+                  <thead>
+                    <tr>
+                      <th>Perusahaan</th>
+                      <th>Lokasi</th>
+                      <th>Periode</th>
+                      <th>Total Pendapatan</th>
+                      <th>Status SAP</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>PT. Petrokimia Gresik</td>
+                      <td class="mono">8200</td>
+                      <td class="mono">2025-05</td>
+                      <td class="mono">Rp 6.335.000</td>
+                      <td><span class="status-open">Open</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="screen-foot-meta">
+                <span>1-1 of 1 items</span>
+                <div class="pagination-mini" aria-hidden="true">
+                  <span>&lt;</span>
+                  <span class="page-num-active">1</span>
+                  <span>&gt;</span>
+                  <span>10 / page</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating team feedback chat bubbles -->
+            <div class="floating-chat-stack" aria-hidden="true">
+              <div class="feedback-bubble fb-1">
+                <span class="fb-badge">PM</span>
+                <div class="fb-text"><strong>PM:</strong> Group payroll rows by month/periode like April 2025 so reviewers can scan faster.</div>
+              </div>
+              <div class="feedback-bubble fb-2">
+                <span class="fb-badge qa">QA</span>
+                <div class="fb-text"><strong>QA:</strong> Separate On Cycle, Off Cycle, and Non Payroll Taxable into distinct tabs.</div>
+              </div>
+              <div class="feedback-bubble fb-3">
+                <span class="fb-badge fe">FE</span>
+                <div class="fb-text"><strong>FE Dev:</strong> Show Total Karyawan and company totals inside each expanded period section.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Slack huddle control bar -->
+          <div class="huddle-bottombar" aria-hidden="true">
+            <div class="huddle-controls-left">
+              <span class="h-ctrl-btn">
+                <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5.5" y="2" width="5" height="8" rx="2.5" />
+                  <path d="M3.5 7.5a4.5 4.5 0 0 0 9 0" />
+                  <path d="M8 12v2.5" />
+                </svg>
+                Mic
+              </span>
+              <span class="h-ctrl-btn">
+                <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="8.5" height="8" rx="1.5" />
+                  <path d="M10.5 6.8 14 5v6l-3.5-1.8" />
+                </svg>
+                Cam
+              </span>
+              <span class="h-ctrl-btn">
+                <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2.5" width="12" height="8.5" rx="1.5" />
+                  <path d="M8 9V5.2" />
+                  <path d="m6.2 7 1.8-1.8L9.8 7" />
+                  <path d="M5.5 13.5h5" />
+                </svg>
+                Share
+              </span>
+              <span class="h-ctrl-btn">
+                <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 2.5h6.5l2.5 2.5v8.5h-9z" />
+                  <path d="M6 6.5h4" />
+                  <path d="M6 9.5h4" />
+                </svg>
+                Notes
+              </span>
+            </div>
+            <span class="h-leave-btn">Leave</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right card: Iterated production UI (Perhitungan Gaji) -->
+      <div class="artifact-win win-iterated">
+        <div class="scan-beam scan-iterated"></div>
+        <div class="review-badge badge-iterated">
+          <svg viewBox="0 0 12 12"><polyline points="2 6.5 4.8 9.2 10 3.2" /></svg>
+          Iterated UI
+        </div>
+
+        <div class="doc-toolbar">
+          <span class="doc-pill-label" style="background: var(--periwinkle-bg); color: var(--periwinkle-ink); border-color: rgba(138, 101, 0, 0.2);">Iterated Production UI</span>
+          <span style="font-size: 8px; color: var(--ink-muted);">Perhitungan Gaji</span>
+        </div>
+
+        <div class="iterated-body">
+          <div class="breadcrumb">Pengaturan / Payroll / <b>Perhitungan Gaji</b></div>
+          <div class="page-heading">Perhitungan Gaji</div>
+
+          <div class="cycle-tabs">
+            <span class="cycle-tab active">On Cycle</span>
+            <span class="cycle-tab">Off Cycle</span>
+            <span class="cycle-tab">Non Payroll Taxable</span>
+          </div>
+
+          <div class="filter-row">
+            <span class="filter-chip"><span>Pilih Tahun</span><span>⌄</span></span>
+            <span class="filter-chip"><span>Pilih Perusahaan</span><span>⌄</span></span>
+          </div>
+
+          <div class="accordion-box" id="aprilAccordionBox">
+            <!-- Simulated cursor moving onto and clicking April 2025 -->
+            <svg class="sim-cursor" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M3.5 2.5L14 9.8L9.2 11L11.6 15.6L9.4 16.7L7 12.1L3.5 15V2.5Z" fill="#16263F" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" />
+            </svg>
+
+            <button type="button" class="acc-head-row" id="aprilAccordionBtn" aria-expanded="false">
+              <span class="acc-toggle-icon" aria-hidden="true">
+                <span class="icon-plus">+</span>
+                <span class="icon-minus">−</span>
+              </span>
+              <span>April 2025</span>
+              <span class="click-ripple" aria-hidden="true"></span>
+            </button>
+
+            <div class="acc-collapse-panel">
+              <div class="acc-collapse-inner">
+                <table class="acc-data-table">
+                  <thead>
+                    <tr>
+                      <th>Perusahaan</th>
+                      <th style="text-align: center;">Total Karyawan</th>
+                      <th style="text-align: right;">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>A0498 - PT Pupuk Kalimantan Timur</td>
+                      <td class="mono" style="text-align: center;">1234</td>
+                      <td class="mono" style="text-align: right;">Rp 10.230.000</td>
+                    </tr>
+                    <tr>
+                      <td>A0498 - PT Pupuk Indonesia</td>
+                      <td class="mono" style="text-align: center;">1234</td>
+                      <td class="mono" style="text-align: right;">Rp 10.230.000</td>
+                    </tr>
+                    <tr>
+                      <td>A0498 - PT Pupuk Sriwidjaya</td>
+                      <td class="mono" style="text-align: center;">1234</td>
+                      <td class="mono" style="text-align: right;">Rp 10.230.000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="acc-collapsed-row"><span>+</span> Maret 2025</div>
+            <div class="acc-collapsed-row"><span>+</span> Februari 2025</div>
+            <div class="acc-collapsed-row"><span>+</span> Januari 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered floating pill in final beat -->
+      <div class="system-bridge">
+        <div class="bridge-pill">
+          <span class="bridge-dot"></span>
+          Feedback integrated into production UI
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom caption footer -->
+    <div class="stage-footer">
+      <span class="caption-text">iterating from team feedback into a clearer production UI.</span>
+      <span style="font-size: 10.5px; color: var(--ink-muted); font-weight: 500;">03 · Design &amp; Iterate</span>
+    </div>
+  </div>
+
+  <script>
+    // Allow direct click toggle on April 2025 while preserving the automated loop by default
+    (function () {
+      try {
+        const box = document.getElementById('aprilAccordionBox');
+        const btn = document.getElementById('aprilAccordionBtn');
+        if (!box || !btn) return;
+
+        let manualState = false;
+
+        btn.addEventListener('click', function () {
+          manualState = !manualState;
+          box.classList.add('user-toggled');
+          box.classList.toggle('is-open', manualState);
+          btn.setAttribute('aria-expanded', String(manualState));
+        });
+      } catch (err) {
+        console.error('Accordion interaction fallback error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

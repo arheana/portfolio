@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1000" /><title>Open app — Research model</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:#1C1A19;-webkit-font-smoothing:antialiased}
+.stage{width:1000px;height:520px;border-radius:18px;border:1px solid #F3DCCB;background:#FFF8F3 radial-gradient(#F5DFCF 1.2px,transparent 1.3px) 0 0/18px 18px;padding:24px 28px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font:600 18px 'Newsreader',serif}.top span{font-size:12.5px;color:#6B6560}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.m{position:absolute;inset:70px 28px 26px}
+.n{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.25;text-align:center;border-radius:12px;background:#fff;box-shadow:0 0 0 1.5px #BCD3D5;font:600 13px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;transition:background .3s,color .3s,box-shadow .3s}
+.n.on{background:#2C88BD;color:#fff;box-shadow:0 0 0 1.5px #2C88BD}
+.ext{left:0;width:200px;height:62px}
+.att{left:420px;top:130px;width:170px;height:136px}
+.itu{left:744px;top:130px;width:200px;height:136px}
+svg{position:absolute;inset:0;width:944px;height:424px;overflow:visible}
+svg path{fill:none;stroke:#BCD3D5;stroke-width:2;transition:stroke .3s,opacity .3s}
+svg .d{stroke-dasharray:5 5}
+svg path.on{stroke:#EB8F60;stroke-width:2.5}
+.h{position:absolute;font:600 11px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#7A7470;background:#FFF8F3;padding:1px 5px;border-radius:6px;transition:color .3s,background .3s}
+.h.on{color:#fff;background:#EB8F60}
+.lab{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:12.5px;color:#57514C;min-height:18px}
+.lab b{color:#1C1A19}
+</style></head><body>
+<main class="stage" aria-label="Research model: perceived usefulness, perceived ease of use, trust and security each affect attitude (H1 to H4), attitude affects intention to use (H5), and attitude mediates each factor's effect on intention to use (H6 to H9).">
+ <div class="top"><b>Research model</b><span>TAM, extended with trust and security · 9 hypotheses</span></div>
+ <div class="m">
+  <svg viewBox="0 0 944 424">
+   <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#BCD3D5" stroke="none"/></marker></defs>
+   <path id="s1" d="M200 24 L420 186"/>
+   <path id="s2" d="M200 140 L420 194"/>
+   <path id="s3" d="M200 254 L420 202"/>
+   <path id="s4" d="M200 370 L420 210"/>
+   <path id="s5" d="M590 198 L742 198" marker-end="url(#a)"/>
+   <path id="d1" class="d" d="M200 4 L420 150"/>
+   <path id="d2" class="d" d="M200 118 L420 164"/>
+   <path id="d3" class="d" d="M200 274 L420 232"/>
+   <path id="d4" class="d" d="M200 392 L420 248"/>
+   <path id="e1" class="d" d="M590 152 L742 152" marker-end="url(#a)"/>
+   <path id="e2" class="d" d="M590 175 L742 175" marker-end="url(#a)"/>
+   <path id="e3" class="d" d="M590 221 L742 221" marker-end="url(#a)"/>
+   <path id="e4" class="d" d="M590 244 L742 244" marker-end="url(#a)"/>
+  </svg>
+  <div class="n ext" id="nPU" style="top:0">Perceived usefulness</div>
+  <div class="n ext" id="nEU" style="top:110px">Perceived ease of use</div>
+  <div class="n ext" id="nTR" style="top:220px">Trust</div>
+  <div class="n ext" id="nSE" style="top:330px">Security</div>
+  <div class="n att" id="nAT">Attitude</div>
+  <div class="n itu" id="nIT">Intention to use</div>
+  <span class="h" id="h1" style="left:296px;top:86px">H1</span>
+  <span class="h" id="h2" style="left:296px;top:158px">H2</span>
+  <span class="h" id="h3" style="left:296px;top:220px">H3</span>
+  <span class="h" id="h4" style="left:296px;top:284px">H4</span>
+  <span class="h" id="h5" style="left:654px;top:190px">H5</span>
+  <span class="h" id="h6" style="left:654px;top:144px">H6</span>
+  <span class="h" id="h7" style="left:690px;top:167px">H7</span>
+  <span class="h" id="h8" style="left:690px;top:213px">H8</span>
+  <span class="h" id="h9" style="left:654px;top:236px">H9</span>
+  <p class="lab" id="lab"></p>
+ </div>
+</main>
+<script>
+(function () {
+  const g = (id) => document.getElementById(id), lab = g("lab")
+  const F = [["nPU", "usefulness"], ["nEU", "ease of use"], ["nTR", "trust"], ["nSE", "security"]]
+  const steps = []
+  F.forEach(([n, w], i) => steps.push({ on: ["s" + (i + 1), "h" + (i + 1), n, "nAT"], t: `<b>H${i + 1}</b> · ${w} affects attitude` }))
+  steps.push({ on: ["s5", "h5", "nAT", "nIT"], t: "<b>H5</b> · attitude affects intention to use" })
+  F.forEach(([n, w], i) => steps.push({ on: ["d" + (i + 1), "e" + (i + 1), "h" + (i + 6), n, "nAT", "nIT"], t: `<b>H${i + 6}</b> · attitude mediates ${w} → intention to use` }))
+  const all = [...document.querySelectorAll("svg path[id],.h,.n")]
+  function set(s) { all.forEach((e) => e.classList.toggle("on", !!s && s.on.includes(e.id))); lab.innerHTML = s ? s.t : "" }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { lab.textContent = "Solid lines: direct effects (H1–H5). Dashed lines: attitude as mediator (H6–H9)."; return }
+  let k = 0
+  function tick() { set(steps[k] || null); setTimeout(tick, k === steps.length ? 1200 : 1900); k = (k + 1) % (steps.length + 1) }
+  tick()
+})()
+</script></body></html>

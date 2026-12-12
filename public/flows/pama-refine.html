@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1000" />
+<title>PAMA — From draft to final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+/* the refine step: the first draft, the two review notes that changed it, and the final list,
+   in the same PAMA palette as the status map */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#17409A;--navy-soft:#EEF2FB;--yellow:#FFC72C;--ink:#1D2433;--ink2:#5B6475;--line:#E3E7EF;--note:#FFF8E1;--note-line:#F3DC8E}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{width:1000px;height:500px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 26px;display:grid;grid-template-columns:618px 1fr;gap:26px}
+/* the screen, 3:2, with the three images stacked and crossfading */
+.screen{position:relative;width:618px;height:412px;align-self:center;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 30px -20px rgba(23,64,154,.45);background:#F7F8FA}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .6s ease}
+.screen img.on{opacity:1}
+.ring{position:absolute;border:2px solid var(--yellow);border-radius:8px;box-shadow:0 0 0 4px rgba(255,199,44,.28);opacity:0;transform:scale(.96);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.ring.on{opacity:1;transform:none}
+.ring b{position:absolute;top:-11px;left:-11px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.ring.r b{left:auto;right:-11px}
+.stamp{position:absolute;left:12px;bottom:12px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(29,36,51,.82);color:#fff;transition:background .3s}
+.stamp.final{background:var(--navy)}
+/* right: what happened at each beat */
+.side{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.phases{display:flex;gap:6px}
+.phases button{font:600 12px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,sans-serif;padding:6px 12px;border:0;border-radius:999px;background:var(--navy-soft);color:#6B7898;cursor:pointer;transition:background .3s,color .3s}
+.phases button:hover{color:var(--navy)}
+.phases button.on{background:var(--navy);color:#fff}
+.phases button:focus-visible,.note:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.note{cursor:pointer;transition:opacity .3s,border-color .3s}
+.note:not(.on){opacity:.45}
+.note:not(.on):hover{opacity:.75}
+.hint{font-size:11.5px;color:#8792AC}
+.cards{position:relative;height:300px}
+.card{position:absolute;inset:0 0 auto;display:grid;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.card.on{opacity:1;transform:none}
+.card h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.card p{font-size:13px;line-height:1.5;color:var(--ink2)}
+.note{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 14px;border-radius:12px;background:var(--note);border:1px solid var(--note-line)}
+.note i{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:700 11px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;display:grid;place-items:center}
+.note small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#A87C00;margin-bottom:3px}
+.note span{font-size:13px;line-height:1.45;color:var(--ink)}
+.chg{display:grid;gap:8px}
+.chg div{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:13px;line-height:1.45}
+.chg i{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:700 11px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;display:grid;place-items:center;font-style:normal}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.card h3{font-family:'Newsreader',serif;font-weight:600}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="The first draft of All Document, two review notes, and the final list. The first note turned documents waiting to be filed into a Pending Task list. The second set the status to follow filing from headcounter approval instead of invoice payment, so the final list shows a filing status on every row.">
+  <div class="screen">
+    <img id="i0" src="../projects/pama/draft-list.jpg" alt="" />
+    <img id="i1" src="../projects/pama/draft-detail.jpg" alt="" />
+    <img id="i2" src="../projects/pama/all-documents.jpg" alt="" />
+    <!-- note 1, on the draft sidebar -->
+    <span class="ring" id="m0" style="left:1%;top:13%;width:16%;height:6%"><b>1</b></span>
+    <!-- note 2, on the payment status in the draft detail -->
+    <span class="ring" id="m1" style="left:20%;top:22.4%;width:15%;height:6%"><b>2</b></span>
+    <!-- the two changes in the final list -->
+    <span class="ring" id="m2" style="left:.3%;top:24%;width:16.9%;height:5%"><b>1</b></span>
+    <span class="ring r" id="m3" style="left:87.2%;top:26.8%;width:10.4%;height:62.8%"><b>2</b></span>
+    <span class="stamp" id="stamp">First draft</span>
+  </div>
+
+  <div class="side">
+    <div class="phases" role="tablist"><button id="p0" role="tab">First draft</button><button id="p1" role="tab">Review</button><button id="p2" role="tab">Final</button></div>
+    <div class="cards">
+      <div class="card" id="c0">
+        <h3>The first draft</h3>
+        <p>The early list showed every document with its package and rack, but nothing told the filing admin which documents still needed their attention.</p>
+      </div>
+      <div class="card" id="c1">
+        <h3>What the review changed</h3>
+        <div class="note" id="n1" tabindex="0" role="button"><i>1</i><div><small>Review note</small><span>Documents waiting to be filed become a Pending Task list, where the filing admin packages them.</span></div></div>
+        <div class="note" id="n2" tabindex="0" role="button"><i>2</i><div><small>Review note</small><span>A document enters All Document once the headcounter approves it, so its status follows filing from there, not the invoice payment.</span></div></div>
+        <p class="hint">Click a note to see where it points.</p>
+      </div>
+      <div class="card" id="c2">
+        <h3>The final list</h3>
+        <div class="chg">
+          <div><i>1</i><span>Pending Task got its own page in the menu, so the filing admin starts from a task list.</span></div>
+          <div><i>2</i><span>Every row carries its filing status, from Pending Task to Borrowed.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+// nothing moves on its own: the tabs switch between draft, review and final,
+// and in the review each note shows the screen it was written on
+(function () {
+  const $ = id => document.getElementById(id)
+  const beats = [
+    { img: 0, phase: 0, card: 0, marks: [], stamp: "First draft" },
+    { img: 0, phase: 1, card: 1, marks: [0], note: 1, stamp: "First draft" },
+    { img: 1, phase: 1, card: 1, marks: [1], note: 2, stamp: "First draft · detail" },
+    { img: 2, phase: 2, card: 2, marks: [2, 3], stamp: "Final" },
+  ]
+  function show(k) {
+    const b = beats[k]
+    ;[0, 1, 2].forEach(i => { $("i" + i).classList.toggle("on", i === b.img); $("p" + i).classList.toggle("on", i === b.phase); $("p" + i).setAttribute("aria-selected", i === b.phase); $("c" + i).classList.toggle("on", i === b.card) })
+    ;[0, 1, 2, 3].forEach(i => $("m" + i).classList.toggle("on", b.marks.includes(i)))
+    $("n1").classList.toggle("on", b.note === 1); $("n2").classList.toggle("on", b.note === 2)
+    $("stamp").textContent = b.stamp
+    $("stamp").classList.toggle("final", b.img === 2)
+  }
+  $("p0").onclick = () => show(0)
+  $("p1").onclick = () => show(1)
+  $("p2").onclick = () => show(3)
+  ;[["n1", 1], ["n2", 2]].forEach(([id, k]) => {
+    $(id).onclick = () => show(k)
+    $(id).onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(k) } }
+  })
+  show(0)
+})()
+</script>
+</body>
+</html>

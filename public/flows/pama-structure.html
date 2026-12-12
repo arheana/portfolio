@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1000" />
+<title>PAMA — Status map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+/* the status map behind the screens: what a document and a borrow request move through,
+   in the PAMA palette, with the badges styled the way they appear in the product */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#17409A;--navy-soft:#EEF2FB;--yellow:#FFC72C;--ink:#1D2433;--ink2:#5B6475;--line:#E3E7EF}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{width:1000px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 28px 26px;display:grid;gap:22px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top b{font:600 18px 'Newsreader',serif;letter-spacing:-.01em}
+.top span{font-size:12px;color:var(--ink2)}
+.lane{display:grid;gap:12px}
+.lane h3{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.lane h3 i{width:8px;height:8px;border-radius:2px;background:var(--yellow)}
+.track{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:0;padding:16px 0 14px;background:var(--navy-soft);border-radius:14px}
+/* the line between states, filling as the dot moves along */
+.track::before{content:"";position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));top:31px;height:2px;background:#D3DBEE}
+.fill{position:absolute;left:calc(50% / var(--n));top:31px;height:2px;background:var(--navy);width:0;transition:width .6s cubic-bezier(.45,0,.2,1)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1}
+.st .dot{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #C3CDE4;transition:background .3s,border-color .3s,transform .3s}
+.st.on .dot{background:var(--navy);border-color:var(--navy);transform:scale(1.25);box-shadow:0 0 0 5px rgba(23,64,154,.14)}
+.st.done .dot{background:var(--navy);border-color:var(--navy)}
+.badge{font-size:12px;font-weight:600;padding:5px 11px;border-radius:7px;border:1px solid;white-space:nowrap;background:#fff;opacity:.55;transition:opacity .3s,transform .3s,box-shadow .3s}
+.st.on .badge,.st.done .badge{opacity:1}
+.st.on .badge{transform:translateY(-2px);box-shadow:0 8px 16px -10px rgba(23,64,154,.55)}
+.b-blue{color:#2F6FE4;border-color:#B9D0F8;background:#F3F7FE}
+.b-green{color:#3E9B3A;border-color:#BFE3BC;background:#F3FBF2}
+.b-yellow{color:#A87C00;border-color:#F3DC8E;background:#FFFAE8}
+.b-orange{color:#D9771F;border-color:#F6CFA6;background:#FFF6EC}
+.b-purple{color:#7A4FD1;border-color:#D6C7F5;background:#F7F3FE}
+.b-red{color:#D9433B;border-color:#F4C2BF;background:#FEF3F2}
+.note{font-size:12.5px;color:var(--ink2);text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" role="img" aria-label="Status map. A document moves from Pending Task, Packaged, Sent Warehouse, Receipt and Placed In to Borrowed. A borrow request moves from Waiting Approval and Waiting Receive to Open and Close.">
+  <div class="top"><b>The status map behind the screens</b><span>each status has one meaning and one next step</span></div>
+  <section class="lane" id="doc">
+    <h3><i></i>A document</h3>
+    <div class="track" style="--n:6"><span class="fill"></span>
+      <div class="st"><span class="dot"></span><span class="badge b-blue">Pending Task</span></div>
+      <div class="st"><span class="dot"></span><span class="badge b-green">Packaged</span></div>
+      <div class="st"><span class="dot"></span><span class="badge b-yellow">Sent Warehouse</span></div>
+      <div class="st"><span class="dot"></span><span class="badge b-orange">Receipt</span></div>
+      <div class="st"><span class="dot"></span><span class="badge b-orange">Placed In</span></div>
+      <div class="st"><span class="dot"></span><span class="badge b-purple">Borrowed</span></div>
+    </div>
+  </section>
+  <section class="lane" id="req">
+    <h3><i></i>A borrow request</h3>
+    <div class="track" style="--n:4"><span class="fill"></span>
+      <div class="st"><span class="dot"></span><span class="badge b-yellow">Waiting Approval</span></div>
+      <div class="st"><span class="dot"></span><span class="badge b-orange">Waiting Receive</span></div>
+      <div class="st"><span class="dot"></span><span class="badge b-green">Open</span></div>
+      <div class="st"><span class="dot"></span><span class="badge b-red">Close</span></div>
+    </div>
+  </section>
+  <p class="note">The same badges appear in every list and detail page, so a status never has to be read twice.</p>
+</main>
+<script>
+// a dot walks each lane in turn, lighting every state it reaches, then both lanes reset
+(function () {
+  const lanes = ["doc", "req"].map(id => {
+    const el = document.getElementById(id)
+    return { sts: [...el.querySelectorAll(".st")], fill: el.querySelector(".fill"), n: el.querySelectorAll(".st").length }
+  })
+  function set(l, k) {
+    l.sts.forEach((s, j) => { s.classList.toggle("on", j === k); s.classList.toggle("done", j < k) })
+    l.fill.style.width = k < 0 ? "0" : `calc(${k} * (100% - 100% / ${l.n}) / ${l.n - 1})`
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { lanes.forEach(l => set(l, l.n - 1)); return }
+  const steps = []
+  lanes.forEach((l, li) => { for (let k = 0; k < l.n; k++) steps.push([li, k]) })
+  let i = -1
+  function tick() {
+    i++
+    if (i >= steps.length) { lanes.forEach(l => set(l, -1)); i = -1; setTimeout(tick, 900); return }
+    const [li, k] = steps[i]
+    set(lanes[li], k)
+    // hold the finished document lane while the request lane plays
+    setTimeout(tick, k === lanes[li].n - 1 ? 1600 : 1000)
+  }
+  setTimeout(tick, 700)
+})()
+</script>
+</body>
+</html>

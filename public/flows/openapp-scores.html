@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1000" /><title>Open app — Scores per variable</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:#1C1A19;-webkit-font-smoothing:antialiased}
+.stage{width:1000px;height:520px;border-radius:18px;border:1px solid #F3DCCB;background:#FFF8F3 radial-gradient(#F5DFCF 1.2px,transparent 1.3px) 0 0/18px 18px;padding:24px 28px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font:600 18px 'Newsreader',serif}.top span{font-size:12.5px;color:#6B6560}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.ch{position:absolute;left:92px;right:150px;top:76px;height:340px}
+.ax{position:absolute;left:-44px;font:500 11px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#8A847F;transform:translateY(-50%)}
+.gl{position:absolute;left:0;right:0;border-top:1px solid #EFE6DF}
+.ref{position:absolute;left:0;right:0;z-index:2}
+.ref span{position:absolute;left:calc(100% + 10px);top:-8px;font:600 10.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;white-space:nowrap}
+.g80{border-top:2px dashed #3D5BD9}.g80 span{color:#3D5BD9}
+.g60{border-top:2px dashed #4E9A5B}.g60 span{color:#4E9A5B}
+.gm{border-top:2px dotted #D9453B}.gm span{color:#D9453B;top:4px}
+.cols{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);gap:30px;padding:0 14px}
+.c{position:relative;transition:opacity .4s}
+.b{position:absolute;left:0;right:0;bottom:0;border-radius:8px 8px 0 0;background:#8CAEB4;height:0;transition:height .9s cubic-bezier(.2,.7,.2,1),background .3s}
+.v{position:absolute;left:0;right:0;text-align:center;font:700 14px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;transform:translateY(100%);padding-top:10px;transition:bottom .9s cubic-bezier(.2,.7,.2,1);bottom:0}
+.n{position:absolute;left:-10px;right:-10px;top:calc(100% + 10px);text-align:center;font:500 12px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#57514C}
+.c.hi .b{background:#EB8F60}.c.hi .v{color:#fff}
+.dim .c:not(.hi) .b{background:#E3EEF0}.dim .c:not(.hi) .v,.dim .c:not(.hi) .n{color:#A9A29C}
+.v,.n{transition:color .3s}
+.note{position:absolute;left:92px;right:150px;bottom:18px;text-align:center;font-size:12.5px;color:#57514C;min-height:18px}
+.note b{color:#1C1A19}
+</style></head><body>
+<main class="stage" aria-label="Score per variable from the thesis boxplot: perceived usefulness 83.7%, perceived ease of use 84.7%, trust 80.3%, security 74.3%, attitude 81.1%, intention to use 71.8%. Grand mean 79.4%.">
+ <div class="top"><b>Score per variable</b><span>from the descriptive analysis · 0 = very low, 100 = very high</span></div>
+ <div class="ch" id="ch">
+  <span class="ax" style="top:0">100</span><span class="ax" style="top:20%">80</span><span class="ax" style="top:40%">60</span><span class="ax" style="top:60%">40</span><span class="ax" style="top:80%">20</span><span class="ax" style="top:100%">0</span>
+  <i class="gl" style="top:0"></i><i class="gl" style="top:60%"></i><i class="gl" style="top:80%"></i><i class="gl" style="top:100%"></i>
+  <div class="cols">
+   <div class="c" data-v="83.7"><div class="b"></div><b class="v">83.7%</b><p class="n">Perceived usefulness</p></div>
+   <div class="c" data-v="84.7"><div class="b"></div><b class="v">84.7%</b><p class="n">Perceived ease of use</p></div>
+   <div class="c" data-v="80.3"><div class="b"></div><b class="v">80.3%</b><p class="n">Trust</p></div>
+   <div class="c" data-v="74.3" data-g="1"><div class="b"></div><b class="v">74.3%</b><p class="n">Security</p></div>
+   <div class="c" data-v="81.1" data-g="2"><div class="b"></div><b class="v">81.1%</b><p class="n">Attitude</p></div>
+   <div class="c" data-v="71.8" data-g="2"><div class="b"></div><b class="v">71.8%</b><p class="n">Intention to use</p></div>
+  </div>
+  <i class="ref g80" style="top:20%"><span>Very high ≥ 80%</span></i>
+  <i class="ref gm" style="top:20.6%"><span>Grand mean 79.4%</span></i>
+  <i class="ref g60" style="top:40%"><span>High 60–79%</span></i>
+ </div>
+ <p class="note" id="note"></p>
+</main>
+<script>
+(function () {
+  const cs = [...document.querySelectorAll(".c")], ch = document.getElementById("ch"), note = document.getElementById("note")
+  const notes = { 1: "<b>Security scored lowest (74.3%)</b>, the most crucial finding of the descriptive analysis.", 2: "<b>Attitude was positive (81.1%)</b>, but it was not fully reflected in intention to use (71.8%)." }
+  function fill(on) { cs.forEach((c) => { c.querySelector(".b").style.height = on ? c.dataset.v + "%" : "0"; c.querySelector(".v").style.bottom = on ? c.dataset.v + "%" : "0" }) }
+  function hi(g) { ch.classList.toggle("dim", !!g); cs.forEach((c) => c.classList.toggle("hi", c.dataset.g == g)); note.innerHTML = notes[g] || "Ease of use (84.7%) and usefulness (83.7%) scored highest." }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { fill(true); hi(1); return }
+  const seq = [[() => { fill(true); hi(0) }, 2400], [() => hi(1), 3000], [() => hi(2), 3000], [() => { hi(0); fill(false) }, 900]]
+  let k = 0
+  function tick() { const [f, t] = seq[k]; f(); k = (k + 1) % seq.length; setTimeout(tick, t) }
+  setTimeout(tick, 300)
+})()
+</script></body></html>

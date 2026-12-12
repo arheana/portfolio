@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1000" /><title>Open app — User’s first product encounter</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:#1C1A19;-webkit-font-smoothing:antialiased}
+.stage{width:1000px;height:520px;border-radius:18px;border:1px solid #F3DCCB;background:#FFF8F3 radial-gradient(#F5DFCF 1.2px,transparent 1.3px) 0 0/18px 18px;padding:24px 28px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font:600 18px 'Newsreader',serif}.top span{font-size:12.5px;color:#6B6560}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:14px}
+.side{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.ph{position:relative;width:200px;border-radius:30px;padding:6px;background:#1C1A19;box-shadow:0 18px 30px -18px rgba(44,136,189,.45)}
+.sc{position:relative;border-radius:25px;overflow:hidden;aspect-ratio:628/1360;background:#fff}
+.sc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.mk{position:absolute;border-radius:8px;box-shadow:0 0 0 2.5px #EB8F60;opacity:0;transition:opacity .35s}
+.mk.on{opacity:1;box-shadow:0 0 0 2.5px #EB8F60,0 0 0 999px rgba(28,26,25,.32)}
+.tx h3{font:600 17px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;margin-bottom:6px}.tx p{font-size:12.5px;line-height:1.55;color:#57514C}
+.tx ul{list-style:none;margin-top:12px;display:grid;gap:7px}
+.tx li{font-size:12px;color:#8A847F;padding-left:16px;position:relative;transition:color .3s}
+.tx li::before{content:"";position:absolute;left:0;top:5px;width:8px;height:8px;border-radius:50%;background:#E8DED6;transition:background .3s}
+.tx li.on{color:#1C1A19}.tx li.on::before{background:#EB8F60}
+.tag{display:inline-block;font:600 10.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.t1{background:#2C88BD;color:#fff}.t2{background:#F3EEEA;color:#6B6560}
+.vs{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font:700 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#A9A29C}
+</style></head><body>
+<main class="stage" aria-label="User’s first product encounter, as compared in the thesis: OCTO Mobile, an open app where features, a sign-up prompt and promotions are visible before an account exists, versus BRImo, where the first screen is a promo banner, a fast menu and a login button.">
+ <div class="top"><b>User’s first product encounter</b><span>the two first screens compared in the thesis</span></div>
+ <div class="row">
+  <div class="side">
+   <div class="ph"><div class="sc"><img src="../projects/openapp/octo.jpg" alt="" />
+    <span class="mk" data-k="0" style="left:3%;width:94%;top:17.4%;height:10%"></span>
+    <span class="mk" data-k="1" style="left:3%;width:94%;top:29.6%;height:26.4%"></span>
+    <span class="mk" data-k="2" style="left:3%;width:94%;top:58.6%;height:27%"></span>
+   </div></div>
+   <div class="tx"><span class="tag t1">Open app</span><h3>OCTO Mobile</h3><p>The home screen is there before you have an account. Sign-up is offered, not forced.</p>
+    <ul><li data-k="0">“Login or Create an Account Now”</li><li data-k="1">Feature menus open to explore</li><li data-k="2">News and promotions to browse</li></ul></div>
+  </div>
+  <div class="side">
+   <div class="ph"><div class="sc"><img src="../projects/openapp/brimo.jpg" alt="" />
+    <span class="mk" data-k="3" style="left:3%;width:94%;top:24.5%;height:39%"></span>
+    <span class="mk" data-k="4" style="left:3%;width:94%;top:67.2%;height:18.4%"></span>
+    <span class="mk" data-k="5" style="left:3%;width:94%;top:87.6%;height:7%"></span>
+   </div></div>
+   <div class="tx"><span class="tag t2">Other m-bankings</span><h3>BRImo</h3><p>A promo and a few shortcuts. The rest of the app waits behind the login.</p>
+    <ul><li data-k="3">A promo banner</li><li data-k="4">A fast menu of shortcuts</li><li data-k="5">Then, Login</li></ul></div>
+  </div>
+  <span class="vs">vs</span>
+ </div>
+</main>
+<script>
+(function () {
+  const mk = [...document.querySelectorAll(".mk")], li = [...document.querySelectorAll("li")]
+  function set(k) { mk.forEach((m) => m.classList.toggle("on", +m.dataset.k === k)); li.forEach((l) => l.classList.toggle("on", +l.dataset.k === k)) }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { li.forEach((l) => l.classList.add("on")); return }
+  let k = 0
+  function tick() { set(k === mk.length ? -1 : k); setTimeout(tick, k === mk.length ? 1200 : 2000); k = (k + 1) % (mk.length + 1) }
+  tick()
+})()
+</script></body></html>

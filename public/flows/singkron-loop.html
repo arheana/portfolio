@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1000" />
+<title>Singkron — The core loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+/* the core loop from the game design document, walked through the real screens:
+   pick a technique, pick a level, sing, read the summary, then go again one level up */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:#231F20;-webkit-font-smoothing:antialiased}
+.stage{width:1000px;height:520px;border-radius:18px;border:1px solid #EFE3D2;background:#FFFBF3 radial-gradient(#E9DDCB 1.2px,transparent 1.3px) 0 0/18px 18px;padding:26px 30px;display:grid;grid-template-rows:auto 1fr auto;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font:600 18px 'Newsreader',serif}
+.top span{font-size:12.5px;color:#7B6F66}
+.row{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:end}
+.st{display:grid;justify-items:center;gap:12px;transition:transform .35s ease}
+.ph{width:150px;aspect-ratio:402/872;border-radius:22px;padding:5px;background:#2A2226;opacity:.45;transform:scale(.94);transition:opacity .35s,transform .35s,box-shadow .35s}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:17px}
+.st.on .ph{opacity:1;transform:scale(1.04);box-shadow:0 18px 30px -16px rgba(233,96,40,.55)}
+.st.done .ph{opacity:.8;transform:none}
+.lab{display:flex;align-items:center;gap:8px;font:500 13px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#9A8D83;transition:color .3s}
+.lab i{width:22px;height:22px;display:grid;place-items:center;font:600 12px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;font-style:normal;color:#fff;background:#D9CBBB;transition:background .3s}
+.st.on .lab,.st.done .lab{color:#231F20}
+.st.on .lab i,.st.done .lab i{background:#EC6B2D}
+/* the arrows between steps, and the return arrow that closes the loop */
+.arr{position:absolute;top:44%;width:26px;height:2px;background:#E6D7C5}
+.arr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #E6D7C5;border-right:0}
+.back{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:#7B6F66}
+.back svg{width:560px;height:26px}
+.back path{stroke:#E6D7C5;transition:stroke .3s}
+.back.on path{stroke:#EC6B2D}
+.back.on span{color:#231F20}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="The core loop: choose a technique, choose a level, sing the target notes while the scene reacts, read the summary, then move on to a harder level.">
+  <div class="top"><b>The core loop</b><span>from the game design document, on the real screens</span></div>
+  <div class="row" id="row">
+    <div class="st"><div class="ph"><img src="../projects/singkron/technique.jpg" alt="" /></div><p class="lab"><i>1</i>Choose a technique</p></div>
+    <div class="st"><div class="ph"><img src="../projects/singkron/level.jpg" alt="" /></div><p class="lab"><i>2</i>Start at Level 1</p></div>
+    <div class="st"><div class="ph"><img src="../projects/singkron/play.jpg" alt="" /></div><p class="lab"><i>3</i>Sing, and the scene reacts</p></div>
+    <div class="st"><div class="ph"><img src="../projects/singkron/summary.jpg" alt="" /></div><p class="lab"><i>4</i>Read the summary</p></div>
+    <span class="arr" style="left:calc(25% - 23px)"></span><span class="arr" style="left:calc(50% - 16px)"></span><span class="arr" style="left:calc(75% - 9px)"></span>
+  </div>
+  <div class="back" id="back"><svg viewBox="0 0 560 26" fill="none"><path d="M552 2v10a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V2" stroke-width="2"/><path d="M3 8l5-6 5 6" stroke-width="2"/></svg><span>Next level, a little harder</span></div>
+</main>
+<script>
+(function () {
+  const sts = [...document.querySelectorAll(".st")], back = document.getElementById("back")
+  function set(k) {
+    sts.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("done", i < k) })
+    back.classList.toggle("on", k === sts.length)
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { set(sts.length); return }
+  let k = 0
+  function tick() { set(k); setTimeout(tick, k === sts.length ? 1800 : 1500); k = (k + 1) % (sts.length + 1) }
+  tick()
+})()
+</script>
+</body>
+</html>

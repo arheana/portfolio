@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1000" />
+<title>CARA Caregiver Persona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+/* the persona in the same iOS clinical style as the empathy map: the real photo and the
+   original three-column layout, with the pain points pointing at the features they became */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F2F2F7;--surface:#FFFFFF;--hair:#E5E7EB;--ink:#111827;--ink2:#4B5563;--blue:#2563EB;--teal:#0D9488;--indigo:#4F46E5;--amber:#D97706}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{width:1000px;background:var(--surface);border:1px solid var(--hair);border-radius:20px;box-shadow:0 8px 24px rgba(17,24,39,.05);display:grid;grid-template-columns:262px 1fr 1fr;overflow:hidden}
+/* left: who he is */
+.who{background:var(--bg);display:flex;flex-direction:column}
+.photo{position:relative;height:250px;background:#E9E9EC url(cara-proto/iwan.jpg) 50% 30%/cover no-repeat}
+.photo::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,rgba(17,24,39,.55))}
+.photo h2{position:absolute;left:18px;bottom:14px;z-index:1;color:#fff;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.photo h2 small{display:block;font-size:12px;font-weight:500;opacity:.85;letter-spacing:0}
+.quote{padding:18px 18px 4px}
+.quote b{display:block;font-size:17px;font-style:italic;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.quote span{display:block;margin-top:6px;font-size:12px;line-height:1.45;color:var(--ink2)}
+.facts{margin:14px 14px 16px;background:var(--surface);border-radius:12px;overflow:hidden}
+.facts div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-size:12px;border-bottom:1px solid var(--hair)}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--ink2)}.facts dd{font-weight:600;text-align:right}
+/* middle and right: his story and what he struggles with */
+.col{padding:20px 20px 18px;display:flex;flex-direction:column;gap:16px;border-left:1px solid var(--hair)}
+h3{font-size:16px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.h-bio{color:var(--blue)}.h-goal{color:var(--teal)}.h-pain{color:var(--indigo)}.h-fr{color:var(--amber)}
+.bio p{font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.bio p+p{margin-top:7px}
+ul{list-style:none;display:grid;gap:6px}
+li{position:relative;font-size:12.5px;line-height:1.42;padding:8px 11px;border-radius:10px;border:1.5px solid var(--hair);background:#FCFCFD}
+.goals li{border-color:#CCFBF1;background:#F9FEFD}
+.fr li{border-color:#FEF3C7;background:#FFFDF7}
+.pain li{border-color:#E0E7FF;background:#FBFCFF;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease,opacity .35s ease,background-color .35s ease}
+.pain.dim li{opacity:.74}
+.pain li.hl{opacity:1;background:var(--surface);border-color:var(--indigo);font-weight:600;transform:scale(1.02);box-shadow:0 0 0 3px rgba(79,70,229,.16),0 10px 22px rgba(79,70,229,.14);z-index:2}
+.tag{position:absolute;top:-10px;right:10px;background:var(--indigo);color:#fff;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(17,24,39,.2);opacity:0;transform:translateY(4px) scale(.95);transition:opacity .25s ease,transform .25s ease;white-space:nowrap;pointer-events:none}
+.pain li.hl .tag{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pain li,.tag{transition:none}}
+</style>
+</head>
+<body>
+<main class="stage" role="img" aria-label="Persona of M. Iwan Jusuf, a 20-year-old caregiver, with his bio, goals, pain points, and frustrations.">
+  <section class="who">
+    <div class="photo"><h2>M. Iwan Jusuf<small>20 · Computer science student</small></h2></div>
+    <div class="quote"><b>“Running on empty, but driven by love.”</b><span>“I’m doing my best to handle everything all the time, but I feel a bit lost.”</span></div>
+    <dl class="facts">
+      <div><dt>Lives in</dt><dd>Jakarta, Indonesia</dd></div>
+      <div><dt>Background</dt><dd>Javanese, Muslim</dd></div>
+      <div><dt>Speaks</dt><dd>Bahasa Indonesia, English</dd></div>
+      <div><dt>Insurance</dt><dd>BPJS, middle-class</dd></div>
+    </dl>
+  </section>
+
+  <section class="col">
+    <div class="bio">
+      <h3 class="h-bio">Bio</h3>
+      <p>Iwan is in his final year of university and lives with his mother, a single working parent, and his 14-year-old sister in a small house in South Jakarta.</p>
+      <p>Last week his mother had a stroke and came home paralysed on her left side, with trouble speaking. Now Iwan and his sister care for her every day, from medication and meals to bathing and hospital checkups.</p>
+      <p>The nurse taught them a few practices before discharge. Everything else, Iwan has had to learn by himself and by asking people who went through the same thing.</p>
+    </div>
+    <div class="goals">
+      <h3 class="h-goal">Goals</h3>
+      <ul>
+        <li>Help his mother recover her speech, mobility, and independence.</li>
+        <li>Learn her condition and how to care for her properly.</li>
+        <li>Keep a routine that is healthy for himself too.</li>
+        <li>Start his career while giving his sister room to grow.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="col">
+    <div>
+      <h3 class="h-pain">Pain points</h3>
+      <ul class="pain" id="pain">
+        <li><span class="tag">→ Routines, Tasks &amp; Vitals in One Place</span>Keeps records on a notepad that takes time to read, and forgets to log in his medication app.</li>
+        <li><span class="tag">→ Plain-Language Care Guides</span>Only knows what the nurse taught, and isn’t sure he is doing it the best way.</li>
+        <li><span class="tag">→ Shift Handover Notes</span>Argues with his sister over shifts when things get lost between them.</li>
+        <li><span class="tag">→ Daily Routines &amp; Free Time</span>Torn between caring for his mother and his own activities, with no time for himself.</li>
+      </ul>
+    </div>
+    <div class="fr">
+      <h3 class="h-fr">Frustrations</h3>
+      <ul>
+        <li>Can’t live like a typical young adult because of his duties.</li>
+        <li>Feels guilty when he leaves the house too often.</li>
+        <li>Wants to know more about rehab, but doesn’t know where to look.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+// the pain points light up one at a time, each naming the feature it became
+(function () {
+  const list = document.getElementById("pain"), items = [...list.children]
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  let i = -1
+  function next() {
+    i = (i + 1) % (items.length + 1)
+    // a beat with everything plain before the loop starts again
+    list.classList.toggle("dim", i < items.length)
+    items.forEach((li, j) => li.classList.toggle("hl", j === i))
+  }
+  setTimeout(() => { next(); setInterval(next, 2400) }, 1400)
+})()
+</script>
+</body>
+</html>

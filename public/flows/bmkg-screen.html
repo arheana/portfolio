@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=360" /><title>Info BMKG — Screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+/* one redesigned screen, with the parts that answer a pain point lit up in turn (?s=beranda|gempa|glosarium) */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:360px;overflow:hidden;background:transparent;-webkit-font-smoothing:antialiased}
+.stage{width:360px;padding:16px 30px 44px}
+.phone{position:relative;width:300px;aspect-ratio:9/19.5;border-radius:40px;padding:8px;background:#1E2130;box-shadow:0 20px 32px -22px rgba(0,20,90,.6)}
+.screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff}
+.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.mk{position:absolute;border-radius:8px;box-shadow:0 0 0 3px #0033CC;opacity:0;transition:opacity .35s}
+.mk.on{opacity:1;box-shadow:0 0 0 3px #0033CC,0 0 0 999px rgba(20,24,58,.42)}
+.mk b{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font:600 11px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,sans-serif;color:#fff;background:#0033CC;padding:4px 10px;border-radius:999px}
+.mk.up b{top:auto;bottom:calc(100% + 8px)}
+@media (prefers-reduced-motion:reduce){.mk{transition:none}}
+</style></head><body>
+<div class="stage"><div class="phone"><div class="screen" id="sc"></div></div></div>
+<script>
+(function () {
+  // marks in % of the screen: [left, top, width, height, label, label above?]
+  const S = {
+    beranda: { img: "beranda.jpg", alt: "Redesigned Beranda: weather near you and the latest earthquake, in two matching cards", marks: [
+      [4, 20.6, 92, 32, "Weather near you, first"],
+      [4, 54, 92, 34, "The latest earthquake, right below", 1],
+      [10, 40.6, 80, 10.5, "Same card style, read as one group"] ] },
+    gempa: { img: "gempa.jpg", alt: "Redesigned Gempabumi: tabs, a clear map marker, key numbers, and a full-width button", marks: [
+      [0, 14.8, 100, 5.8, "Every list one tap away"],
+      [0, 20.6, 100, 14.4, "A clear marker on the map"],
+      [8, 47, 84, 7.8, "Magnitude, depth, location", 1],
+      [4, 81.3, 92, 5.6, "A big target for “I felt it too”", 1] ] },
+    glosarium: { img: "glosarium.jpg", alt: "Glosarium: a plain list that explains the terms used across the app", marks: [
+      [4, 16.6, 92, 7.6, "What this page is for"],
+      [4, 26, 92, 52, "A familiar list, one term per row", 1] ] },
+  }
+  const s = S[new URLSearchParams(location.search).get("s")] || S.beranda
+  const sc = document.getElementById("sc")
+  sc.innerHTML = `<img src="../projects/bmkg/${s.img}" alt="${s.alt}" />` + s.marks.map(([l, t, w, h, lab, up]) =>
+    `<span class="mk${up ? " up" : ""}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><b>${lab}</b></span>`).join("")
+  const mks = [...sc.querySelectorAll(".mk")]
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  let k = -1
+  function tick() { k = (k + 1) % (mks.length + 1); mks.forEach((m, i) => m.classList.toggle("on", i === k)); setTimeout(tick, k === mks.length ? 1400 : 2400) }
+  setTimeout(tick, 900)
+})()
+</script></body></html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1000" />
+  <title>CARA Caregiver Empathy Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and base iOS clinical styling */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ios-grouped-bg: #F2F2F7;
+      --ios-surface: #FFFFFF;
+      --ios-hairline: #E5E7EB;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+
+      --clinical-blue: #2563EB;
+      --clinical-teal: #0D9488;
+      --clinical-indigo: #4F46E5;
+      --warm-amber: #D97706;
+    }
+
+    html, body {
+      width: 1000px;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 0;
+    }
+
+    /* Full-viewport 4-quadrant Empathy Map container */
+    .empathy-stage {
+      width: 1000px;
+      background-color: var(--ios-surface);
+      border: 1px solid var(--ios-hairline);
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05);
+    }
+
+    /* Center crosshair lines separating the four quadrants */
+    .empathy-stage::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background-color: var(--ios-hairline);
+      z-index: 1;
+    }
+
+    .empathy-stage::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      right: 10px;
+      height: 1px;
+      background-color: var(--ios-hairline);
+      z-index: 1;
+    }
+
+    /* Individual Quadrant Layout */
+    .quadrant {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+      min-height: 0;
+    }
+
+    /* Leave breathing room around the central caregiver medallion */
+    .quad-says   { padding-right: 62px; }
+    .quad-thinks { padding-left:  clamp(46px, 4.4vw, 62px); }
+    .quad-does   { padding-right: 62px; }
+    .quad-feels  { padding-left:  clamp(46px, 4.4vw, 62px); }
+
+    .quad-heading {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+
+    .heading-says   { color: var(--clinical-blue);   align-self: flex-end;   margin-right: 4px; }
+    .heading-thinks { color: var(--clinical-indigo); align-self: flex-start; margin-left: 4px; }
+    .heading-does   { color: var(--clinical-teal);   align-self: flex-end;   margin-right: 4px; }
+    .heading-feels  { color: var(--warm-amber);    align-self: flex-start; margin-left: 4px; }
+
+    /* Card Grid inside each Quadrant */
+    .cards-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      align-content: start;
+      gap: 10px;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .span-two {
+      grid-column: span 2;
+    }
+
+    /* All cards visible immediately at full readability from load */
+    .note-card {
+      background-color: var(--ios-surface);
+      border: 1.5px solid var(--ios-hairline);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.34;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      opacity: 1;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease,
+                  opacity 0.35s ease,
+                  background-color 0.35s ease;
+    }
+
+    /* Subtle quadrant tinting on card surfaces while keeping crisp #FFFFFF / #111827 contrast */
+    .quad-says   .note-card { border-color: #DBEAFE; background-color: #FAFCFF; }
+    .quad-thinks .note-card { border-color: #E0E7FF; background-color: #FBFCFF; }
+    .quad-does   .note-card { border-color: #CCFBF1; background-color: #F9FEFD; }
+    .quad-feels  .note-card { border-color: #FEF3C7; background-color: #FFFDF7; }
+
+    .note-card.is-dimmed {
+      opacity: 0.74;
+    }
+
+    /* Active highlight state pointing to CARA's four final decisions */
+    .note-card.is-highlighted {
+      opacity: 1;
+      background-color: var(--ios-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      transform: scale(1.025);
+      z-index: 8;
+    }
+
+    .quad-says .note-card.is-highlighted {
+      border-color: var(--clinical-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16), 0 10px 22px rgba(37, 99, 235, 0.14);
+    }
+
+    .quad-thinks .note-card.is-highlighted {
+      border-color: var(--clinical-indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16), 0 10px 22px rgba(79, 70, 229, 0.14);
+    }
+
+    .quad-does .note-card.is-highlighted {
+      border-color: var(--clinical-teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16), 0 10px 22px rgba(13, 148, 136, 0.14);
+    }
+
+    .quad-feels .note-card.is-highlighted {
+      border-color: var(--warm-amber);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18), 0 10px 22px rgba(217, 119, 6, 0.14);
+    }
+
+    /* Compact pointer pill appearing on highlighted cards */
+    .decision-tag {
+      position: absolute;
+      top: -11px;
+      right: 12px;
+      background-color: var(--text-primary);
+      color: var(--ios-surface);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.2);
+      opacity: 0;
+      transform: translateY(4px) scale(0.95);
+      transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 10;
+    }
+
+    .quad-says   .note-card.is-highlighted .decision-tag { background-color: var(--clinical-blue); }
+    .quad-thinks .note-card.is-highlighted .decision-tag { background-color: var(--clinical-indigo); }
+    .quad-does   .note-card.is-highlighted .decision-tag { background-color: var(--clinical-teal); }
+    .quad-feels  .note-card.is-highlighted .decision-tag { background-color: var(--warm-amber); }
+
+    .note-card.is-highlighted .decision-tag {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Center Caregiver Icon Medallion */
+    .center-medallion {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 88px;
+      height: 88px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background-color: var(--ios-surface);
+      border: 2.5px solid var(--clinical-blue);
+      box-shadow: 0 0 0 6px var(--ios-grouped-bg), 0 8px 20px rgba(17, 24, 39, 0.08);
+      z-index: 6;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+<body>
+  <main class="empathy-stage" role="img" aria-label="CARA Caregiver Empathy Map showing Says, Thinks, Does, and Feels with continuous highlights for Plain-Language Care Guides, Daily Routines & Free Time, Shift Handover Notes, and Native iOS SwiftUI.">
+    <!-- Center Caregiver Medallion -->
+    <div class="center-medallion" aria-hidden="true">
+      <svg width="60" height="60" viewBox="0 0 80 80" fill="none">
+        <path d="M24 38c-4-4-4-11 0-15 2-6 8-10 15-10 8 0 14 4 16 11 4 3 4 10 1 14 2 5 0 11-5 13H28c-5-2-6-8-4-13z" fill="#111827"/>
+        <path d="M33 26c0-4 4-7 9-7s9 3 9 7v11c0 5-4 9-9 9s-9-4-9-9V26z" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+        <path d="M38 28.5c1-1 2.5-1 3.5 0" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M44.5 28.5c1-1 2.5-1 3.5 0" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="39.8" cy="31.5" r="1.3" fill="#111827"/>
+        <circle cx="46.2" cy="31.5" r="1.3" fill="#111827"/>
+        <path d="M43 31.5v4l-1.5.8" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M40.5 39.5c1.5 1.3 4 1.3 5.5 0" stroke="#111827" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M38 45v7h8v-7" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+        <path d="M25 66c2-9 9-14 17-14s15 5 17 14" fill="#EFF6FF" stroke="#111827" stroke-width="2.2"/>
+      </svg>
+    </div>
+
+    <!-- TOP-LEFT: SAYS -->
+    <section class="quadrant quad-says" aria-label="Says">
+      <div class="cards-grid">
+        <div class="note-card" data-decision="guides">
+          <span class="decision-tag">→ Plain-Language Care Guides</span>
+          “The nurses gave me instructions, but I’m still worried I’m doing it wrong every day.”
+        </div>
+        <div class="note-card" data-decision="routines">
+          <span class="decision-tag">→ Daily Routines &amp; Free Time</span>
+          “There’s not enough time in the day to balance everything.”
+        </div>
+        <div class="note-card" data-decision="guides">
+          <span class="decision-tag">→ Plain-Language Care Guides</span>
+          “What should I do again first when we get home?”
+        </div>
+        <div class="note-card">
+          “It happened suddenly and nobody had prepared me.”
+        </div>
+        <div class="note-card span-two" data-decision="handover">
+          <span class="decision-tag">→ Shift Handover Notes</span>
+          “We share shifts with my sibling, so everyone needs to know what happened.”
+        </div>
+      </div>
+      <h2 class="quad-heading heading-says">Says</h2>
+    </section>
+
+    <!-- TOP-RIGHT: THINKS -->
+    <section class="quadrant quad-thinks" aria-label="Thinks">
+      <div class="cards-grid">
+        <div class="note-card" data-decision="routines">
+          <span class="decision-tag">→ Daily Routines &amp; Free Time</span>
+          “I want to know when I am not needed so I can manage my personal schedule.”
+        </div>
+        <div class="note-card" data-decision="routines">
+          <span class="decision-tag">→ Daily Routines &amp; Free Time</span>
+          “I need space for my studies, career, and rest too.”
+        </div>
+        <div class="note-card" data-decision="swiftui">
+          <span class="decision-tag">→ Native iOS SwiftUI</span>
+          “Structure shouldn’t turn my life into another project to manage.”
+        </div>
+        <div class="note-card" data-decision="guides">
+          <span class="decision-tag">→ Plain-Language Care Guides</span>
+          “I want to be sure I’m doing each care step safely.”
+        </div>
+        <div class="note-card span-two" data-decision="handover">
+          <span class="decision-tag">→ Shift Handover Notes</span>
+          “Rushed handovers at the door cause things to get missed.”
+        </div>
+      </div>
+      <h2 class="quad-heading heading-thinks">Thinks</h2>
+    </section>
+
+    <!-- BOTTOM-LEFT: DOES -->
+    <section class="quadrant quad-does" aria-label="Does">
+      <h2 class="quad-heading heading-does">Does</h2>
+      <div class="cards-grid">
+        <div class="note-card" data-decision="handover">
+          <span class="decision-tag">→ Shift Handover Notes</span>
+          Tracks care tasks and updates manually on a paper notepad.
+        </div>
+        <div class="note-card" data-decision="handover">
+          <span class="decision-tag">→ Shift Handover Notes</span>
+          Hands over shifts by talking at the door with younger sister.
+        </div>
+        <div class="note-card" data-decision="routines">
+          <span class="decision-tag">→ Daily Routines &amp; Free Time</span>
+          Follows daily timing: morning vitals, post-meal meds, exercises.
+        </div>
+        <div class="note-card" data-decision="guides">
+          <span class="decision-tag">→ Plain-Language Care Guides</span>
+          Repeats medical and mobility steps taught once before discharge.
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM-RIGHT: FEELS -->
+    <section class="quadrant quad-feels" aria-label="Feels">
+      <h2 class="quad-heading heading-feels">Feels</h2>
+      <div class="cards-grid">
+        <div class="note-card" data-decision="guides">
+          <span class="decision-tag">→ Plain-Language Care Guides</span>
+          Worried about doing unfamiliar care tasks the wrong way.
+        </div>
+        <div class="note-card" data-decision="handover">
+          <span class="decision-tag">→ Shift Handover Notes</span>
+          Frustrated when rushed handovers lead to arguments over shifts.
+        </div>
+        <div class="note-card" data-decision="routines">
+          <span class="decision-tag">→ Daily Routines &amp; Free Time</span>
+          Drained when routines leave little clarity on free time.
+        </div>
+        <div class="note-card" data-decision="swiftui">
+          <span class="decision-tag">→ Native iOS SwiftUI</span>
+          Relieved when tools feel familiar and quick to scan.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        const cards = Array.from(document.querySelectorAll('.note-card'));
+        const decisionOrder = ['guides', 'routines', 'handover', 'swiftui'];
+        let currentIdx = 0;
+
+        function applyDecisionHighlight(decisionKey) {
+          const matchingCards = cards.filter(
+            (card) => card.getAttribute('data-decision') === decisionKey
+          );
+
+          cards.forEach((card) => {
+            const isMatch = card.getAttribute('data-decision') === decisionKey;
+            card.classList.toggle('is-highlighted', isMatch);
+            card.classList.toggle('is-dimmed', !isMatch && matchingCards.length > 0);
+          });
+        }
+
+        // Start immediately with the first decision highlighted while all cards stay visible
+        applyDecisionHighlight(decisionOrder[currentIdx]);
+
+        setInterval(() => {
+          currentIdx = (currentIdx + 1) % decisionOrder.length;
+          applyDecisionHighlight(decisionOrder[currentIdx]);
+        }, 2400);
+      } catch (err) {
+        console.error('Empathy map highlight loop error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

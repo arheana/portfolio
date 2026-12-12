@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=360" /><title>CARA — Routines prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,-apple-system,system-ui,sans-serif;color:#1C2A4A;-webkit-font-smoothing:antialiased}
+body{width:360px}
+.stage{width:360px;padding:16px 30px 44px}
+.phone{position:relative;width:300px;aspect-ratio:804/1748;border-radius:38px;padding:8px;background:#1C2A4A;box-shadow:0 20px 32px -22px rgba(28,42,74,.55)}
+.screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .3s cubic-bezier(0,0,.58,1),transform .3s cubic-bezier(0,0,.58,1)}
+.screen img.on{opacity:1}
+.screen img.from-right{transform:translateX(100%);opacity:1;transition:none}
+.screen img.to-right{transform:translateX(100%)}
+.hand{position:absolute;z-index:99999;left:62%;top:78%;width:30px;height:34px;margin:-3px 0 0 -10px;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 5px rgba(28,42,74,.35));transition:left .65s cubic-bezier(.45,0,.2,1),top .65s cubic-bezier(.45,0,.2,1),opacity .3s ease,transform .15s ease;transform-origin:30% 10%}
+.hand.show{opacity:1}.hand.press{transform:scale(.86)}
+</style></head><body>
+<div class="stage"><div class="phone"><div class="screen" id="screen"><svg class="hand" id="hand" viewBox="0 0 30 34" aria-hidden="true"><path d="M9.5 2.5a2.5 2.5 0 0 1 5 0v10.2l.9-.2a2.4 2.4 0 0 1 2.9 1.6l.1.3.9-.2a2.4 2.4 0 0 1 2.9 1.7l.1.3.6-.1a2.4 2.4 0 0 1 2.9 2.2v6.2c0 4.6-3.3 8.5-8.4 8.5h-1.7c-2.6 0-4.6-1-6.3-3.1l-5.4-6.9a2.3 2.3 0 0 1 .4-3.2 2.4 2.4 0 0 1 3.1.2l2.1 2V2.5z" fill="#fff" stroke="#1C2A4A" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 13v6m4.3-4.8v5m4-3.9v4.4" stroke="#1C2A4A" stroke-width="1.4" stroke-linecap="round"/></svg></div></div></div>
+<script>
+const FRAMES = [{"img": "home", "hold": 3200, "tap": [50, 29.6], "tr": "in-left"}, {"img": "task", "hold": 3000, "tap": [9.5, 9.6], "tr": "out-right"}]
+;(function () {
+  const screen = document.getElementById("screen"), hand = document.getElementById("hand")
+  const imgs = FRAMES.map(f => { const im = new Image(); im.src = "cara-proto/" + f.img + ".jpg"; im.alt = ""; screen.insertBefore(im, hand); return im })
+  if (FRAMES.length === 1 || matchMedia("(prefers-reduced-motion: reduce)").matches) { imgs[0].classList.add("on"); return }
+  let i = -1, z = 1
+  function show(k, how) {
+    const prev = imgs[i], im = imgs[k]
+    im.style.zIndex = ++z
+    if (how === "in-left") { im.classList.add("from-right"); void im.offsetWidth; im.classList.remove("from-right"); im.classList.add("on") }
+    else if (how === "out-right" && prev) {
+      im.style.zIndex = z - 1; prev.style.zIndex = ++z; im.style.transition = "none"; im.classList.add("on"); void im.offsetWidth; im.style.transition = ""
+      prev.classList.add("to-right"); setTimeout(() => prev.classList.remove("to-right", "on"), 320)
+    } else if (how === "instant") { im.style.transition = "none"; im.classList.add("on"); void im.offsetWidth; im.style.transition = "" }
+    else im.classList.add("on")
+    if (prev && prev !== im && how !== "out-right") setTimeout(() => prev.classList.remove("on"), 320)
+    i = k
+  }
+  function play(k, how) {
+    show(k, how)
+    const f = FRAMES[k], next = (k + 1) % FRAMES.length
+    if (f.tap) {
+      setTimeout(() => { hand.classList.add("show"); hand.style.left = f.tap[0] + "%"; hand.style.top = f.tap[1] + "%" }, Math.max(300, f.hold - 1200))
+      setTimeout(() => hand.classList.add("press"), f.hold - 380)
+      setTimeout(() => hand.classList.remove("press"), f.hold - 160)
+      if (next === 0) setTimeout(() => hand.classList.remove("show"), f.hold + 100)
+      setTimeout(() => play(next, f.tr), f.hold)
+    } else {
+      setTimeout(() => hand.classList.remove("show"), 300)
+      setTimeout(() => play(next, next === 0 ? "sa" : f.tr), f.hold)
+    }
+  }
+  play(0, "instant")
+})()
+</script></body></html>

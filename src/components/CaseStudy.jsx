@@ -5,6 +5,8 @@ import PaperCut from "./PaperCut"
 import CaseTopbar from "./CaseTopbar"
 import ScrollRow from "./ScrollRow"
 import macScreen from "../design/mac-screen.png"
+import "../index.css"
+import "../shared.css"
 import "../case.css"
 
 // Layout basis: src/design/projects-detail-design.png (1440px wide).

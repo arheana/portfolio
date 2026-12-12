@@ -1,5 +1,7 @@
 import { useEffect } from "react"
 import { useLocation } from "react-router-dom"
+import "../index.css"
+import "../shared.css"
 import "../home.css"
 import Navbar from "../components/Navbar"
 import Hero from "../components/Hero"

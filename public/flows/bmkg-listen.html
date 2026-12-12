@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1000" /><title>Info BMKG — Listening</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:#14183A;-webkit-font-smoothing:antialiased}
+.stage{width:1000px;height:520px;border-radius:18px;border:1px solid #DCE4F6;background:#F4F7FF radial-gradient(#DCE4F6 1.2px,transparent 1.3px) 0 0/18px 18px;padding:24px 28px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.top b{font:600 18px 'Newsreader',serif}.top span{font-size:12.5px;color:#6A7294}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* what people said: five Play Store reviews and three interviews, the complaint in each lit up in turn */
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+h4{font:600 12.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#6A7294;margin-bottom:10px}
+.rv{display:grid;gap:9px}
+.c{background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 0 0 1px #E1E8F7;font-size:12.5px;line-height:1.5;color:#4A5275;transition:box-shadow .35s,transform .35s}
+.c i{display:block;font-style:normal;font-size:11px;color:#F2A100;letter-spacing:1px;margin-bottom:2px}
+.c mark{background:none;color:inherit;transition:background .35s,color .35s;border-radius:3px;padding:0 2px}
+.c.on{box-shadow:0 0 0 2px #0033CC,0 10px 22px -14px rgba(0,51,204,.6);transform:translateY(-1px)}
+.c.on mark{background:#DCE5FF;color:#0033CC}
+.iv{display:grid;gap:10px}
+.iv .c b{display:block;font:600 13px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#14183A;margin-bottom:3px}
+.iv .c small{display:block;font-size:11.5px;color:#6A7294}
+</style></head><body>
+<main class="stage" aria-label="Five Play Store reviews and three interviews; each one's main complaint is highlighted in turn.">
+ <div class="top"><b>What people said</b><span>5 Play Store reviews · 3 interviews</span></div>
+ <div class="cols">
+  <div><h4>Play Store reviews</h4><div class="rv">
+   <p class="c"><i>★★★★★</i>Feels more modern, though <mark>right now it’s too colorful and overwhelming</mark>.</p>
+   <p class="c"><i>★★★☆☆</i>The earthquake alarm is a bit annoying… <mark>there’s no setting to opt it out</mark>.</p>
+   <p class="c"><i>★★★☆☆</i>I check local weather on this app, but <mark>after the latest update it’s kind of confusing</mark>.</p>
+   <p class="c"><i>★★★★☆</i>Please do something about the maps, <mark>the text is so small the highlighted area becomes vague</mark>.</p>
+   <p class="c"><i>★★★★☆</i>I like the app, just <mark>wish I could disable the weather reports</mark>.</p>
+  </div></div>
+  <div><h4>Interviews</h4><div class="iv">
+   <div class="c"><b>Interview 1</b><small>Uses it for earthquake alerts and the forecast</small><mark>The screen is too full, and content isn’t grouped well.</mark></div>
+   <div class="c"><b>Interview 2</b><small>Likes getting earthquake alerts right away</small><mark>So many animations it doesn’t feel serious.</mark></div>
+   <div class="c"><b>Interview 3</b><small>Checks local earthquakes, weather and air quality</small><mark>Too colourful, so it looks messy.</mark></div>
+  </div></div>
+ </div>
+</main>
+<script>
+(function () {
+  const cs = [...document.querySelectorAll(".c")]
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { cs.forEach((c) => c.classList.add("on")); return }
+  let k = -1
+  function tick() { k = (k + 1) % (cs.length + 1); cs.forEach((c, i) => c.classList.toggle("on", i === k)); setTimeout(tick, k === cs.length ? 1200 : 1700) }
+  setTimeout(tick, 700)
+})()
+</script></body></html>

@@ -1,0 +1,317 @@
+/* ===== Case study page =====
+   Two fonts with one job each:
+   - Newsreader (serif) for titles and headings only; everything else is SF Pro.
+     Headings are two-tone — the lead-in in a soft roman, the point in ink italic.
+   - SF Pro (system sans, Inter elsewhere) for reading: body, captions, details.
+   Every section repeats one rhythm: a hairline, the serif statement, then muted body.
+   No small all-caps labels. Sub-headings (numbered calls, steps, cards) are sentence-case -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter
+   medium, so the serif stays the mark of a section. */
+
+.rj .case{
+  --serif:'Newsreader',Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;
+  --c-ink:var(--ink);
+  --c-soft:#958A8F;   /* lead-in of two-tone headings (large text only) */
+  --c-body:#5A5055;   /* reading text */
+  --c-faint:#857A80;  /* captions, labels under values */
+  --c-rule:#EDE6E2;
+  --c-fill:#F8F5F3;
+  --c-accent:var(--plum);
+  position:absolute;inset:0;z-index:30;background:#fff;color:var(--c-ink);overflow-y:auto;container-type:inline-size;
+  font-family:var(--sans);
+  --t:0px;--r:0px;--b:0px;--l:0px;clip-path:inset(var(--t) var(--r) var(--b) var(--l) round 14px);transition:clip-path .7s cubic-bezier(.22,1,.36,1);will-change:clip-path
+}
+/* open: the sheet grows with a soft ease-out, and the content fades in as it lands (an empty sheet
+   is also cheaper to animate). close: the content fades first, then the sheet eases back */
+.rj .case>*{transition:opacity .3s ease .34s}
+.rj .case.out{transition:clip-path .6s cubic-bezier(.65,0,.35,1)}
+.rj .case.out>*{opacity:0;transition:opacity .16s ease}
+@media (prefers-reduced-motion:reduce){.rj .case,.rj .case>*{transition:none!important}}
+.rj .case[hidden]{display:none!important}
+
+/* --- top bar --- */
+.rj .cbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:22px;padding:12px 28px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--c-rule);border-top:5px solid var(--strip,var(--lime));font:400 13px var(--sans)}
+.rj .cbar button{border:0;background:none;cursor:pointer;font:inherit;color:var(--c-accent);padding:6px 0;min-height:36px}
+.rj .cbar button:focus-visible,.rj .case a:focus-visible,.rj .case .next:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.rj .cbar .sp{flex:1}
+.rj .cbar a{color:var(--c-ink);text-decoration:none}
+.rj .cbar a:hover{color:var(--c-accent)}
+
+.rj .cwrap{max-width:1040px;margin:0 auto;padding:72px 32px 96px}
+
+/* --- shared type --- */
+.rj .case .c-h4{margin:0 0 10px;font:400 17px/1.35 var(--sans);color:var(--c-ink)}
+.rj .case .c-h1,.rj .case .c-h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;color:var(--c-body);text-wrap:balance;margin:0}
+.rj .case .c-h1 i,.rj .case .c-h2 i{font-style:italic;font-weight:600;color:var(--c-ink)}
+/* sub-headings: SF Pro medium, one colour, no italic lead-in */
+.rj .case .c-h3,.rj .case .c-card-h{font-family:var(--sans);font-weight:600;letter-spacing:-.01em;color:var(--c-ink);text-wrap:balance;margin:0}
+.rj .case .c-card-h i{font-style:normal}
+.rj .case .c-p{font:400 17px/1.65 var(--sans);color:var(--c-body);margin:0;max-width:62ch}
+.rj .case .c-p+.c-p{margin-top:14px}
+/* emphasis inside reading text is colour, not weight: never heavier than a sub-heading */
+.rj .case strong{font-weight:inherit;color:var(--c-ink)}
+.rj .case mark{background:linear-gradient(transparent 60%,var(--strip,var(--lime)) 60%);color:inherit;padding:0 2px}
+.rj .case mark.pink{background:linear-gradient(transparent 60%,var(--rose) 60%)}
+.rj .c-idx{display:block;font:400 13px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--c-faint);letter-spacing:.04em}
+
+/* --- hero --- */
+.rj .c-top{display:grid;justify-items:start;gap:20px}
+.rj .case .c-h1{font-size:clamp(40px,6.2cqw,68px);line-height:1.02;max-width:18ch}
+.rj .case .c-lede{font:400 19px/1.6 var(--sans);color:var(--c-body);max-width:52ch;margin:4px 0 0}
+.rj .c-cover{margin:56px 0 0}
+.rj .c-cover figcaption{margin-top:10px;text-align:right;font:italic 17px var(--sans);color:var(--c-accent)}
+.rj .c-img{display:block;width:100%;height:auto;border-radius:12px}
+.rj .c-hero{display:grid;place-items:center;width:100%;aspect-ratio:16/8;border-radius:12px;background:repeating-linear-gradient(135deg,#EFEAF1 0 14px,#F7F4F8 14px 28px);font:12px var(--sans);color:#8A7F87;text-align:center;padding:16px}
+.rj .c-device{position:relative}
+.rj .c-device>img{display:block;width:100%;height:auto}
+.rj .c-device .c-device-screen{position:absolute;top:4.55%;left:12.418%;width:75.142%;height:80.341%;object-fit:cover;background:#fff}
+.rj .c-device video.c-device-screen{object-fit:contain;object-position:top}
+
+/* --- overview: the facts in one row, then two equal columns --- */
+.rj .c-details{margin:48px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 32px}
+.rj .c-details dt{font:400 14px/1.4 var(--sans);color:var(--c-faint)}
+.rj .c-link{color:var(--c-accent);text-decoration:underline;text-underline-offset:3px}
+.rj .c-details dd{margin:4px 0 0;font:400 16px/1.4 var(--sans);color:var(--c-ink)}
+.rj .c-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:64px;align-items:stretch}
+/* the two briefs stand apart as two soft panels, no rules */
+.rj .c-overview>div{background:var(--c-fill);border-radius:16px;padding:32px 36px}
+.rj .case .c-card-h{font-size:22px;line-height:1.3;margin-bottom:14px}
+.rj .c-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.rj .c-chip{display:inline-block;font:400 13px/1.5 var(--sans);color:var(--c-ink);padding:3px 14px;background:var(--strip,var(--lime));clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.rj .c-card{background:var(--c-fill);border-radius:16px;padding:28px 30px}
+
+/* --- sections --- */
+.rj .c-sec{margin-top:144px}
+/* every other section sits on a full-width tinted band (painted past the column, no layout change) */
+.rj .c-sec.band{padding-block:96px;border-image:conic-gradient(var(--c-fill) 0 0) fill 0//0 100vmax}
+.rj .c-sec.band+.c-sec,.rj .c-sec.band+.next{margin-top:120px}
+.rj .band .c-learned>div{background:#fff}
+/* on the band, each call is its own white sheet: the gap between sheets separates them, no rule needed */
+.rj .band .c-call{background:#fff;border-radius:24px;padding:48px}
+.rj .band .c-call+.c-call{margin-top:24px}
+.rj .c-sec-h{display:grid;gap:14px;margin-bottom:48px;max-width:760px}
+.rj .case .c-h2{font-size:clamp(32px,4.2cqw,44px);line-height:1.08}
+.rj .c-note{margin:0;font:400 15px/1.5 var(--sans);color:var(--c-faint)}
+
+/* statement left, explanation right (the reference's two-column rhythm) */
+.rj .c-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;align-items:start}
+.rj .c-split-l:empty{display:none}
+.rj .c-split-l:empty+.c-split-r{grid-column:2}
+.rj .c-split:has(.c-split-r:empty){display:block}
+.rj .c-split:has(.c-split-r:empty) .c-split-r{display:none}
+
+/* process steps */
+.rj .c-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.rj .c-step{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:20px}
+.rj .c-step figure{margin:0}
+.rj .c-flow{position:relative;width:100%;overflow:hidden;border-radius:12px}
+.rj .c-flow iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+.rj .c-flow iframe.live{pointer-events:auto}
+.rj .c-step figure figcaption{margin-top:8px;font:italic 15px var(--sans);color:var(--c-accent)}
+.rj .c-step .c-idx{padding-top:14px;border-top:1px solid var(--c-rule)}
+.rj .c-step-t{font:600 20px/1.3 var(--sans);color:var(--c-ink);margin:8px 0 10px}
+.rj .c-step .c-p{font-size:16px}
+.rj .c-step .c-chips{margin-top:16px}
+/* stacked: one step per row, the text beside its animation, swapping sides each step
+   (1st: text left, 2nd: text right, …); on phones it stacks title → animation → description */
+.rj .c-steps.stacked{grid-template-columns:1fr;row-gap:96px}
+.rj .c-steps.stacked .c-step{grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto;column-gap:48px;align-items:center}
+.rj .c-steps.stacked .c-step>div{order:-1}
+.rj .c-steps.stacked .c-step:nth-child(even){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.rj .c-steps.stacked .c-step:nth-child(even)>div{order:0}
+/* the hairline sits under the title, between it and the description */
+.rj .c-steps.stacked .c-step header{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--c-rule)}
+.rj .c-steps.stacked .c-step .c-idx{padding-top:0;border-top:0}
+/* descriptions justified, so each text block keeps a straight edge on both sides beside its animation */
+.rj .c-steps.stacked .c-step .c-p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.rj .c-steps.stacked .c-step-t{margin-bottom:0}
+
+/* key decisions */
+.rj .c-call{display:grid;gap:32px}
+.rj .c-call-h{display:grid;gap:18px}
+/* calls sit inside one section: space between them, no rule */
+.rj .c-call+.c-call{margin-top:96px}
+/* calls told in rows (Rows): the process-step layout, with the real screen in a hairline frame */
+.rj .c-steps.stacked.c-rows{row-gap:72px}
+.rj .c-steps.stacked.c-rows .c-step{align-items:start}
+.rj .c-shot{border:1px solid var(--c-rule);border-radius:12px;overflow:hidden;background:#fff}
+.rj .c-shot .c-img{border-radius:0}
+.rj .c-rows .c-step figure figcaption{margin-top:12px;font:400 14px/1.5 var(--sans);color:var(--c-soft)}
+/* the changed area: an outline that draws in, a soft wash under it, and a tag naming it */
+/* spotlight, on a loop while in view: plain screen first (~2s), then the rest dims and the view zooms
+   into the marked part with its label, holds, and eases back to the plain screen */
+.rj .c-marked{position:relative;overflow:hidden}
+.rj .c-zoom{position:relative;transform-origin:0 0}
+.rj .c-mark{position:absolute;border-radius:6px;box-shadow:0 0 0 1.5px transparent,0 0 0 9999px rgba(28,16,22,0)}
+.rj .c-mark em{position:absolute;right:0;bottom:calc(100% + 6px);font:400 11px/1 var(--sans);font-style:normal;white-space:nowrap;color:#fff;background:var(--c-accent);padding:5px 9px;border-radius:5px;opacity:0;transform-origin:100% 100%;transform:scale(calc(1 / var(--zoom)))}
+.rj .c-marked.seen .c-zoom{animation:c-spot-zoom 9s cubic-bezier(.45,0,.2,1) infinite}
+.rj .c-marked.seen .c-mark{animation:c-spot-dim 9s ease infinite}
+.rj .c-marked.seen .c-mark em{animation:c-spot-label 9s ease infinite}
+@keyframes c-spot-zoom{0%,22%{transform:none}38%,78%{transform:var(--to)}92%,100%{transform:none}}
+@keyframes c-spot-dim{0%,24%{box-shadow:0 0 0 1.5px transparent,0 0 0 9999px rgba(28,16,22,0)}38%,76%{box-shadow:0 0 0 1.5px var(--c-accent),0 0 0 9999px rgba(28,16,22,.42)}90%,100%{box-shadow:0 0 0 1.5px transparent,0 0 0 9999px rgba(28,16,22,0)}}
+@keyframes c-spot-label{0%,40%{opacity:0}46%,72%{opacity:1}78%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .rj .c-marked.seen .c-zoom,.rj .c-marked.seen .c-mark,.rj .c-marked.seen .c-mark em{animation:none}
+  .rj .c-mark{box-shadow:0 0 0 1.5px var(--c-accent),0 0 0 9999px rgba(28,16,22,.32)}
+  .rj .c-mark em{opacity:1;transform:none}
+}
+/* inside the calls, highlighted words stay quiet: a light wash rather than a full marker */
+.rj .c-call mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--strip,var(--lime)) 55%,transparent) 62%)}
+.rj .c-call mark.pink{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--rose) 55%,transparent) 62%)}
+/* what a call gives its users: one plain sentence in a box the full width of the section */
+/* key screens: a sideways strip, one screen at a time; arrows sit on the screen, the count beside its title */
+.rj .c-carousel{position:relative;min-width:0}
+.rj .c-car-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.rj .c-car-track::-webkit-scrollbar{display:none}
+.rj .c-car-track:focus-visible{outline:2px solid var(--c-accent);outline-offset:4px;border-radius:8px}
+.rj .c-car-slide{margin:0;scroll-snap-align:start;display:grid;gap:18px;align-content:start}
+.rj .c-car-slide figcaption{display:grid;gap:6px}
+.rj .c-car-slide figcaption b{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:400 19px/1.3 var(--sans);color:var(--c-ink)}
+.rj .c-car-slide figcaption b span{font-size:14px;color:var(--c-soft);font-variant-numeric:tabular-nums}
+.rj .c-car-slide figcaption p{margin:0;max-width:56ch;font:400 16px/1.6 var(--sans);color:var(--c-body)}
+.rj .c-car-btn{position:absolute;top:30%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 4px 16px -6px rgba(35,12,27,.35);color:var(--c-ink);font:400 18px/1 var(--sans);cursor:pointer}
+.rj .c-car-prev{left:-8px}
+.rj .c-car-next{right:-8px}
+.rj .c-car-btn[hidden]{display:none}
+.rj .c-car-btn:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
+@media (hover:hover){.rj .c-car-btn:hover{background:var(--c-ink);color:#fff}}
+/* prototype calls: text on the left, the phone prototype on the right */
+.rj .c-proto-row{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:center}
+.rj .c-proto-text{display:grid;gap:24px;align-content:center}
+.rj .c-proto{width:340px;justify-self:end}
+.rj .c-proto .c-flow{border-radius:0}
+.rj .c-wide{display:grid;row-gap:80px}
+.rj .c-wide article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:48px;row-gap:28px;align-items:start}
+.rj .c-wide header{display:grid;gap:4px}
+.rj .c-wide .c-step-t{margin:0}
+.rj .c-wide-p{display:grid;gap:14px}
+.rj .c-wide figure{grid-column:1/-1;margin:0;display:grid;gap:12px}
+.rj .c-wide figure .c-img{border-radius:14px;width:100%}
+.rj .c-wide figcaption{font:400 14px/1.5 var(--sans);color:var(--c-soft)}
+.rj .c-lineup{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:32px;align-items:start}
+.rj .c-lineup figure{margin:0;display:grid;gap:16px;align-content:start;width:100%;max-width:240px;justify-self:center}
+.rj .c-lineup .c-img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:24px;border:1px solid var(--c-rule);box-shadow:0 12px 32px -18px rgba(60,40,50,.35)}
+.rj .c-lineup figcaption{display:grid;gap:4px;font:400 15px/1.55 var(--sans);color:var(--c-body)}
+.rj .c-lineup figcaption .c-idx{padding:0;border:0;color:var(--c-accent)}
+.rj .c-lineup figcaption b{font:400 17px/1.35 var(--sans);color:var(--c-ink)}
+.rj .c-phones{display:flex;justify-content:center;gap:16px}
+.rj .c-phones .c-img{flex:1 1 0;min-width:0;max-width:240px;border-radius:24px;border:1px solid var(--c-rule);box-shadow:0 12px 32px -18px rgba(60,40,50,.35)}
+.rj .c-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
+.rj .c-metrics>div{background:var(--c-fill);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column-reverse;gap:6px}
+.rj .c-metrics dd{margin:0;font:400 34px/1.1 var(--sans);color:var(--c-ink)}
+.rj .c-metrics dt{font:400 14px/1.4 var(--sans);color:var(--c-soft)}
+.rj .c-reason{background:color-mix(in srgb,var(--strip,var(--lime)) 30%,transparent);border-radius:16px;padding:28px 32px}
+.rj .c-reason small{display:block;margin-bottom:12px}
+.rj .c-reason p{margin:0;font:400 18px/1.6 var(--sans);color:var(--c-body);text-wrap:pretty}
+.rj .c-reason strong{color:var(--c-accent)}
+.rj .c-n{color:var(--c-soft)}
+.rj .case .c-h3{font-size:24px;line-height:1.3}
+.rj .c-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.rj .c-pair .c-p{font-size:16px}
+.rj .c-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px 24px}
+/* open, no boxes or lines: a small numbered dot marks where each state begins */
+.rj .c-list .c-idx{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c-fill);color:var(--c-accent);font-size:12px;letter-spacing:0}
+.rj .c-list b{display:block;font:400 17px/1.35 var(--sans);color:var(--c-ink);margin-top:8px}
+.rj .c-list p{margin:6px 0 0;font:400 15px/1.55 var(--sans);color:var(--c-body)}
+.rj .c-stat{background:var(--c-fill);border-radius:16px;padding:28px 30px;display:grid;gap:12px;max-width:520px}
+.rj .c-stat b{font:italic 400 56px/1 var(--sans);letter-spacing:-.02em;color:var(--c-ink)}
+.rj .c-stat p{margin:0;font:400 16px/1.55 var(--sans);color:var(--c-body)}
+.rj .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.rj .ba figure{margin:0}
+.rj .ba .c-hero{aspect-ratio:4/3}
+.rj .ba figcaption{margin-top:14px;font:400 15px/1.55 var(--sans);color:var(--c-body);max-width:52ch}
+.rj .ba figcaption b{display:block;font:400 15px/1.4 var(--sans);color:var(--c-ink);margin-bottom:2px}
+.rj .why{background:var(--strip,var(--lime));border-radius:16px;padding:26px 30px;display:grid;gap:10px;justify-self:start;max-width:720px}
+.rj .why-t{margin:0;font:400 24px/1.35 var(--sans);letter-spacing:-.01em;color:var(--c-ink);max-width:44ch;text-wrap:pretty}
+.rj .why-t em{font-style:italic;opacity:.6}
+.rj .why small{display:block;margin-top:10px;font:400 15px/1.55 var(--sans);color:var(--c-body)}
+
+/* outcome: one card, columns split by hairlines */
+.rj .c-impact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--c-fill);border-radius:16px;padding:32px 0}
+.rj .c-impact>div{padding:0 30px}
+.rj .c-impact h3{margin:0 0 10px;font:600 19px/1.3 var(--sans);color:var(--c-ink);text-wrap:balance}
+.rj .c-impact p{margin:0;font:400 16px/1.55 var(--sans);color:var(--c-body)}
+
+/* reflection */
+/* outcomes told as shifts: the old state struck through, the new one in serif */
+.rj .c-shift{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rj .c-shift li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;background:var(--c-fill);border-radius:14px;padding:22px 28px}
+.rj .c-shift s{font:400 17px/1.4 var(--sans);color:var(--c-soft);text-decoration-color:var(--rose);text-decoration-thickness:2px}
+.rj .c-shift-arr{font:400 22px var(--sans);color:var(--c-accent)}
+.rj .c-shift b{font:400 20px/1.35 var(--sans);color:var(--c-ink)}
+/* reflection: the change first, in the reading face so it doesn't read as a second heading; then the learnings */
+.rj .c-next{display:grid;gap:12px;max-width:720px}
+.rj .c-next small,.rj .c-learned-h small,.rj .c-reason small{font:italic 400 17px/1 var(--sans);color:var(--c-accent)}
+.rj .c-next>p:not(.c-p){margin:0;font:400 22px/1.45 var(--sans);color:var(--c-ink);text-wrap:pretty}
+.rj .c-learned-h{margin-top:48px}
+.rj .c-learned{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.rj .c-learn-ic{width:28px;height:28px;color:var(--c-accent);margin-bottom:8px}
+.rj .c-learned>div{background:var(--c-fill);border-radius:14px;padding:24px;display:grid;gap:8px;align-content:start}
+.rj .c-takeaway{max-width:760px}
+.rj .c-learned-solo{margin-top:40px}
+.rj .c-learned b{font:400 18px/1.3 var(--sans);color:var(--c-ink)}
+.rj .c-learned p{margin:0;font:400 15px/1.55 var(--sans);color:var(--c-body)}
+.rj .quote{margin:0;font:italic 400 32px/1.25 var(--sans);letter-spacing:-.01em;color:var(--c-ink);text-wrap:balance;padding-left:22px;border-left:2px solid var(--strip,var(--lime))}
+.rj .c-learn{display:grid;gap:14px;margin-top:32px}
+.rj .c-learn .c-h4{margin:0}
+.rj .c-learn p{margin:0;font:400 16px/1.6 var(--sans);color:var(--c-body)}
+.rj .c-learn b{font-weight:400;color:var(--c-ink)}
+
+/* next project */
+.rj .case .next{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:128px;padding:30px 32px;border-radius:16px;background:var(--plum);color:#fff;cursor:pointer;border:0;width:100%;text-align:left;transition:background .2s}
+.rj .case .next:hover{background:var(--plum-dark)}
+.rj .case .next small{display:block;font:400 15px var(--sans);color:var(--stitch);margin-bottom:4px}
+.rj .case .next span{font:italic 400 34px/1.1 var(--serif);letter-spacing:-.02em}
+.rj .case .next em{font-style:normal;font-size:28px}
+
+.rj .todo-tag{color:#D63F6E;font-family:var(--sans);font-size:.85em}
+
+@container (max-width:760px){
+  .rj .cwrap{padding:48px 20px 64px}
+  .rj .case .c-lede{font-size:17px}
+  .rj .case .c-p{font-size:16px}
+  .rj .c-cover{margin-top:40px}
+  .rj .c-overview,.rj .c-split,.rj .c-pair,.rj .c-steps,.rj .ba,.rj .c-impact{grid-template-columns:1fr}
+  .rj .c-split-l:empty+.c-split-r{grid-column:auto}
+  .rj .c-card,.rj .c-stat,.rj .why{padding:22px}
+  .rj .case .c-card-h{font-size:20px}
+  .rj .c-details{grid-template-columns:1fr 1fr;margin-top:36px}
+  .rj .c-overview{margin-top:40px;gap:16px}
+  .rj .c-overview>div{padding:24px 22px}
+  .rj .c-steps{row-gap:48px}
+  .rj .c-steps.stacked{row-gap:64px}
+  .rj .c-steps.stacked.c-rows{row-gap:48px}
+  .rj .c-car-btn{width:36px;height:36px;font-size:15px;top:18%}
+  .rj .c-proto-row{grid-template-columns:1fr;gap:28px}.rj .c-proto{justify-self:center;width:min(320px,100%)}
+  .rj .c-wide{row-gap:56px}.rj .c-wide article{grid-template-columns:1fr;row-gap:16px}
+  .rj .c-lineup{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.rj .c-lineup .c-img{border-radius:16px}.rj .c-lineup figcaption{font-size:14px}
+  .rj .c-phones{gap:10px}.rj .c-phones .c-img{border-radius:16px}
+  .rj .c-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rj .c-metrics>div{padding:18px}.rj .c-metrics dd{font-size:28px}
+  .rj .c-reason{padding:22px}.rj .c-reason p{font-size:16px}
+  .rj .c-mark em{font-size:9px;padding:3px 6px;bottom:calc(100% + 4px)}
+  .rj .c-steps.stacked .c-step,.rj .c-steps.stacked .c-step:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .rj .c-steps.stacked .c-step>div{display:contents}
+  .rj .c-steps.stacked .c-step header{order:-1}
+  .rj .c-steps.stacked .c-step figure{margin-bottom:20px}
+  .rj .c-step{grid-row:auto;grid-template-rows:auto}
+  .rj .c-sec{margin-top:104px}.rj .c-sec.band{padding-block:64px}.rj .c-sec.band+.c-sec,.rj .c-sec.band+.next{margin-top:88px}
+  .rj .c-sec-h{margin-bottom:32px}
+  .rj .case .c-h3{font-size:21px}
+  .rj .c-call+.c-call{margin-top:80px}
+  .rj .band .c-call{padding:28px 20px;border-radius:18px}.rj .band .c-call+.c-call{margin-top:16px}
+  .rj .why-t{font-size:21px}
+  .rj .c-impact{padding:8px 0}
+  .rj .c-impact>div{padding:22px}
+  .rj .quote{font-size:26px}
+  .rj .c-shift li{grid-template-columns:1fr;gap:6px;padding:20px 22px}
+  .rj .c-shift-arr{transform:rotate(90deg);justify-self:start}
+  .rj .c-shift b{font-size:18px}
+  .rj .c-next>p:not(.c-p){font-size:20px}
+  .rj .c-learned{grid-template-columns:1fr}
+  .rj .c-learned-h{margin-top:36px}
+  .rj .cbar{padding:10px 16px;gap:14px}
+  .rj .case .next{margin-top:88px;padding:24px}
+  .rj .case .next span{font-size:26px}
+  /* stacked on narrow pages */
+  .rj .c-list{grid-template-columns:1fr;gap:22px}
+}

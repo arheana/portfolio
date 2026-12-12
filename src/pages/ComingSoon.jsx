@@ -4,6 +4,8 @@ import CaseTopbar from "../components/CaseTopbar"
 import PaperCut from "../components/PaperCut"
 import ProjectImage from "../components/ProjectImage"
 import { otherProjects } from "../data/projects"
+import "../index.css"
+import "../shared.css"
 import "../case.css"
 
 // Placeholder for projects whose case study hasn't been written up yet.

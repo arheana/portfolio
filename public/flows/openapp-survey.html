@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1000" /><title>Open app — From questionnaire to data</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:#1C1A19;-webkit-font-smoothing:antialiased}
+.stage{width:1000px;height:520px;border-radius:18px;border:1px solid #F3DCCB;background:#FFF8F3 radial-gradient(#F5DFCF 1.2px,transparent 1.3px) 0 0/18px 18px;padding:24px 28px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font:600 18px 'Newsreader',serif}.top span{font-size:12.5px;color:#6B6560}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:22px;position:relative}
+.st{position:relative;border-radius:14px;background:#fff;box-shadow:0 0 0 1.5px #E3EEF0;padding:16px 16px 14px;height:282px;opacity:.45;transform:translateY(6px);transition:opacity .4s,transform .4s,box-shadow .4s}
+.st.on,.st.done{opacity:1;transform:none}.st.on{box-shadow:0 0 0 2px #2C88BD,0 16px 28px -18px rgba(44,136,189,.45)}
+.st i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#E3EEF0;color:#fff;font:700 11px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;font-style:normal;transition:background .3s}
+.st.on i,.st.done i{background:#2C88BD}
+.st h3{font:600 14px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;margin:10px 0 4px}.st p{font-size:12px;line-height:1.5;color:#57514C}
+.big{font:700 34px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#2C88BD;margin-top:16px;letter-spacing:-.02em}.big small{font:500 12px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#7A7470;margin-left:6px;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.chips span{font:500 10.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;padding:3px 8px;border-radius:999px;background:#FFEADA;color:#B4572A}
+.arr{position:absolute;top:141px;width:22px;height:2px;background:#BCD3D5}
+.who{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;opacity:0;transition:opacity .5s}
+.who.on{opacity:1}
+.who div{border-radius:12px;background:#2C88BD;color:#fff;padding:12px 16px;display:flex;align-items:baseline;gap:10px}
+.who b{font:700 22px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter}.who span{font-size:12px;color:#D6EAF5}
+</style></head><body>
+<main class="stage" aria-label="From questionnaire to data: 24 questionnaire items, a pilot with 35 respondents, an online survey of 126 Gen Z students who use m-banking, then PLS-SEM analysis.">
+ <div class="top"><b>From questionnaire to data</b><span>each step had to pass before the next</span></div>
+ <div class="row">
+  <div class="st"><i>1</i><h3>Write the items</h3><p>Four statements per variable, adapted from earlier studies to the open app context.</p><p class="big">24<small>items · Likert 1–5</small></p><div class="chips"><span>Survey shows both first screens</span></div></div>
+  <div class="st"><i>2</i><h3>Pilot it</h3><p>Checked that every item measured what it should and each variable held together.</p><p class="big">35<small>pilot respondents</small></p><div class="chips"><span>All items valid</span><span>Cronbach’s α &gt; 0.6</span></div></div>
+  <div class="st"><i>3</i><h3>Run the survey</h3><p>A Google Form shared on social media, open to Gen Z students across Indonesia.</p><p class="big">126<small>responses</small></p><div class="chips"><span>Minimum needed: 40</span></div></div>
+  <div class="st"><i>4</i><h3>Analyse</h3><p>PLS-SEM: first the measurement model, then the paths between variables.</p><p class="big">6<small>variables tested</small></p><div class="chips"><span>2 weak security items dropped</span></div></div>
+  <span class="arr" style="left:calc(25% - 16px)"></span><span class="arr" style="left:calc(50% - 11px)"></span><span class="arr" style="left:calc(75% - 6px)"></span>
+ </div>
+ <div class="who" id="who">
+  <div><b>71</b><span>women, and 55 men</span></div>
+  <div><b>66.7%</b><span>had used m-banking for over 3 years</span></div>
+  <div><b>Gen Z</b><span>university students, any region</span></div>
+ </div>
+</main>
+<script>
+(function () {
+  const sts = [...document.querySelectorAll(".st")], who = document.getElementById("who")
+  function set(k) { sts.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("done", i < k) }); who.classList.toggle("on", k >= 2) }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { set(sts.length); return }
+  let k = 0
+  function tick() { set(k); setTimeout(tick, k === sts.length ? 2600 : 1900); k = (k + 1) % (sts.length + 1) }
+  tick()
+})()
+</script></body></html>

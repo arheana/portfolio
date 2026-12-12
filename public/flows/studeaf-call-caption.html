@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1000" />
+<title>STUDEAF — Captions and signs prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* STUDEAF palette, from the app: primary blue, deep blue, orange accent, soft blue surfaces */
+  --ink:#16233B;--ink2:#4A5872;--muted:#8592A8;--line:#DCE6F3;
+  --blue:#3B82E0;--blue-deep:#2559B8;--blue-soft:#EAF2FD;--blue-mid:#CFE1FA;
+  --orange:#F29A2E;--orange-deep:#C9721A;--orange-soft:#FEF1DF;
+  --bg:#F4F7FB;--card:#FFFFFF;
+}
+html,body{overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{width:1000px}
+.stage{width:1000px;padding:22px 26px 18px;background:linear-gradient(160deg,#FFFFFF 0%,#F6F9FE 100%);border:1.5px solid var(--line);border-radius:20px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tag{font-size:12px;font-weight:600;color:var(--blue-deep);background:var(--blue-soft);border:1px solid var(--blue-mid);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.steps{display:flex;gap:6px}
+.steps span{font-size:11.5px;font-weight:500;color:var(--muted);border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.steps span::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}
+.foot{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted)}
+.foot em{color:var(--blue-deep);font-style:italic}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-delay:0s!important}}
+.proto{font-size:11.5px;font-weight:600;color:var(--orange-deep);background:var(--orange-soft);border:1px solid #F8D9AE;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.proto::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);animation:live 1.6s ease-in-out infinite}
+@keyframes live{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<style>
+/* just the phone: the real screens play in order, and a pointing hand glides to each tap and presses it */
+body{width:360px}
+.stage{width:360px;padding:16px 30px 44px;border:0;background:none;border-radius:0;display:block;overflow:visible}
+.phone{position:relative;width:300px;aspect-ratio:390/844;border-radius:36px;padding:8px;background:#16233B;box-shadow:0 20px 32px -22px rgba(22,35,59,.55)}
+.screen{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:#fff}
+/* transitions follow the Figma prototype: Smart Animate dissolves in place, Move In slides the next
+   screen over from the right, Move Out slides the current one away; all 300ms ease-out */
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .3s cubic-bezier(0,0,.58,1),transform .3s cubic-bezier(0,0,.58,1)}
+.screen img.on{opacity:1}
+.screen img.from-right{transform:translateX(100%);opacity:1;transition:none}
+.screen img.to-right{transform:translateX(100%)}
+.hand{position:absolute;z-index:99999;left:62%;top:78%;width:30px;height:34px;margin:-3px 0 0 -10px;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 5px rgba(22,35,59,.35));transition:left .65s cubic-bezier(.45,0,.2,1),top .65s cubic-bezier(.45,0,.2,1),opacity .3s ease,transform .15s ease;transform-origin:30% 10%}
+.hand.show{opacity:1}
+.hand.press{transform:scale(.86)}
+</style>
+<div class="stage">
+  <div class="phone"><div class="screen" id="screen">
+    <svg class="hand" id="hand" viewBox="0 0 30 34" aria-hidden="true"><path d="M9.5 2.5a2.5 2.5 0 0 1 5 0v10.2l.9-.2a2.4 2.4 0 0 1 2.9 1.6l.1.3.9-.2a2.4 2.4 0 0 1 2.9 1.7l.1.3.6-.1a2.4 2.4 0 0 1 2.9 2.2v6.2c0 4.6-3.3 8.5-8.4 8.5h-1.7c-2.6 0-4.6-1-6.3-3.1l-5.4-6.9a2.3 2.3 0 0 1 .4-3.2 2.4 2.4 0 0 1 3.1.2l2.1 2V2.5z" fill="#fff" stroke="#16233B" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 13v6m4.3-4.8v5m4-3.9v4.4" stroke="#16233B" stroke-width="1.4" stroke-linecap="round"/></svg>
+  </div></div>
+</div>
+<script>
+const FRAMES = [{"img": "cap-11094", "s": 0, "hold": 1900, "tap": [73.1, 46.5], "tr": "sa"}, {"img": "cap-11005", "s": 0, "hold": 1600, "tap": [50, 92.8], "tr": "sa"}, {"img": "cap-2380", "s": 1, "hold": 1800, "tap": [50, 92.1], "tr": "sa"}, {"img": "cap-2350", "s": 1, "hold": 1700, "tap": [50.3, 49.4], "tr": "sa"}, {"img": "cap-2430", "s": 2, "hold": 1200, "tr": "sa"}, {"img": "cap-2465", "s": 2, "hold": 1300, "tr": "sa"}, {"img": "cap-2585", "s": 2, "hold": 1300, "tr": "sa"}, {"img": "cap-2527", "s": 2, "hold": 1700, "tap": [73.6, 92.1], "tr": "sa"}, {"img": "cap-2683", "s": 3, "hold": 1000, "tr": "in-left"}, {"img": "cap-2718", "s": 3, "hold": 3000, "tr": "sa"}]
+;(function () {
+  const screen = document.getElementById("screen"), hand = document.getElementById("hand")
+  const imgs = FRAMES.map(f => { const im = new Image(); im.src = "studeaf-proto/" + f.img + ".jpg"; im.alt = ""; screen.insertBefore(im, hand); return im })
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { imgs[imgs.length - 1].classList.add("on"); return }
+  let i = -1, z = 1
+  function show(k, how) {
+    const prev = imgs[i], im = imgs[k]
+    im.style.zIndex = ++z
+    if (how === "in-left") {
+      // Move In: the new screen slides over from the right
+      im.classList.add("from-right"); void im.offsetWidth; im.classList.remove("from-right"); im.classList.add("on")
+    } else if (how === "out-right" && prev) {
+      // Move Out: the new screen waits underneath while the current one slides away to the right
+      im.style.zIndex = z - 1; prev.style.zIndex = ++z; im.style.transition = "none"; im.classList.add("on"); void im.offsetWidth; im.style.transition = ""
+      prev.classList.add("to-right")
+      setTimeout(() => { prev.classList.remove("to-right", "on") }, 320)
+    } else if (how === "instant") {
+      im.style.transition = "none"; im.classList.add("on"); void im.offsetWidth; im.style.transition = ""
+    } else im.classList.add("on")
+    if (prev && prev !== im && how !== "out-right") setTimeout(() => prev.classList.remove("on"), 320)
+    i = k
+  }
+  function play(k, how) {
+    show(k, how)
+    const f = FRAMES[k], next = k + 1 < FRAMES.length ? k + 1 : 0
+    if (f.tap) {
+      // glide to the target, press, release, then the next screen comes in
+      setTimeout(() => { hand.classList.add("show"); hand.style.left = f.tap[0] + "%"; hand.style.top = f.tap[1] + "%" }, Math.max(200, f.hold - 1200))
+      setTimeout(() => hand.classList.add("press"), f.hold - 380)
+      setTimeout(() => hand.classList.remove("press"), f.hold - 160)
+      setTimeout(() => play(next, next === 0 ? "sa" : f.tr), f.hold)
+    } else {
+      setTimeout(() => hand.classList.remove("show"), 300)
+      setTimeout(() => play(next, next === 0 ? "sa" : f.tr), next === 0 ? f.hold + 1200 : f.hold)
+    }
+  }
+  play(0, "instant")
+})()
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1000" /><title>Open app — What shaped attitude</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:#1C1A19;-webkit-font-smoothing:antialiased}
+.stage{width:1000px;height:520px;border-radius:18px;border:1px solid #F3DCCB;background:#FFF8F3 radial-gradient(#F5DFCF 1.2px,transparent 1.3px) 0 0/18px 18px;padding:24px 28px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font:600 18px 'Newsreader',serif}.top span{font-size:12.5px;color:#6B6560}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.m{position:absolute;inset:70px 28px 26px}
+.n{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.25;text-align:center;border-radius:12px;background:#fff;box-shadow:0 0 0 1.5px #BCD3D5;font:600 13px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;transition:background .3s,color .3s,box-shadow .3s}
+.n small{display:block;font:500 10.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#7A7470;margin-top:2px}
+.n.on{box-shadow:0 0 0 2px #EB8F60}
+.ext{left:0;width:200px;height:62px}
+.att{left:420px;top:150px;width:170px;height:96px;background:#2C88BD;color:#fff;box-shadow:none}.att small,.itu small{color:#D6EAF5}
+.itu{left:744px;top:150px;width:200px;height:96px;background:#2C88BD;color:#fff;box-shadow:none}
+svg{position:absolute;inset:0;width:944px;height:424px;overflow:visible}
+svg path{fill:none;stroke:#BCD3D5;stroke-linecap:round;transition:stroke .3s,opacity .3s}
+svg path.on{stroke:#EB8F60}
+.dim svg path:not(.on){opacity:.35}
+.v{position:absolute;font:700 13px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#2C88BD;background:#FFF8F3;padding:2px 7px;border-radius:7px;font-variant-numeric:tabular-nums;transition:color .3s,background .3s}
+.v.on{color:#fff;background:#EB8F60}
+.lab{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:12.5px;color:#57514C;min-height:18px}
+.lab b{color:#1C1A19}
+.r2{position:absolute;font:500 11px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter;color:#7A7470}
+</style></head><body>
+<main class="stage" aria-label="Path coefficients: security to attitude 0.497, ease of use 0.199, trust 0.198, usefulness 0.191, and attitude to intention to use 0.775. All nine hypotheses were supported.">
+ <div class="top"><b>What shaped attitude, and what attitude shaped</b><span>path coefficients · line weight = strength · all 9 hypotheses supported</span></div>
+ <div class="m" id="m">
+  <svg viewBox="0 0 944 424">
+   <path id="p1" d="M200 31 C320 31 320 170 420 180" stroke-width="4"/>
+   <path id="p2" d="M200 141 C320 141 330 190 420 192" stroke-width="4"/>
+   <path id="p3" d="M200 251 C320 251 330 206 420 204" stroke-width="4"/>
+   <path id="p4" d="M200 361 C320 361 320 226 420 216" stroke-width="10"/>
+   <path id="p5" d="M590 198 L744 198" stroke-width="16"/>
+  </svg>
+  <div class="n ext" id="n1" style="top:0">Perceived usefulness</div>
+  <div class="n ext" id="n2" style="top:110px">Perceived ease of use</div>
+  <div class="n ext" id="n3" style="top:220px">Trust</div>
+  <div class="n ext" id="n4" style="top:330px">Security</div>
+  <div class="n att">Attitude<small>R² 0.718</small></div>
+  <div class="n itu">Intention to use<small>R² 0.601</small></div>
+  <span class="v" id="v1" style="left:300px;top:70px">0.191</span>
+  <span class="v" id="v2" style="left:300px;top:150px">0.199</span>
+  <span class="v" id="v3" style="left:300px;top:222px">0.198</span>
+  <span class="v" id="v4" style="left:300px;top:300px">0.497</span>
+  <span class="v" id="v5" style="left:640px;top:166px">0.775</span>
+  <p class="lab" id="lab"></p>
+ </div>
+</main>
+<script>
+(function () {
+  const m = document.getElementById("m"), lab = document.getElementById("lab")
+  const steps = [
+    { on: ["p4","v4","n4"], t: "<b>Security</b> had the strongest pull on attitude, more than twice any other factor." },
+    { on: ["p1","v1","n1","p2","v2","n2","p3","v3","n3"], t: "<b>Usefulness, ease of use and trust</b> all mattered too, each with a smaller effect." },
+    { on: ["p5","v5"], t: "<b>Attitude</b> was the strongest link in the model: how people felt decided whether they meant to use it." },
+  ]
+  const all = [...document.querySelectorAll("path,.v,.n")]
+  function set(s) { m.classList.toggle("dim", !!s); all.forEach((e) => e.classList.toggle("on", !!s && s.on.includes(e.id))); lab.innerHTML = s ? s.t : "" }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { set(steps[0]); return }
+  let k = 0
+  function tick() { set(steps[k] || null); setTimeout(tick, k === steps.length ? 1600 : 3000); k = (k + 1) % (steps.length + 1) }
+  tick()
+})()
+</script></body></html>
