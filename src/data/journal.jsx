@@ -60,7 +60,7 @@ const CARA_ART = {
 // Rack Overview on a pale lavender panel with a slanted side that runs off the right edge
 const PAMA_ART = {
   ar: "1036/474",
-  bleed: true,
+  bleed: "r",
   layers: [
     { ph: "shape", v: "pama-blue", ar: "0.97", l: -6, t: 8, w: 41, z: 0, d: 0, ex: "-10%", ey: "0%", es: 1, h: ["-1%", "0%", "0deg", 1] },
     { ph: "shape", v: "pama-soft", ar: "1.52", l: 48, t: 8, w: 62, z: 0, d: 0.05, ex: "10%", ey: "0%", es: 1, h: ["1%", "0%", "0deg", 1] },
@@ -72,7 +72,7 @@ const PAMA_ART = {
 export const ART = {
   payroll: {
     ar: "615/350",
-    bleed: true,
+    bleed: "l",
     top: true,
     layers: [
       { img: "payroll-screen-1.png", l: 63, t: -33, w: 44, z: 1, d: 0.18, ex: "30%", ey: "0%", h: ["-7%", "-4%", "-3deg", 1] },
@@ -140,7 +140,7 @@ export const PAGES = [
     s: 1, type: "about",
     title: "About me",
     intro: <>I’m a <em>Product Designer</em> who turns complex back-office systems into clear, usable interfaces. I care just as much about craft, down to the small details that make a product feel considered.</>,
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/rhea-aulia-rizqika-fitriani-3b44362a1",
     skills: ["User Research", "UI/UX Design", "Usability Testing", "Swift UI"],
     timeline: [
       { when: "2024 — 2025", role: "UI/UX Designer Intern", org: "PT DOT Indonesia", text: "Brand identity and web design for architecture and creative studios." },
@@ -185,18 +185,20 @@ export const PAGES = [
     skills: ["Quantitative Research", "Fintech", "Onboarding"], color: "#FEB88B",
   },
   { s: 3, type: "snapshot", title: "On the Mic", sub: "Events I hosted, from the rundown to the closing line", lay: "st", imgs: ["snap-mc-1.jpg", "snap-mc-2.jpg"] },
-  { s: 3, type: "snapshot", title: "Giving Back", sub: "Social service days with kids, and a river clean-up with Environmental Green Society", lay: "st", imgs: ["snap-kids-1.jpg", "snap-river-1.jpg"] },
+  { s: 3, type: "snapshot", title: "Giving Back", sub: "Social service days with kids, and a river clean-up with Environmental Green Society", lay: "st", imgs: ["snap-kids-1.jpg", "snap-kids-2.jpg"] },
+  { s: 3, type: "snapshot-more", hand: "at the river", lay: "st", imgs: ["snap-river-1.jpg", "snap-river-2.jpg"] },
   { s: 3, type: "snapshot", title: "In Front of the Lens", sub: "Shoots I’ve modeled for", lay: "hh", imgs: ["snap-model-1.jpg", "snap-model-2.jpg"] },
   {
-    s: 4, type: "contact", tag: "Say hi", color: "var(--lilac)", note: "Bali, Indonesia · GMT +8",
+    s: 4, type: "contact",
     title: "Let’s work together",
-    message: "If something in here caught your eye, I’d love to hear from you.",
+    sub: "Based in Bogor, Indonesia (GMT +7)",
+    photo: "contact-photo.jpg", photoAlt: "Rhea standing beside the Kotek showcase booth",
+    // one word and an outline icon each, the same for every way to reach Rhea (the email and résumé links are still to come)
     links: [
-      { label: "Email", value: "[your email]", href: "#" },
-      { label: "LinkedIn", value: "/in/[handle]", href: "#", external: true },
-      { label: "Dribbble", value: "@[handle]", href: "#", external: true },
+      { label: "Email", href: "mailto:hello@rheaulia.com", icon: "mail" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/rhea-aulia-rizqika-fitriani-3b44362a1", external: true, icon: "linkedin" },
+      { label: "Résumé", href: "#", icon: "file" },
     ],
-    resume: "#",
   },
 ]
 

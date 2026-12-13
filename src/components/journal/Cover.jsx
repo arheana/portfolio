@@ -33,7 +33,7 @@ export function TuckedCards({ g }) {
         <div><b>Currently</b>iOS Developer Intern at Apple Developer Academy</div>
       </div>
       <div className="tuck tk-map" id="tk4" style={style("tk4", "-4deg")}>
-        <div><span>Bali, Indonesia • GMT +8</span></div>
+        <div><span>Bogor, Indonesia • GMT +7</span></div>
       </div>
     </>
   )

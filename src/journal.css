@@ -904,3 +904,43 @@ body .rj [data-mode="narrow"] .clasp.ph{z-index:-2}
 /* section labels in sentence case, never all caps */
 .rj .mono-l{letter-spacing:.03em}
 .rj .mono-l.xp-h{margin-top:7cqw}
+
+/* contact: a taped index card with one ruled line per way to reach Rhea */
+.rj .ct-note{position:relative;margin:7cqw 1cqw 0;padding:4cqw 5cqw 2cqw;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(42,26,34,.06),0 14px 28px -18px rgba(42,26,34,.35)}
+.rj .ct-tape{position:absolute;left:50%;top:-2.4cqw;width:22cqw;height:5cqw;transform:translateX(-50%) rotate(-2deg);background:color-mix(in srgb,var(--rose) 75%,transparent);border-radius:2px}
+.rj .ct-row{display:grid;grid-template-columns:22cqw minmax(0,1fr) auto;align-items:center;gap:3cqw;padding:4cqw 0;border-bottom:1px solid #EFE6E2;color:var(--ink);text-decoration:none}
+.rj .ct-row:last-child{border-bottom:0}
+.rj .ct-row span{font:400 max(calc(12px*var(--fl,1)),2.7cqw) -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,sans-serif;color:#8A7F84}
+.rj .ct-row b{font:500 max(calc(14px*var(--fl,1)),3.3cqw)/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,sans-serif;overflow-wrap:anywhere;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lime) 85%,transparent) 62%) no-repeat 0 0/0% 100%;transition:background-size .35s ease;justify-self:start}
+.rj .ct-row:hover b,.rj .ct-row:focus-visible b{background-size:100% 100%}
+.rj .ct-row i{font-style:normal;font-size:max(calc(14px*var(--fl,1)),3.2cqw);color:var(--wine)}
+/* awards: national and international as coloured capsules */
+.rj .aw4 small i.sc{font:500 max(calc(11px*var(--fl,1)),2.3cqw)/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,sans-serif;font-style:normal;padding:.45em 1em;border-radius:999px}
+.rj .aw4 small i.sc::before{content:none}
+.rj .aw4 small i.natl{background:#E3EEFB;color:#2F5F9E}
+.rj .aw4 small i.intl{background:#FBE7D3;color:#A4560F}
+/* about me: the title without the pink highlight */
+.rj .hl-t.no-hl span::before,.rj .hl-t.no-hl .ch::before{display:none}
+/* contact, cleaner: no card or tape, just ruled lines on the page */
+.rj .ct-note{margin:8cqw 0 0;padding:0;background:none;box-shadow:none;border-top:1px solid #EFE6E2;border-radius:0}
+.rj .ct-tape{display:none}
+.rj .ct-row{padding:5cqw 0;grid-template-columns:20cqw minmax(0,1fr) auto}
+.rj .ct-row:last-child{border-bottom:1px solid #EFE6E2}
+.rj .ct-row b{font-size:max(calc(16px*var(--fl,1)),3.7cqw)}
+/* contact: a landscape print, then one word per row */
+.rj .ct-pol{position:relative;margin:6cqw 1cqw 2cqw;padding:2.4cqw 2.4cqw 6cqw;background:#fff;box-shadow:0 1px 2px rgba(42,26,34,.08),0 16px 28px -18px rgba(42,26,34,.45);transform:rotate(-1.2deg)}
+.rj .ct-pol img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% 45%}
+.rj .ct-ptape{position:absolute;left:50%;top:-2.4cqw;width:22cqw;height:5cqw;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--rose) 75%,transparent);border-radius:2px;z-index:1}
+.rj .ct-note{margin-top:5cqw}
+.rj .ct-row{grid-template-columns:minmax(0,1fr) auto;padding:3.6cqw 0}
+/* contact links side by side: a pink outline icon over one word */
+.rj .ct-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;margin-top:6cqw}
+.rj .ct-ic{display:grid;justify-items:center;gap:2cqw;padding:4cqw 1cqw;border:1px solid #EFE6E2;border-radius:14px;color:var(--ink);text-decoration:none;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.rj .ct-ic:hover,.rj .ct-ic:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--pink) 45%,#fff);background:color-mix(in srgb,var(--pink) 4%,#fff)}
+.rj .ct-ic svg{width:max(calc(26px*var(--fl,1)),7cqw);height:auto;fill:none;stroke:var(--pink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rj .ct-ic b{font:500 max(calc(13px*var(--fl,1)),3cqw) -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,sans-serif}
+
+/* one-page book: a bleeding cover keeps the desktop crop, scaled with the page (desktop runs it
+   6.5cqw + about 7cqw past the edge on its binding side; 26px/22px at the 1440 reference) */
+.rj [data-mode="narrow"] .pj .art2.b-r{margin-left:-13.4cqw;margin-right:-6.5cqw}
+.rj [data-mode="narrow"] .pj .art2.b-l{margin-left:-6.5cqw;margin-right:-12.3cqw}

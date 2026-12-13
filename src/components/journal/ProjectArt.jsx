@@ -57,7 +57,7 @@ function ProjectArt({ artKey, skills, color, still }) {
     el.style.setProperty("--my", (e.clientY - r.top) / s + "px")
   }
 
-  const cls = ["art2", a.bleed && "bleed", a.top && "ctop", "shown", still && "still"]
+  const cls = ["art2", a.bleed && "bleed", a.bleed && `b-${a.bleed}`, a.top && "ctop", "shown", still && "still"]
 
   return (
     <div className={cls.filter(Boolean).join(" ")} style={{ "--ar": a.ar }} onMouseMove={onMouseMove}>

@@ -48,8 +48,9 @@ function fitPage(el, mode) {
 function shrinkToFit(el, mode) {
   el.style.setProperty("--z", 1)
   const sn = el.querySelector(".sn")
-  // phones/tablets: a project's artwork gives up room before its text does
-  const art = sn || (mode === "narrow" ? el.querySelector(".art2") : null)
+  // phones/tablets: artwork gives up room before its text does, except a project cover, which
+  // keeps the desktop cover-to-page ratio (the whole page scales down instead)
+  const art = sn || (mode === "narrow" ? el.querySelector(".art2:not(.pj .art2)") : null)
   if (art) {
     art.style.width = ""
     art.style.margin = ""

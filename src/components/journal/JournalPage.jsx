@@ -67,7 +67,7 @@ export function AboutPage({ page: o }) {
       {/* the title and paragraph on the left, the photo beside them running their full height */}
       <div className="ab-row">
         <div>
-          <h3 className="hl-t lt"><LetterHighlight text={o.title} /></h3>
+          <h3 className="hl-t lt no-hl"><LetterHighlight text={o.title} /></h3>
           <p className="ab-p">{o.intro}</p>
         </div>
         <figure className="ab-pol ab-me">
@@ -105,7 +105,7 @@ export function AwardsPage({ page: o }) {
           return (
             <li key={a[0]}>
               <span className="yr">{year}</span>
-              <div><b>{a[0]}</b><small>{issuer}<i>{a[2].replace(/ competition$/i, "")}</i></small></div>
+              <div><b>{a[0]}</b><small>{issuer}<i className={`sc ${/^international/i.test(a[2]) ? "intl" : "natl"}`}>{a[2].replace(/ competition$/i, "")}</i></small></div>
             </li>
           )
         })}
@@ -130,24 +130,29 @@ export function SnapshotMorePage({ page: o }) {
   )
 }
 
+// outline icons for the contact links (24px grid, stroked in CSS)
+const ICONS = {
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></>,
+  linkedin: <><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 10.5V16M8 7.6v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16" /></>,
+  file: <><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z" /><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5" /></>,
+}
+
 export function ContactPage({ page: o }) {
   return (
     <JournalPage {...o}>
-      <div className="ct-card">
-        <div className="ct-msg"><p>{o.message}</p><span className="ct-sign">— Rhea</span></div>
-        <div className="ct-side">
-          <figure className="ct-stamp"><img src="/assets/cover-photo.jpg" alt="" /></figure>
-          <span className="ct-post" aria-hidden="true"><b>BALI</b><i>INDONESIA</i></span>
-        </div>
-      </div>
-      <div className="ct-links">
-        {o.links.map((l, i) => (
-          <a key={l.label} className={`tk${i}`} href={l.href} {...(l.external && { target: "_blank", rel: "noopener" })}>
-            <span>{l.label}</span><b>{l.value}</b><i aria-hidden="true">↗</i>
+      <figure className="ct-pol">
+        <span className="ct-ptape" aria-hidden="true" />
+        <img src={`/assets/${o.photo}`} alt={o.photoAlt} />
+      </figure>
+      <div className="ct-icons">
+        {o.links.map((l) => (
+          <a key={l.label} className="ct-ic" href={l.href} {...(l.external && { target: "_blank", rel: "noopener" })}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[l.icon]}</svg>
+            <b>{l.label}</b>
           </a>
         ))}
       </div>
-      <a className="ct-cv" href={o.resume}><i className="hole" aria-hidden="true" />download my résumé ↓</a>
     </JournalPage>
   )
 }
+
