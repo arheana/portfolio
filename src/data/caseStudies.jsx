@@ -758,7 +758,7 @@ export const caseStudies = [
         { label: "TEAM", value: "Team of 5" },
       ],
       tools: ["Figma"],
-      cover: "/projects/singkron/cover.jpg",
+      cover: "/projects/singkron/cover-3d.jpg",
       coverAlt: "SINGKRON on iPhone, with the technique list, the Straight level, and the summary",
       note: "practice, but make it fun ♡",
       link: { label: "App Store", text: "Get SINGKRON", href: "https://apps.apple.com/id/app/singkron/id6788973277" },

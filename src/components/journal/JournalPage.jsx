@@ -130,11 +130,11 @@ export function SnapshotMorePage({ page: o }) {
   )
 }
 
-// outline icons for the contact links (24px grid, stroked in CSS)
+// solid icons for the contact links (24px grid): a filled shape with its details cut out in the tile's colour
 const ICONS = {
-  mail: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></>,
-  linkedin: <><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 10.5V16M8 7.6v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16" /></>,
-  file: <><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z" /><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5" /></>,
+  mail: <><rect x="2" y="4.5" width="20" height="15" rx="3.5" /><path className="cut" d="m5.5 8.5 6.5 4.8 6.5-4.8" /></>,
+  linkedin: <><rect x="2" y="2" width="20" height="20" rx="5" /><path className="cut" d="M7.6 10.6v6.2M7.6 7.4v.01M11.4 16.8v-6.2M11.4 13.4c0-1.8 1.1-2.9 2.6-2.9s2.4 1.1 2.4 2.9v3.4" /></>,
+  file: <><path d="M13.6 2H7a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8.4z" /><path className="cut" d="M12 10.5v6.5M9 14.2l3 3 3-3" /></>,
 }
 
 export function ContactPage({ page: o }) {
@@ -147,8 +147,9 @@ export function ContactPage({ page: o }) {
       <div className="ct-icons">
         {o.links.map((l) => (
           <a key={l.label} className="ct-ic" href={l.href} {...(l.external && { target: "_blank", rel: "noopener" })}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[l.icon]}</svg>
             <b>{l.label}</b>
+            <span className="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[l.icon]}</svg></span>
+            <i aria-hidden="true" {...(l.external && { "data-x": "" })}>{l.external ? "↗" : "→"}</i>
           </a>
         ))}
       </div>

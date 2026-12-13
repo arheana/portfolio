@@ -2,10 +2,12 @@ import PageBody from "./PageBody"
 import { RingPairs } from "./Rings"
 
 // [id, left (× cover width), width, height, rise (× card size)]
+// [id, left (share of the cover's width), width, height, how far it stands above the cover (in card widths),
+//  left in card widths from the cover's centre (narrow; the desktop arrangement on a 1440×900 screen)]
 const CARDS = [
-  ["tk1", 0.03, 0.96, 1.04, 0.8],
-  ["tk2", 0.36, 0.9, 0.66, 0.52],
-  ["tk4", 0.65, 0.98, 0.86, 0.7],
+  ["tk1", 0.03, 0.96, 1.04, 0.8, -1.38],
+  ["tk2", 0.36, 0.9, 0.66, 0.52, -0.41],
+  ["tk4", 0.65, 0.98, 0.86, 0.7, 0.44],
 ]
 
 // Cards tucked into the closed journal, peeking out above the cover
@@ -17,7 +19,9 @@ export function TuckedCards({ g }) {
       display: "block",
       width: g.cardW * c[2] + "px",
       height: g.cardW * c[3] + "px",
-      left: g.coverX + g.coverW * c[1] + "px",
+      // wide: spread along the cover. Narrow (phone, tablet): kept as the same overlapping cluster as on
+      // desktop, measured in card widths from the cover's centre, so a wide tablet cover doesn't pull them apart
+      left: (g.m === "narrow" ? g.coverX + g.coverW / 2 + c[5] * g.cardW : g.coverX + g.coverW * c[1]) + "px",
       top: -g.cardW * c[4] + "px",
     }
   }
@@ -33,7 +37,7 @@ export function TuckedCards({ g }) {
         <div><b>Currently</b>iOS Developer Intern at Apple Developer Academy</div>
       </div>
       <div className="tuck tk-map" id="tk4" style={style("tk4", "-4deg")}>
-        <div><span>Bogor, Indonesia • GMT +7</span></div>
+        <div><span>Bogor,{"\u00a0"}Indonesia<i> • </i>GMT{"\u00a0"}+7</span></div>
       </div>
     </>
   )

@@ -29,11 +29,12 @@ function Layer({ layer: L, color }) {
   }
 
   let inner
-  if (L.img) inner = <img className={L.card ? "card" : undefined} src={`/assets/${L.img}`} alt={L.alt || ""} />
+  if (L.img) inner = <img className={L.card ? "card" : undefined} src={`/assets/${L.img}`} alt={L.alt || ""} style={L.r ? { transform: `rotate(${L.r}deg)` } : undefined} />
+  else if (L.txt) inner = <span className={"ph-txt " + (L.v || "")}>{L.txt}</span>
   else if (L.ph === "shape") inner = <div className={`ph-shape ${L.v}`} style={{ aspectRatio: L.ar }} />
   else if (L.ph === "blob") inner = <div className="ph-blob" style={{ "--c": color }} />
   else if (L.ph === "phone") inner = (
-    <div className={"ph-phone" + (L.src ? " real" : "") + (L.full ? " full" : "")} style={L.r ? { transform: `rotate(${L.r}deg)` } : undefined}>
+    <div className={"ph-phone" + (L.src ? " real" : "") + (L.full ? " full" : "") + (L.lite ? " lite" : "")} style={L.r ? { transform: `rotate(${L.r}deg)` } : undefined}>
       {L.src ? <img src={`/assets/${L.src}`} alt={L.alt || ""} /> : <Reel />}
     </div>
   )

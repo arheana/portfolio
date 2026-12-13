@@ -48,10 +48,13 @@ export function viewOfSection(n, mode) {
 export function geometry(W, H, mode, open) {
   const g = { m: mode, open, pad: 12, tabW: 34 }
   g.heroTop = mode === "narrow" ? 8 : Math.max(28, H * 0.06)
+  // narrow: a first guess, sized to the cover below
   g.cardW = mode === "narrow" ? Math.min(W < 640 ? 118 : 150, W * 0.31) : 170
   g.cardH = g.cardW
-  const peek = g.cardH * 0.62
-  const closedTop = g.heroTop + peek + 12
+  // how far the tucked cards reach above the cover: the photo stands 0.8 card above it and its paper
+  // clip another ~0.15 on top. On a phone/tablet the book starts near the top of the screen, so leave
+  // room for all of it (the cards would otherwise run off the top); wide mode has heroTop to spare.
+  let closedTop = g.heroTop + g.cardH * (mode === "narrow" ? 0.98 : 0.62) + 12
 
   if (mode === "wide") {
     // pages meet at a narrow gutter; the felt shows as a thin band top and bottom and a wider
@@ -79,11 +82,17 @@ export function geometry(W, H, mode, open) {
     // chapter's tab reaches past the binder's edge (like the paper journal)
     g.tabShow = W < 640 ? TAB_SHOW.phone : TAB_SHOW.tablet
     g.pb = open ? g.tabShow + FELT_UNDER : 30
-    // open: room underneath for the turned dividers' tabs, which hang below the binder
-    g.ph = Math.max(open ? H - 24 - g.pb - g.tabShow - 100 : H - closedTop - g.pb - 22, 300)
-    // full width on a phone; on a tablet keep a notepad shape instead of stretching
-    g.pw = Math.min(W - 24 - g.pl - g.pr, Math.max(320, g.ph * 0.78), 640)
-    g.w = g.pw + g.pl + g.pr
+    // the tucked cards span the cover's width as on desktop (the overlapping row is ~2.8 cards wide), but
+    // bigger cards stand higher and so shorten the book, which narrows a tablet's cover: settle the two
+    for (let i = 0; i < 4; i++) {
+      // open: room underneath for the turned dividers' tabs, which hang below the binder
+      g.ph = Math.max(open ? H - 24 - g.pb - g.tabShow - 100 : H - closedTop - g.pb - 22, 300)
+      // full width on a phone; on a tablet keep a notepad shape instead of stretching
+      g.pw = Math.min(W - 24 - g.pl - g.pr, Math.max(320, g.ph * 0.78), 640)
+      g.w = g.pw + g.pl + g.pr
+      g.cardW = g.cardH = Math.round(g.w * 0.34)
+      closedTop = g.heroTop + g.cardH * 0.98 + 12
+    }
     g.h = g.ph + g.pt + g.pb
     g.Rx = 0
     g.coverX = 0

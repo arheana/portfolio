@@ -12,14 +12,14 @@ export const SECTIONS = [
 // Artwork layers per project, in % of the artwork box.
 // d = entrance delay, ex/ey/es = entrance offset/scale, h = hover [x, y, rotate, scale], o = transform-origin
 // Other projects: whole phones (never cropped), each on its own composition
-// Singkron: three phones standing in a row on a striped, pixel-sunset band
+// Singkron: three 3D phone mockups, technique (left) and summary (right) behind the surf level in front
 const SINGKRON_ART = {
   ar: "552/368",
   layers: [
-    { ph: "shape", v: "sk-band", ar: "2.25", l: 2, t: 38, w: 96, z: 0, d: 0, ey: "0%", es: 0.9, h: ["0%", "0%", "0deg", 1.02] },
-    { ph: "phone", full: true, src: "singkron-technique.jpg", alt: "Singkron technique list: straight, vibrato and belt", l: 9, t: 12, w: 25, z: 1, d: 0.14, o: "50% 100%", h: ["-6%", "-2%", "-3deg", 1] },
-    { ph: "phone", full: true, src: "singkron-surf.jpg", alt: "Singkron Straight level: a pixel-art surfer kept steady by a held note", l: 37.5, t: 4, w: 25, z: 2, d: 0.06, o: "50% 100%", h: ["0%", "-4%", "0deg", 1.04] },
-    { ph: "phone", full: true, src: "singkron-summary.jpg", alt: "Singkron summary with the AI technique analysis", l: 66, t: 12, w: 25, z: 1, d: 0.22, o: "50% 100%", h: ["6%", "-2%", "3deg", 1] },
+    { ph: "shape", v: "sk-dots", ar: "1.5", l: 0, t: 0, w: 100, z: 0, d: 0, h: ["0%", "0%", "0deg", 1] },
+    { img: "singkron-3d-technique.webp", alt: "Singkron technique list: straight, vibrato and belt", l: 9, t: 10, w: 32, z: 1, d: 0.14, o: "50% 100%", h: ["-5%", "-2%", "-2deg", 1] },
+    { img: "singkron-3d-summary.webp", alt: "Singkron summary with the AI technique analysis", l: 56, t: 25, w: 35, z: 1, d: 0.22, o: "50% 100%", h: ["5%", "-2%", "2deg", 1] },
+    { img: "singkron-3d-surf.webp", alt: "Singkron Straight level: a pixel-art surfer kept steady by a held note", l: 33, t: 6, w: 33, z: 2, d: 0.06, o: "50% 100%", h: ["0%", "-3%", "0deg", 1.04] },
   ],
 }
 
@@ -27,21 +27,22 @@ const SINGKRON_ART = {
 const BMKG_ART = {
   ar: "552/368",
   layers: [
-    { ph: "shape", v: "bm-panel", ar: "0.72", l: 31, t: 0, w: 48, z: 0, d: 0, ey: "0%", es: 0.9, h: ["0%", "0%", "0deg", 1.02] },
-    { ph: "phone", full: true, src: "bmkg-glosarium.jpg", alt: "Info BMKG redesign: the Glosarium list", l: 12, t: 0, w: 24, z: 1, d: 0.14, o: "50% 100%", h: ["-5%", "-3%", "0deg", 1] },
-    { ph: "phone", full: true, src: "bmkg-beranda.jpg", alt: "Info BMKG redesign: the home screen with local weather and the latest earthquake", l: 38, t: 6, w: 24, z: 2, d: 0.06, o: "50% 100%", h: ["0%", "-3%", "0deg", 1.04] },
-    { ph: "phone", full: true, src: "bmkg-gempa.jpg", alt: "Info BMKG redesign: the earthquake page with magnitude, depth and location", l: 64, t: 12, w: 24, z: 3, d: 0.22, o: "50% 100%", h: ["5%", "-3%", "0deg", 1] },
+    { ph: "shape", v: "bm-tri", ar: "1.2", l: -4, t: -2, w: 26, z: 0, d: 0, h: ["-2%", "-2%", "0deg", 1] },
+    { ph: "shape", v: "bm-arc", ar: "1", l: 66, t: 50, w: 38, z: 0, d: 0, h: ["2%", "2%", "0deg", 1.04] },
+    { ph: "phone", full: true, lite: true, r: 5, src: "bmkg-gempa.jpg", alt: "Info BMKG redesign: the earthquake page with magnitude, depth and location", l: 51, t: 8, w: 31, z: 1, d: 0.14, o: "50% 100%", h: ["5%", "-3%", "0deg", 1] },
+    { ph: "phone", full: true, lite: true, r: -4, src: "bmkg-splash.jpg", alt: "Info BMKG redesign: the splash screen with the BMKG logo", l: 24, t: 14, w: 31, z: 2, d: 0.06, o: "50% 100%", h: ["-4%", "-3%", "0deg", 1.03] },
   ],
 }
 
-// Open app (thesis): the two first screens compared in the thesis, OCTO Mobile (open app) and BRImo,
-// side by side on an offset peach tile with a dot grid
+// Open app (thesis): OCTO Mobile (open app) vs BRImo, on a card styled
+// like the thesis slides (near white, a soft blue-to-peach circle on the right, faint peach chevrons on the left)
 const OPENAPP_ART = {
   ar: "552/368",
   layers: [
-    { ph: "shape", v: "oa-tile", ar: "1.35", l: 14, t: 16, w: 72, z: 0, d: 0, ey: "0%", es: 0.9, h: ["0%", "0%", "0deg", 1.02] },
-    { ph: "phone", full: true, src: "openapp-octo.jpg", alt: "OCTO Mobile open app: features and a sign-up prompt before an account exists", l: 23, t: 2, w: 26, z: 2, d: 0.06, o: "50% 100%", h: ["-4%", "-3%", "-2deg", 1.03] },
-    { ph: "phone", full: true, src: "openapp-brimo.jpg", alt: "BRImo first screen: a promo banner, a fast menu and a login button", l: 53, t: 10, w: 26, z: 1, d: 0.16, o: "50% 100%", h: ["4%", "-3%", "2deg", 1.03] },
+    { ph: "shape", v: "oa-bg", ar: "1.5", l: 0, t: 0, w: 100, z: 0, d: 0, h: ["0%", "0%", "0deg", 1] },
+    { img: "openapp-octo-mock.webp", r: -4, alt: "OCTO Mobile open app: features and a sign-up prompt before an account exists", l: 20.5, t: 11, w: 23, z: 2, d: 0.06, o: "50% 100%", h: ["-4%", "-3%", "-2deg", 1.03] },
+    { txt: "vs", v: "oa-vs", l: 43.5, t: 44, w: 12, z: 1, d: 0.1, h: ["0%", "0%", "0deg", 1.1] },
+    { img: "openapp-brimo-mock.webp", r: 3, alt: "BRImo first screen: a promo banner, a fast menu and a login button", l: 56.5, t: 12, w: 23, z: 2, d: 0.16, o: "50% 100%", h: ["4%", "-3%", "2deg", 1.03] },
   ],
 }
 

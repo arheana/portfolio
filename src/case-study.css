@@ -315,3 +315,10 @@
   /* stacked on narrow pages */
   .rj .c-list{grid-template-columns:1fr;gap:22px}
 }
+
+/* hero cover: the book page's cover area, scaled up (same padding, slot and bleed, in the stage's cqw) */
+.rj .c-cover .cv-stage{container-type:inline-size;max-width:760px;margin:0 auto;padding:4cqw 6.5cqw;background:var(--page);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #EFE6E2}
+.rj .c-cover .cv-stage .art2.b-r{margin-left:-13.4cqw;margin-right:-6.5cqw}
+.rj .c-cover .cv-stage .art2.b-l{margin-left:-6.5cqw;margin-right:-12.3cqw}
+.rj .c-cover .cv-stage .cur{display:none}
+.rj .c-cover .cv-stage .pj-slot{height:auto;overflow:visible}

@@ -297,7 +297,14 @@ body{margin:0;background:#FCEFE7}
 .rj .ph-phone.full img{border-radius:17px}
 .rj .ph-shape.sk-band{border-radius:18px;background:repeating-linear-gradient(180deg,#FDE3B8 0 12%,#F9D29A 12% 24%,#F6C27A 24% 36%)}
 .rj .ph-shape.bm-panel{border-radius:26px;background:linear-gradient(#DCE5FF,#BFD0FF)}
-.rj .ph-shape.oa-tile{border-radius:20px;background:#FFE3CF radial-gradient(#F7B78F 1.4px,transparent 1.6px) 0 0/14px 14px;transform:rotate(-3deg)}
+/* Open app cover: the card behind the phones, and the "vs" between them */
+.rj .ph-shape.oa-bg{position:relative;overflow:hidden;border-radius:2.4cqw;background:linear-gradient(120deg,#FFFDFB,#FFFFFF 45%,#FBFCFD)}
+/* a big, barely-there circle on the right: pale blue at the top melting into peach at the bottom */
+.rj .ph-shape.oa-bg::after{content:"";position:absolute;left:40%;top:-30%;width:95%;aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#EDF4F9,#F7FAFC 45%,#FDF4EC 80%,#FCEADC)}
+/* two faint peach chevrons on the left */
+.rj .ph-shape.oa-bg::before{content:"";position:absolute;z-index:1;left:0;top:34%;width:15%;height:30%;clip-path:polygon(0 0,40% 33.3%,40% 0,100% 50%,40% 100%,40% 66.7%,0 100%);background:linear-gradient(110deg,rgba(246,186,146,.32),rgba(246,186,146,.04) 85%)}
+.rj .ph-txt{display:block;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,sans-serif;color:var(--ink);white-space:nowrap}
+.rj .ph-txt.oa-vs{font-weight:700;font-size:max(calc(14px*var(--fl,1)),4.2cqw)}
 .rj .art2 .ph-lap{aspect-ratio:16/10;border-radius:8px;background:#F3EDF2;overflow:hidden;position:relative;box-shadow:0 0 0 6px #3B3438,0 10px 0 4px #3B3438}
 .rj .art2 .ph-sc{aspect-ratio:4/3;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #E6DCE4,0 8px 16px -10px rgba(42,26,34,.35);background-image:linear-gradient(#E6DCE4 0 0),linear-gradient(#EFE8EE 0 0),linear-gradient(#EFE8EE 0 0);background-size:40% 8%,80% 6%,60% 6%;background-position:12% 18%,12% 45%,12% 62%;background-repeat:no-repeat}
 .rj .art2 .stk{bottom:30%}
@@ -934,13 +941,57 @@ body .rj [data-mode="narrow"] .clasp.ph{z-index:-2}
 .rj .ct-note{margin-top:5cqw}
 .rj .ct-row{grid-template-columns:minmax(0,1fr) auto;padding:3.6cqw 0}
 /* contact links side by side: a pink outline icon over one word */
-.rj .ct-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;margin-top:6cqw}
-.rj .ct-ic{display:grid;justify-items:center;gap:2cqw;padding:4cqw 1cqw;border:1px solid #EFE6E2;border-radius:14px;color:var(--ink);text-decoration:none;transition:transform .25s ease,border-color .25s ease,background .25s ease}
-.rj .ct-ic:hover,.rj .ct-ic:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--pink) 45%,#fff);background:color-mix(in srgb,var(--pink) 4%,#fff)}
-.rj .ct-ic svg{width:max(calc(26px*var(--fl,1)),7cqw);height:auto;fill:none;stroke:var(--pink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.rj .ct-ic b{font:500 max(calc(13px*var(--fl,1)),3cqw) -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,sans-serif}
+.rj .ct-icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqw;margin-top:6cqw}
+/* the three CTAs: quiet warm-beige tiles, a shade off the page (no border, no shadow), the label at the
+   top left, a big chunky icon at the bottom left and a small arrow top right. On hover a tile takes a light
+   wine tint, tips a little and its icon pops in wine; pressed, it gives */
+.rj .ct-ic{position:relative;display:grid;grid-template-rows:auto 1fr;align-items:start;gap:3cqw;aspect-ratio:1/.92;padding:3.4cqw 3.4cqw 3cqw;min-width:0;background:var(--tc);border-radius:max(14px,4.4cqw);color:var(--ink);text-decoration:none;transition:transform .35s cubic-bezier(.3,1.5,.5,1),background-color .3s ease}
+.rj .ct-ic{--tc:#F5EEEA;--ic:var(--ink)}
+.rj .ct-ic:hover,.rj .ct-ic:focus-visible{--tc:color-mix(in srgb,var(--wine,#8B3A62) 9%,#fff);--ic:var(--wine,#8B3A62)}
+.rj .ct-ic:hover,.rj .ct-ic:focus-visible{transform:rotate(-2deg) translateY(-.6cqw)}
+.rj .ct-ic:nth-child(2):hover,.rj .ct-ic:nth-child(2):focus-visible{transform:rotate(2deg) translateY(-.6cqw)}
+.rj .ct-ic:active{transform:scale(.96);transition-duration:.1s}
+.rj .ct-ic:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.rj .ct-ic b{grid-row:1;justify-self:start;font:600 max(calc(13px*var(--fl,1)),3.2cqw)/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.rj .ct-ico{grid-row:2;align-self:end;justify-self:start;display:block;width:46%;transform-origin:20% 80%;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.rj .ct-ic svg{display:block;width:100%;height:auto;fill:var(--ic);stroke:none;transition:fill .3s ease}
+.rj .ct-ic svg .cut{fill:none;stroke:var(--tc);transition:stroke .3s ease;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rj .ct-ic:hover .ct-ico,.rj .ct-ic:focus-visible .ct-ico{transform:scale(1.14) rotate(-8deg)}
+.rj .ct-ic i{position:absolute;top:3.2cqw;right:3.2cqw;font-style:normal;font-size:max(calc(12px*var(--fl,1)),2.8cqw);line-height:1;color:var(--ink);opacity:.55;transition:transform .3s ease,opacity .3s ease}
+.rj .ct-ic:hover i,.rj .ct-ic:focus-visible i{opacity:1;color:var(--wine,#8B3A62);transform:translateX(.5cqw)}
+.rj .ct-ic:hover i[data-x],.rj .ct-ic:focus-visible i[data-x]{transform:translate(.5cqw,-.5cqw)}
+@media (prefers-reduced-motion:reduce){.rj .ct-ic,.rj .ct-ic i,.rj .ct-ico,.rj .ct-ic svg,.rj .ct-ic svg .cut{transition:none}}
 
 /* one-page book: a bleeding cover keeps the desktop crop, scaled with the page (desktop runs it
    6.5cqw + about 7cqw past the edge on its binding side; 26px/22px at the 1440 reference) */
 .rj [data-mode="narrow"] .pj .art2.b-r{margin-left:-13.4cqw;margin-right:-6.5cqw}
 .rj [data-mode="narrow"] .pj .art2.b-l{margin-left:-6.5cqw;margin-right:-12.3cqw}
+
+/* Info BMKG cover: white page, the BMKG blue and green triangles in the corner, a green arc, silver phones */
+.rj .ph-shape.bm-tri{position:relative}
+.rj .ph-shape.bm-tri::before,.rj .ph-shape.bm-tri::after{content:"";position:absolute;inset:0}
+.rj .ph-shape.bm-tri::before{background:#1B3FCC;clip-path:polygon(0 0,0 100%,58% 100%)}
+.rj .ph-shape.bm-tri::after{background:#3F962B;clip-path:polygon(16% 0,100% 0,58% 74%)}
+.rj .ph-shape.bm-arc{background:#3F962B;border-radius:50%}
+.rj .ph-phone.full.lite{border-color:#E8E8EC;background:#fff;box-shadow:0 0 0 1px #D9D9DF,0 18px 26px -16px rgba(42,26,34,.35)}
+
+/* Singkron cover: pink polka dots fading down from the top, orange ones rising from the bottom */
+.rj .ph-shape.sk-dots{position:relative;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.rj .ph-shape.sk-dots::before,.rj .ph-shape.sk-dots::after{content:"";position:absolute;inset:0}
+.rj .ph-shape.sk-dots::before{background:radial-gradient(circle,#E35D8C 34%,transparent 38%) 0 0/4.2% 6.3%;-webkit-mask:radial-gradient(85% 70% at 50% 0,#000 20%,transparent 78%);mask:radial-gradient(85% 70% at 50% 0,#000 20%,transparent 78%)}
+.rj .ph-shape.sk-dots::after{background:radial-gradient(circle,#F27A2E 34%,transparent 38%) 0 0/3.4% 5.1%;-webkit-mask:linear-gradient(transparent 48%,#000 82%,rgba(0,0,0,.35));mask:linear-gradient(transparent 48%,#000 82%,rgba(0,0,0,.35))}
+
+/* Open app cover: the white iPhone mockups get a soft drop shadow so they lift off the near-white card */
+.rj .art2 .ly img[src*="openapp-"]{filter:drop-shadow(0 12px 14px rgba(42,26,34,.18))}
+
+/* project pages on phone and tablet: the type follows the page down instead of holding its desktop size
+   (the floors keep it readable on a phone, the caps stop it growing on a tablet's wide single page) */
+.rj [data-mode="narrow"] .pj .pj-t{font-size:clamp(19px,5cqw,26px)}
+.rj [data-mode="narrow"] .pj-c li{font-size:clamp(11px,2.6cqw,13.5px)}
+.rj [data-mode="narrow"] .pj-d{font-size:clamp(13px,3.1cqw,16px)}
+
+/* closed journal on phone/tablet: the map card is narrower than on desktop, so the place and the time
+   zone go on two lines (the bullet between them turns into the line break) */
+.rj .tk-map span i{font-style:normal}
+.rj [data-mode="narrow"] .tk-map span{white-space:normal;line-height:1.3;font-size:clamp(10px,3cqw,12px)}
+.rj [data-mode="narrow"] .tk-map span i{display:block;height:0;overflow:hidden}
