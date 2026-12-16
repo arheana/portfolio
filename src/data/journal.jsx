@@ -144,13 +144,13 @@ export const PAGES = [
     linkedin: "https://www.linkedin.com/in/rhea-aulia-rizqika-fitriani-3b44362a1",
     skills: ["User Research", "UI/UX Design", "Usability Testing", "Swift UI"],
     timeline: [
-      { when: "2024 — 2025", role: "UI/UX Designer Intern", org: "PT DOT Indonesia", text: "Brand identity and web design for architecture and creative studios." },
-      { when: "2026 — Present", role: "iOS Developer Intern", org: "Apple Developer Academy @Bali", text: "Lead designer on two flagship enterprise products. Grew design system from 40 to 120+ components." },
+      { when: "2024 — 2025", role: "UI/UX Designer Intern", org: "PT DOT Indonesia", text: "Redesigned enterprise payroll and filing systems for Pupuk Indonesia and PAMA." },
+      { when: "2026", role: "iOS Developer Intern", org: "Apple Developer Academy @Bali", text: "Designed SINGKRON and CARA, and co-led Kotek. SINGKRON and Kotek are on the App Store." },
     ],
   },
   {
     s: 1, type: "awards",
-    awardsTitle: ["10+ UI/UX", "competition awards"],
+    awardsTitle: ["12 UI/UX", "competition awards"],
     awards: [
       ["1st Place in UI/UX Design at Technoday", "Issued by Universitas Negeri Semarang — 2025", "National competition"],
       ["Best User Interface at VWO", "Issued by Universitas Indonesia — 2024", "International competition"],
@@ -158,7 +158,7 @@ export const PAGES = [
       ["1st Place in UI/UX Design at INFEST", "Issued by Universitas Tanjungpura — 2024", "National competition"],
       ["2nd Place in UI/UX Design at The ACE", "Issued by Universitas Diponegoro — 2024", "National competition"],
     ],
-    moreAwards: "#",
+    moreAwards: "https://www.linkedin.com/in/rhea-aulia-rizqika-fitriani-3b44362a1/details/honors/",
   },
   {
     s: 2, type: "project", key: "singkron", align: "left", tag: "Game",
@@ -198,7 +198,7 @@ export const PAGES = [
     links: [
       { label: "Email", href: "mailto:hello@rheaulia.com", icon: "mail" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/rhea-aulia-rizqika-fitriani-3b44362a1", external: true, icon: "linkedin" },
-      { label: "Résumé", href: "#", icon: "file" },
+      { label: "Résumé", href: "/Resume_RheaFitriani.pdf", external: true, icon: "file" },
     ],
   },
 ]

@@ -110,7 +110,7 @@ export function AwardsPage({ page: o }) {
           )
         })}
       </ol>
-      <a className="see-more" href={o.moreAwards}>see more</a>
+      <a className="see-more" href={o.moreAwards} target="_blank" rel="noopener">see more</a>
     </div>
   )
 }

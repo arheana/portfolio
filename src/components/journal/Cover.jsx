@@ -34,7 +34,7 @@ export function TuckedCards({ g }) {
         </svg>
       </div>
       <div className="tuck tk-note" id="tk2" style={style("tk2", "4deg")}>
-        <div><b>Currently</b>iOS Developer Intern at Apple Developer Academy</div>
+        <div><b>Currently</b>Open to UI/UX design roles</div>
       </div>
       <div className="tuck tk-map" id="tk4" style={style("tk4", "-4deg")}>
         <div><span>Bogor,{"\u00a0"}Indonesia<i> • </i>GMT{"\u00a0"}+7</span></div>
