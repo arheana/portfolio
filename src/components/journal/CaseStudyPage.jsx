@@ -2,11 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { CASES, CASE_ORDER } from "../../data/journal"
 import { caseStudies } from "../../data/caseStudies"
 import macScreen from "../../design/mac-screen.png"
-import ProjectArt from "./ProjectArt"
 import "../../case-study.css"
 
-// cases whose detail page opens on its own designed hero image rather than the book artwork
-const OWN_HERO = new Set(["singkron", "openapp"])
 
 function study(key) {
   return caseStudies.find((s) => s.id === CASES[key].id)
@@ -339,9 +336,7 @@ function CaseStudyPage({ caseKey, ref, onBack, onNext }) {
             <figure className="c-cover">
               {/* the same artwork as the project's page in the book, at the same crop, so the cover
                   the case grows out of is the cover it opens on (Singkron and Open app keep their own hero) */}
-              {OWN_HERO.has(caseKey)
-                ? (hero.screen ? <Laptop src={hero.cover} alt={hero.coverAlt} /> : <CaseImage src={hero.cover} alt={hero.coverAlt} />)
-                : <div className="cv-stage"><div className="pj-slot"><ProjectArt artKey={caseKey} skills={[]} still /></div></div>}
+              {hero.screen ? <Laptop src={hero.cover} alt={hero.coverAlt} /> : <CaseImage src={hero.cover} alt={hero.coverAlt} />}
               {hero.note && <figcaption>{hero.note}</figcaption>}
             </figure>
 
