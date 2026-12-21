@@ -120,11 +120,11 @@ export function SnapshotPage({ page: o }) {
   return <JournalPage {...o} color="var(--orange)" visual={<Prints lay={o.lay} imgs={o.imgs} />} />
 }
 
-// follow-up page: a handwritten caption and more prints
+// follow-up page: more prints, with a handwritten caption when there is one
 export function SnapshotMorePage({ page: o }) {
   return (
     <div className="f">
-      <p className="sn-h"><span>{o.hand}</span></p>
+      {o.hand && <p className="sn-h"><span>{o.hand}</span></p>}
       <Prints lay={o.lay} imgs={o.imgs} />
     </div>
   )
