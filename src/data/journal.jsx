@@ -188,7 +188,7 @@ export const PAGES = [
   { s: 3, type: "snapshot", title: "On the Mic", sub: "Events I hosted, from the rundown to the closing line", lay: "st", imgs: ["snap-mc-1.jpg", "snap-mc-2.jpg"] },
   { s: 3, type: "snapshot", title: "Giving Back", sub: "Social service days with kids, and a river clean-up with Environmental Green Society", lay: "st", imgs: ["snap-kids-1.jpg", "snap-kids-2.jpg"] },
   { s: 3, type: "snapshot-more", lay: "hf", imgs: ["snap-kids-3.jpg", "snap-kids-4.jpg", "snap-river-1.jpg"] },
-  { s: 3, type: "snapshot", title: "In Front of the Lens", sub: "Shoots I’ve modeled for", lay: "hh", imgs: ["snap-model-1.jpg", "snap-model-2.jpg"] },
+  { s: 3, type: "snapshot", title: "In Front of the Lens", sub: "Shoots I’ve modeled for", lay: "q4", imgs: ["snap-model-1.jpg", "snap-model-2.jpg", "snap-model-6.jpg", "snap-model-7.jpg"] },
   {
     s: 4, type: "contact",
     title: "Let’s work together",

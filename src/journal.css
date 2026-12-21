@@ -596,6 +596,8 @@ body{margin:0;background:#FCEFE7}
 .rj .sn.st .prn img{aspect-ratio:3/2}
 .rj .sn.fh{grid-template-columns:1fr 1fr}.rj .sn.fh .prn img{aspect-ratio:4/5}.rj .sn.fh .prn:first-child{grid-column:1/-1}.rj .sn.fh .prn:first-child img{aspect-ratio:3/2}
 .rj .sn.hh{grid-template-columns:1fr 1fr}.rj .sn.hh .prn img{aspect-ratio:2/3}
+/* four in a 2 × 2 grid */
+.rj .sn.q4{grid-template-columns:1fr 1fr}.rj .sn.q4 .prn img{aspect-ratio:3/4}
 /* two side by side, then one across the page */
 .rj .sn.hf{grid-template-columns:1fr 1fr}.rj .sn.hf .prn img{aspect-ratio:4/3}.rj .sn.hf .prn:nth-child(3){grid-column:1/-1}.rj .sn.hf .prn:nth-child(3) img{aspect-ratio:3/2}
 .rj .sn.h3{grid-template-columns:1fr 1fr 1fr}.rj .sn.h3 .prn img{aspect-ratio:9/16}
