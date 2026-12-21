@@ -145,7 +145,7 @@ export const PAGES = [
     skills: ["User Research", "UI/UX Design", "Usability Testing", "Swift UI"],
     timeline: [
       { when: "2024 — 2025", role: "UI/UX Designer Intern", org: "PT DOT Indonesia", text: "Redesigned enterprise payroll and filing systems for Pupuk Indonesia and PAMA." },
-      { when: "2026", role: "iOS Developer Intern", org: "Apple Developer Academy @Bali", text: "Designed SINGKRON and CARA, and co-led Kotek. SINGKRON and Kotek are on the App Store." },
+      { when: "2026", role: "iOS Developer Intern", org: "Apple Developer Academy @Bali", text: "Designed SINGKRON and CARA, and was product engineer on Kotek. SINGKRON and Kotek are on the App Store." },
     ],
   },
   {
