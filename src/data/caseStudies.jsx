@@ -758,7 +758,7 @@ export const caseStudies = [
         { label: "TEAM", value: "Team of 5" },
       ],
       tools: ["Figma"],
-      cover: "/projects/singkron/cover-3d.jpg",
+      cover: "/projects/singkron/cover.jpg",
       coverAlt: "SINGKRON on iPhone, with the technique list, the Straight level, and the summary",
       note: "practice, but make it fun ♡",
       link: { label: "App Store", text: "Get SINGKRON", href: "https://apps.apple.com/id/app/singkron/id6788973277" },
@@ -808,8 +808,8 @@ export const caseStudies = [
         },
         {
           title: "Illustrate the levels",
-          image: "/projects/singkron/illustrations.jpg",
-          alt: "Rhea's pixel-art scenes: the surfer losing balance and riding, and the waxing leg in three stages",
+          flow: { src: "/flows/singkron-illustrate.html?v=1", w: 1000, h: 580, interactive: true },
+          alt: "Rhea's pixel-art scenes in a drawing app, one tab per level: the surfer losing balance and riding, and the waxing leg in three stages",
           paragraphs: [
             "I drew the scenes for the Straight and Belt levels, each in more than one state. In the app they play as Lottie animations, and the game switches between them depending on how you sing.",
           ],

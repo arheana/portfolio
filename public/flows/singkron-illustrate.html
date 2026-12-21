@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1000" /><title>Singkron — Illustrating the levels</title>
+<style>
+/* Rhea's level scenes shown the way she drew them: on a phone-sized canvas in a drawing app
+   (toolbar on top, tools on the left, layers on the right). One tab per level; each layer is a state of the scene. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#2B2B2F}
+.app{width:1000px;height:580px;border-radius:18px;overflow:hidden;background:#D9D9DE;display:grid;grid-template-rows:48px 1fr;border:1px solid #CFCFD5}
+/* top bar: level tabs in the middle */
+.bar{display:flex;align-items:center;gap:14px;padding:0 16px;background:#3A3A40;color:#E8E8EC}
+.bar .ic{display:flex;gap:6px}
+.bar .ic span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#4A4A51}
+.bar .ic svg{width:16px;height:16px;stroke:#E8E8EC;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs{margin:0 auto;display:flex;gap:4px;padding:4px;border-radius:10px;background:#2C2C31}
+.tabs button{border:0;cursor:pointer;font:500 13px/1 inherit;font-family:inherit;color:#BDBDC6;background:none;padding:8px 16px;border-radius:7px;transition:background .2s,color .2s}
+.tabs button:hover{color:#fff}
+.tabs button.on{background:#F2F2F5;color:#2B2B2F}
+.tabs button:focus-visible{outline:2px solid #6FA8FF;outline-offset:2px}
+.bar .zoom{font-size:12px;color:#BDBDC6;font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:56px 1fr 230px;min-height:0}
+/* tools */
+.tools{background:#ECECF0;border-right:1px solid #CFCFD5;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0}
+.tools span{width:36px;height:36px;border-radius:9px;display:grid;place-items:center}
+.tools span.on{background:#3A3A40}
+.tools svg{width:18px;height:18px;stroke:#55555E;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tools span.on svg{stroke:#fff}
+.tools .sw{margin-top:auto;width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #BDBDC6}
+/* canvas on a checker workspace */
+.work{position:relative;display:grid;place-items:center;background:#D9D9DE linear-gradient(45deg,#D2D2D8 25%,transparent 25%,transparent 75%,#D2D2D8 75%) 0 0/24px 24px,linear-gradient(45deg,#D2D2D8 25%,transparent 25%,transparent 75%,#D2D2D8 75%) 12px 12px/24px 24px}
+.canvas{position:relative;height:448px;aspect-ratio:506/900;overflow:hidden;background:#fff center/cover;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.sprite{position:absolute;background-repeat:no-repeat}
+.straight .sprite{left:-4%;width:108%;top:33%;aspect-ratio:1}
+.belt .sprite{left:50%;top:0;height:100%;aspect-ratio:1;transform:translateX(-50%)}
+.cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#55555E}
+/* layers */
+.layers{background:#ECECF0;border-left:1px solid #CFCFD5;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.layers h4{font:600 12px/1 inherit;font-family:inherit;color:#7A7A84;margin:2px 4px 4px}
+.layers button{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;text-align:left;border:0;cursor:pointer;font-family:inherit;padding:6px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #DCDCE2;transition:box-shadow .2s,background .2s}
+.layers button:hover{box-shadow:0 0 0 1px #A9A9B3}
+.layers button.on{background:#E3EEFF;box-shadow:0 0 0 2px #3D7BFF}
+.layers button:focus-visible{outline:2px solid #3D7BFF;outline-offset:2px}
+.layers .th{position:relative;width:48px;aspect-ratio:506/900;border-radius:5px;overflow:hidden;background:center/cover}
+.layers .th i{position:absolute;background-repeat:no-repeat}
+.straight .layers .th i{left:-4%;width:108%;top:33%;aspect-ratio:1}
+.belt .layers .th i{left:50%;top:0;height:100%;aspect-ratio:1;transform:translateX(-50%)}
+.layers b{display:block;font:600 12.5px/1.3 inherit;font-family:inherit;color:#2B2B2F}
+.layers small{display:block;font-size:11.5px;line-height:1.35;color:#7A7A84;margin-top:2px}
+.layers .hint{margin-top:auto;font-size:11.5px;line-height:1.4;color:#8A8A93;padding:0 4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main class="app straight" id="app" aria-label="Rhea's level illustrations in a drawing app: pick a level with the tabs and a state from the layers">
+ <div class="bar">
+  <div class="ic" aria-hidden="true">
+   <span><svg viewBox="0 0 16 16"><path d="M5 4 2 7l3 3"/><path d="M2 7h8a4 4 0 0 1 0 8H8"/></svg></span>
+   <span><svg viewBox="0 0 16 16"><path d="m11 4 3 3-3 3"/><path d="M14 7H6a4 4 0 0 0 0 8h2"/></svg></span>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Levels">
+   <button type="button" role="tab" data-l="straight" class="on" aria-selected="true">Straight · the surfer</button>
+   <button type="button" role="tab" data-l="belt" aria-selected="false">Belt · the waxing leg</button>
+  </div>
+  <span class="zoom">100%</span>
+ </div>
+ <div class="main">
+  <div class="tools" aria-hidden="true">
+   <span class="on"><svg viewBox="0 0 18 18"><path d="M3 15c2 0 3-1 3-3l7-8 2 2-8 7c-2 0-3 1-3 3"/></svg></span>
+   <span><svg viewBox="0 0 18 18"><path d="m7 15 8-8-4-4-8 8 4 4h8"/></svg></span>
+   <span><svg viewBox="0 0 18 18"><path d="M4 8 9 3l6 6-5 5z"/><path d="M15 12c1 1.5 1 3 0 3s-1-1.5 0-3z"/></svg></span>
+   <span><svg viewBox="0 0 18 18"><path d="M9 3c3.5 0 6 1.8 6 4.5S12.5 12 9 12 3 10.2 3 7.5 5.5 3 9 3z" stroke-dasharray="2 2"/><path d="M6 12c0 2-1 3-2 3"/></svg></span>
+   <span><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/><path d="m7 4 2-2 2 2M7 14l2 2 2-2M4 7 2 9l2 2M14 7l2 2-2 2"/></svg></span>
+   <span class="sw" id="sw" style="background:#4DB6E8"></span>
+  </div>
+  <div class="work">
+   <div class="canvas" id="cv"><div class="sprite" id="sp"></div></div>
+   <p class="cap" id="cap"></p>
+  </div>
+  <div class="layers">
+   <h4>Layers</h4>
+   <div id="ly" style="display:grid;gap:8px"></div>
+   <p class="hint">Each layer is one state of the scene. The game switches between them as you sing.</p>
+  </div>
+ </div>
+</main>
+<script>
+;(function () {
+  const L = {
+    straight: { bg: "bg-straight.jpg", sw: "#4DB6E8", states: [
+      { src: "surf-wipeout.png", n: 12, fps: 10, t: "Off pitch", d: "He loses his balance" },
+      { src: "surf-ride.png", n: 20, fps: 10, t: "Holding the note", d: "He rides the wave" },
+    ] },
+    belt: { bg: "bg-belt.jpg", sw: "#E8A07A", states: [
+      { src: "belt-1.png", n: 15, fps: 15, t: "Before the first note", d: "The wax strip is on" },
+      { src: "belt-2.png", n: 15, fps: 15, t: "After the first note", d: "The strip starts to peel" },
+      { src: "belt-3.png", n: 15, fps: 15, t: "After the second note", d: "The strip comes off" },
+    ] },
+  }
+  const app = document.getElementById("app"), cv = document.getElementById("cv"), sp = document.getElementById("sp"),
+        ly = document.getElementById("ly"), cap = document.getElementById("cap"), sw = document.getElementById("sw"),
+        tabs = [...document.querySelectorAll(".tabs button")]
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+  let cur = null, f = 0, acc = 0, last = 0
+  const url = (f) => `url(singkron/${f})`
+  function show(s) {
+    cur = s; f = 0
+    sp.style.backgroundImage = url(s.src); sp.style.backgroundSize = `${s.n * 100}% 100%`; sp.style.backgroundPosition = "0 0"
+    cap.textContent = `${s.t}: ${s.d.toLowerCase()}`
+    ;[...ly.children].forEach((b) => b.classList.toggle("on", b.state === s))
+  }
+  function level(k) {
+    const l = L[k]
+    app.className = "app " + k
+    cv.style.backgroundImage = url(l.bg); sw.style.background = l.sw
+    tabs.forEach((t) => { const on = t.dataset.l === k; t.classList.toggle("on", on); t.setAttribute("aria-selected", on) })
+    ly.innerHTML = ""
+    l.states.forEach((s) => {
+      const b = document.createElement("button"); b.type = "button"; b.state = s
+      b.innerHTML = `<span class="th" style="background-image:${url(l.bg)}"><i style="background-image:${url(s.src)};background-size:${s.n * 100}% 100%"></i></span><span><b>${s.t}</b><small>${s.d}</small></span>`
+      b.addEventListener("click", () => show(s))
+      ly.appendChild(b)
+    })
+    show(l.states[0])
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => level(t.dataset.l)))
+  function tick(t) {
+    acc += t - last; last = t
+    if (cur && !still && acc > 1000 / cur.fps) { acc = 0; f = (f + 1) % cur.n; sp.style.backgroundPosition = `${(f / (cur.n - 1)) * 100}% 0` }
+    requestAnimationFrame(tick)
+  }
+  level("straight"); requestAnimationFrame(tick)
+})()
+</script></body></html>
