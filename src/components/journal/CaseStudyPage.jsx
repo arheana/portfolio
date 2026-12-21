@@ -337,7 +337,6 @@ function CaseStudyPage({ caseKey, ref, onBack, onNext }) {
               {/* the same artwork as the project's page in the book, at the same crop, so the cover
                   the case grows out of is the cover it opens on (Singkron and Open app keep their own hero) */}
               {hero.screen ? <Laptop src={hero.cover} alt={hero.coverAlt} /> : <CaseImage src={hero.cover} alt={hero.coverAlt} />}
-              {hero.note && <figcaption>{hero.note}</figcaption>}
             </figure>
 
             {/* the facts in one row, then the brief: what I owned beside what made it hard */}

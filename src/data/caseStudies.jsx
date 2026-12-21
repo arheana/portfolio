@@ -225,18 +225,18 @@ export const caseStudies = [
       learnings: [
         {
           icon: "system",
-          lead: "Understand the system before the screen.",
-          text: "Consider how information is structured before deciding how it appears.",
+          lead: "Understand the system before the screen",
+          text: "Structure the information before designing how it looks.",
         },
         {
           icon: "pattern",
-          lead: "Consistency is part of UX.",
-          text: "Consistent patterns mean users don't have to relearn the interface in each module.",
+          lead: "Consistency is part of UX",
+          text: "Shared patterns mean users never relearn each module.",
         },
         {
           icon: "team",
-          lead: "Design improves through collaboration.",
-          text: "Feedback from the client, QA, and developers caught what design alone couldn't see.",
+          lead: "Design improves through collaboration",
+          text: "The client, QA, and developers caught what I missed.",
         },
       ],
     },
@@ -297,7 +297,7 @@ export const caseStudies = [
         },
         {
           title: "Define",
-          flow: { src: "/flows/studeaf-define.html?v=6", w: 1000, h: 391, interactive: true },
+          flow: { src: "/flows/studeaf-define.html?v=7", w: 1000, h: 391, interactive: true },
           image: "/projects/studeaf/pain-points.jpg",
           alt: "Ten pain points grouped from the research",
           paragraphs: [
@@ -307,7 +307,7 @@ export const caseStudies = [
         },
         {
           title: "Ideate",
-          flow: { src: "/flows/studeaf-ideate.html?v=6", w: 1000, h: 407, interactive: true },
+          flow: { src: "/flows/studeaf-ideate.html?v=7", w: 1000, h: 407, interactive: true },
           image: "/projects/studeaf/information-architecture.jpg",
           alt: "STUDEAF information architecture",
           paragraphs: [
@@ -317,7 +317,7 @@ export const caseStudies = [
         },
         {
           title: "Prototype & Test",
-          flow: { src: "/flows/studeaf-prototype.html?v=5", w: 1000, h: 569, interactive: true },
+          flow: { src: "/flows/studeaf-prototype.html?v=6", w: 1000, h: 569, interactive: true },
           image: "/projects/studeaf/wireframes.jpg",
           alt: "STUDEAF low-fidelity wireframes",
           paragraphs: [
@@ -390,18 +390,18 @@ export const caseStudies = [
       learnings: [
         {
           icon: "team",
-          lead: "Design from lived experience.",
-          text: "Talking with Deaf students set the direction of the product, so accessibility was never an add-on.",
+          lead: "Design from lived experience",
+          text: "Deaf students set the direction, so accessibility was never an add-on.",
         },
         {
           icon: "test",
-          lead: "Success rate isn't the whole story.",
-          text: "Every participant finished the tasks, but it was the interviews that showed where they still hesitated.",
+          lead: "Success rate isn't the whole story",
+          text: "Everyone finished the tasks, but interviews showed where they hesitated.",
         },
         {
           icon: "guide",
-          lead: "Visibility isn't enough.",
-          text: "An accessible experience also needs clear guidance, so people understand how it works.",
+          lead: "Visibility isn't enough",
+          text: "Accessible features also need clear guidance on how they work.",
         },
       ],
     },
@@ -534,18 +534,18 @@ export const caseStudies = [
       learnings: [
         {
           icon: "team",
-          lead: "Listen to both sides of care.",
-          text: "Caregivers told us how it felt, and nurses told us what tends to go wrong. We needed both to know what to design.",
+          lead: "Listen to both sides of care",
+          text: "Caregivers shared how it felt, nurses shared what goes wrong.",
         },
         {
           icon: "system",
-          lead: "Lean on the platform.",
-          text: "Native components gave caregivers something familiar and gave the team something they could build quickly, which left room to design the parts that were truly about care.",
+          lead: "Lean on the platform",
+          text: "Native components felt familiar and were quick to build.",
         },
         {
           icon: "pattern",
-          lead: "Design for reduced burden.",
-          text: "The goal was never to help caregivers manage more things, but to help them feel more in control.",
+          lead: "Design for reduced burden",
+          text: "Help caregivers feel in control, not manage more.",
         },
       ],
     },
@@ -593,7 +593,7 @@ export const caseStudies = [
       steps: [
         {
           title: "Understand & Structure",
-          flow: { src: "/flows/pama-structure.html?v=3", w: 1000, h: 366 },
+          flow: { src: "/flows/pama-structure.html?v=4", w: 1000, h: 366 },
           alt: "Status map of a document and a borrow request in PAMA",
           paragraphs: [
             "I started in meetings with the project's PM, walking through how documents are filed, sent to the warehouse, placed on a rack, and borrowed and returned.",
@@ -602,7 +602,7 @@ export const caseStudies = [
         },
         {
           title: "Design & Refine",
-          flow: { src: "/flows/pama-refine.html?v=4", w: 1000, h: 500, interactive: true },
+          flow: { src: "/flows/pama-refine.html?v=5", w: 1000, h: 500, interactive: true },
           alt: "The first draft of All Document, two review notes, and the final list with a filing status on every row",
           paragraphs: [
             "My first draft listed every document with its package and rack, and borrowed its statuses from the invoice payment flow. Two review notes reshaped it.",
@@ -728,18 +728,18 @@ export const caseStudies = [
       learnings: [
         {
           icon: "system",
-          lead: "States are part of the experience.",
-          text: "Enterprise UX often depends on clearly communicating what is happening, not just what information exists.",
+          lead: "States are part of the experience",
+          text: "Show what is happening, not just what exists.",
         },
         {
           icon: "pattern",
-          lead: "Actions need context.",
-          text: "Users need to understand both the current state and what action they can take next.",
+          lead: "Actions need context",
+          text: "Users need to see the current state and the next step.",
         },
         {
           icon: "guide",
-          lead: "Small UI decisions matter.",
-          text: "Small decisions around status, labels, and visual representation can have a large impact in operational systems.",
+          lead: "Small UI decisions matter",
+          text: "Status, labels, and visuals carry weight in operational tools.",
         },
       ],
     },
@@ -791,7 +791,7 @@ export const caseStudies = [
       steps: [
         {
           title: "Define the loop",
-          flow: { src: "/flows/singkron-loop.html?v=3", w: 1000, h: 520 },
+          flow: { src: "/flows/singkron-loop.html?v=4", w: 1000, h: 520 },
           alt: "The core loop on the real screens: choose a technique, choose a level, sing, read the summary",
           paragraphs: [
             "As a team we wrote a game design document that pinned down one loop for every technique. Choose a technique, start at Level 1, sing the target notes while the scene reacts, then read a summary and move on to a harder level.",
@@ -859,18 +859,18 @@ export const caseStudies = [
       learnings: [
         {
           icon: "pattern",
-          lead: "Let the joke carry the lesson.",
-          text: "A surfer and a waxing strip are silly, but each one was picked because it behaves like the technique, steady for straight and forceful for belt.",
+          lead: "Let the joke carry the lesson",
+          text: "Each silly scene behaves like the technique it teaches.",
         },
         {
           icon: "system",
-          lead: "Draw every state, not just the hero shot.",
-          text: "A scene that listens needs a picture for each moment, losing balance and riding, a full strip and a pulled one, so the game always has something to show.",
+          lead: "Draw every state, not just the hero shot",
+          text: "Every moment of a scene needs its own picture.",
         },
         {
           icon: "team",
-          lead: "Write the loop down first.",
-          text: "Agreeing on one core loop in the design document kept three different scenes feeling like one game.",
+          lead: "Write the loop down first",
+          text: "One agreed core loop kept three scenes feeling like one game.",
         },
       ],
     },
@@ -921,15 +921,15 @@ export const caseStudies = [
       steps: [
         {
           title: "Listen to people who use it",
-          flow: { src: "/flows/bmkg-listen.html?v=3", w: 1000, h: 520 },
+          flow: { src: "/flows/bmkg-listen.html?v=4", w: 1000, h: 520 },
           alt: "Five Play Store reviews and three interviews, with each main complaint highlighted",
           paragraphs: [
             "I started with Play Store reviews, then interviewed three people about which features they rely on, what works, and what doesn’t. The same complaints kept coming back: too many colours, too much on one screen, and a map that is hard to read.",
           ],
         },
         {
-          title: "Turn complaints into questions",
-          flow: { src: "/flows/bmkg-define.html?v=3", w: 1000, h: 520 },
+          title: "Sort the pain points",
+          flow: { src: "/flows/bmkg-define.html?v=4", w: 1000, h: 520, interactive: true },
           alt: "Eight pain points sorted on an affinity map, then turned into two How Might We questions",
           paragraphs: [
             "I wrote down eight pain points and sorted them on an affinity map. Seven were about design and content, and one was about features, the alerts people could not control.",
@@ -938,7 +938,7 @@ export const caseStudies = [
         },
         {
           title: "Restructure the app",
-          flow: { src: "/flows/bmkg-ia.html?v=3", w: 1000, h: 520 },
+          flow: { src: "/flows/bmkg-ia.html?v=4", w: 1000, h: 520 },
           alt: "Information architecture with four tabs: Beranda, Cuaca, Gempabumi, and Iklim",
           paragraphs: [
             "In a solution map I matched each problem to a fix, then set the structure in four tabs. Home carries what people check most, and Weather, Earthquake, and Climate each hold their own details.",
@@ -1016,18 +1016,18 @@ export const caseStudies = [
       learnings: [
         {
           icon: "guide",
-          lead: "Reviews are free research.",
-          text: "Play Store reviews named the same problems my interviews did, before I had talked to anyone.",
+          lead: "Reviews are free research",
+          text: "Play Store reviews named the same problems as my interviews.",
         },
         {
           icon: "pattern",
-          lead: "Calm is a layout decision.",
-          text: "Nothing was removed from the app. Grouping and ordering the content did most of the work.",
+          lead: "Calm is a layout decision",
+          text: "Nothing was removed. Grouping and order did the work.",
         },
         {
           icon: "test",
-          lead: "Test even a concept.",
-          text: "A short SUS test with five people showed whether the calmer screens were also easier to use.",
+          lead: "Test even a concept",
+          text: "A quick SUS test with five people showed it was easier to use.",
         },
       ],
     },
@@ -1077,7 +1077,7 @@ export const caseStudies = [
       steps: [
         {
           title: "Compare the two first screens",
-          flow: { src: "/flows/openapp-compare.html?v=5", w: 1000, h: 520 },
+          flow: { src: "/flows/openapp-compare.html?v=6", w: 1000, h: 520 },
           alt: "OCTO Mobile, an open app, next to BRImo, with the parts of each first screen highlighted",
           paragraphs: [
             "I compared OCTO Mobile, which opens straight to its features, with BRImo, which shows a promo, a fast menu and a login. Showing the core of the app first is progressive disclosure (Nielsen, 2006), and offering sign-up instead of forcing it is choice architecture (Thaler & Sunstein, 2008).",
@@ -1085,7 +1085,7 @@ export const caseStudies = [
         },
         {
           title: "Build a model from TAM",
-          flow: { src: "/flows/openapp-model.html?v=5", w: 1000, h: 520 },
+          flow: { src: "/flows/openapp-model.html?v=6", w: 1000, h: 520 },
           alt: "The research model: usefulness, ease of use, trust and security shape attitude, and attitude shapes intention to use",
           paragraphs: [
             "The Technology Acceptance Model is the most used theory for fintech adoption. I extended it with trust and security, since data leaks are one of the biggest worries in digital banking.",
@@ -1094,7 +1094,7 @@ export const caseStudies = [
         },
         {
           title: "Pilot, then survey",
-          flow: { src: "/flows/openapp-survey.html?v=5", w: 1000, h: 520 },
+          flow: { src: "/flows/openapp-survey.html?v=6", w: 1000, h: 520 },
           alt: "24 questionnaire items, a 35-person pilot, 126 survey responses, then PLS-SEM analysis",
           paragraphs: [
             "I wrote four statements per variable and showed both kinds of first screen in the form. A pilot with 35 people confirmed the items were valid and reliable before the real survey went out on social media.",
@@ -1103,7 +1103,7 @@ export const caseStudies = [
         },
         {
           title: "Read the scores",
-          flow: { src: "/flows/openapp-scores.html?v=5", w: 1000, h: 520 },
+          flow: { src: "/flows/openapp-scores.html?v=6", w: 1000, h: 520 },
           alt: "Score per variable with the grand mean of 79.4%: security lowest at 74.3%, and intention to use below attitude",
           paragraphs: [
             "Ease of use (84.7%) and usefulness (83.7%) scored highest. The most crucial finding was security, the lowest at 74.3%. Attitude was positive (81.1%), but it was not fully reflected in intention to use (71.8%).",
@@ -1121,7 +1121,7 @@ export const caseStudies = [
             <>Every hypothesis was supported, but not equally. Security had the strongest effect on attitude (<strong>0.497</strong>), more than twice usefulness, ease of use or trust.</>,
             "Keeping account details behind the login gave people a sense of safety while they explored. Security is not only a technical feature here, it is the condition for continuing at all.",
           ],
-          flow: { src: "/flows/openapp-paths.html?v=5", w: 1000, h: 520 },
+          flow: { src: "/flows/openapp-paths.html?v=6", w: 1000, h: 520 },
         },
         {
           title: "The model explains most of the choice",
@@ -1167,18 +1167,18 @@ export const caseStudies = [
       learnings: [
         {
           icon: "test",
-          lead: "Numbers can surprise you.",
-          text: "Usefulness sits at the core of TAM, yet in this context security led by a wide margin.",
+          lead: "Numbers can surprise you",
+          text: "Security, not usefulness, mattered most to users here.",
         },
         {
           icon: "pattern",
-          lead: "Liking is not using.",
-          text: "Attitude scored higher than intention, so a good first impression still has to be turned into action.",
+          lead: "Liking is not using",
+          text: "A good first impression still has to turn into action.",
         },
         {
           icon: "guide",
-          lead: "Research needs a next step.",
-          text: "The study measured intention, not real use. Testing actual sign-ups would be the next thing to learn.",
+          lead: "Research needs a next step",
+          text: "This measured intention. Real sign-ups are next to test.",
         },
       ],
     },
